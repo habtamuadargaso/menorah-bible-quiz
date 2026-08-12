@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MoreVertical, Settings } from "lucide-react";
@@ -9,6 +9,7 @@ import { useAuth } from "@/lib/auth/AuthContext";
 import { loadProgress, levelForXp } from "@/lib/progress";
 import LanguageSelector from "@/components/LanguageSelector";
 import SoundToggle from "@/components/SoundToggle";
+import { isEscapeKey, isOutsideTarget } from "@/lib/mobile/dismissibleMenu";
 
 // Mission 15 — simplified mobile top header: logo, level pill, a compact
 // "more" sheet holding language + sound (kept off the always-visible row so
@@ -26,10 +27,37 @@ export default function MobileTopBar({
   const displayName = user?.displayName ?? t.common.guest;
   const [level, setLevel] = useState(1);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setLevel(levelForXp(loadProgress().totalXp).level);
   }, []);
+
+  const closeMenu = (returnFocus: boolean) => {
+    setMenuOpen(false);
+    if (returnFocus) triggerRef.current?.focus();
+  };
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handlePointerDown = (event: MouseEvent | TouchEvent) => {
+      if (isOutsideTarget(menuRef.current, event.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (isEscapeKey(event.key)) closeMenu(true);
+    };
+    document.addEventListener("mousedown", handlePointerDown);
+    document.addEventListener("touchstart", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handlePointerDown);
+      document.removeEventListener("touchstart", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [menuOpen]);
 
   // Mission 27 — standardized on public/branding/ (single source of
   // truth). A custom `title` (e.g. a specific game screen's name) gets
@@ -68,8 +96,9 @@ export default function MobileTopBar({
           <span className="text-gold-300">{level}</span>
         </div>
 
-        <div className="relative">
+        <div className="relative" ref={menuRef}>
           <button
+            ref={triggerRef}
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={t.settings.title}
             aria-expanded={menuOpen}
@@ -85,7 +114,7 @@ export default function MobileTopBar({
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-xs font-semibold text-[#c6cbd6]">{t.settings.languageLabel}</span>
-                <LanguageSelector />
+                <LanguageSelector onSelected={() => closeMenu(true)} />
               </div>
             </div>
           )}
