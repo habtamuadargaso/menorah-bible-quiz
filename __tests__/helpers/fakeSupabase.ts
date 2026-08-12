@@ -97,6 +97,17 @@ export function makeFakeSupabaseClient(fixture: FakeSupabaseFixture) {
   }
 
   return {
+    auth: {
+      // Fixture callers are always "already signed in" — the anonymous-
+      // session bootstrap in fetchPublishedQuestions only matters against a
+      // real, RLS-guarded Supabase project, not this in-memory fake.
+      getUser() {
+        return Promise.resolve({ data: { user: { id: "fake-user" } }, error: null });
+      },
+      signInAnonymously() {
+        return Promise.resolve({ data: { user: { id: "fake-user" } }, error: null });
+      },
+    },
     from(table: string) {
       return builder(table);
     },

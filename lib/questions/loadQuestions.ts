@@ -57,6 +57,23 @@ type AnswerKeyRow = {
 async function fetchPublishedQuestions(languageCode: string, level?: number): Promise<LoadedQuestion[]> {
   const supabase = createClient();
 
+  // `questions` / `question_translations` are only SELECT-able by the
+  // `authenticated` role (see supabase/migrations/20260719_online_live_battle.sql
+  // and 20260730_mission10_translation_workflow.sql) — an unauthenticated
+  // client gets zero rows back with no error, since RLS just filters
+  // everything out. Solo Play never establishes a session on its own (unlike
+  // Live Battle's ensureAnonymousSession in lib/liveBattleRoom.ts), so every
+  // level beyond the one masked by the local static fallback bank silently
+  // returned no questions. Guest players need no identity beyond this, so an
+  // anonymous session is enough.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    const { error: signInError } = await supabase.auth.signInAnonymously();
+    if (signInError) throw new Error(signInError.message);
+  }
+
   let query = supabase
     .from("questions")
     .select(`
