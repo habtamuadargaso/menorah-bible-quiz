@@ -431,6 +431,11 @@ export interface UIStrings {
     reconnectingMessage: string;
     hostDisconnectedMessage: string;
     translationUnavailableMessage: string;
+    quitBattleButton: string;
+    quitBattleConfirmTitle: string;
+    quitBattleConfirmMessage: string;
+    quitBattleContinueButton: string;
+    quitBattleConfirmButton: string;
   };
   globalLeaderboard: {
     navLabel: string;

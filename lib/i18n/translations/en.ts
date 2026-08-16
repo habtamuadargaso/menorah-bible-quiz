@@ -428,6 +428,11 @@ export const en: UIStrings = {
     reconnectingMessage: "Reconnecting to the battle…",
     hostDisconnectedMessage: "Waiting for the host to reconnect…",
     translationUnavailableMessage: "Translation unavailable. Showing English.",
+    quitBattleButton: "Quit Battle",
+    quitBattleConfirmTitle: "Quit Battle?",
+    quitBattleConfirmMessage: "You will leave this battle and your progress in it will be lost. The host and other players will continue.",
+    quitBattleContinueButton: "Continue Playing",
+    quitBattleConfirmButton: "Quit Battle",
   },
   globalLeaderboard: {
     navLabel: "Rankings",

@@ -34,6 +34,7 @@ import {
 import Countdown from "@/components/multiplayer/Countdown";
 import PlayerLobby from "@/components/multiplayer/player/PlayerLobby";
 import PlayerQuestion from "@/components/multiplayer/player/PlayerQuestion";
+import PlayerQuitDialog from "@/components/multiplayer/player/PlayerQuitDialog";
 import BrandedLoadingState from "@/components/ui/BrandedLoadingState";
 import PlayerRoundResult from "@/components/multiplayer/player/PlayerRoundResult";
 import PlayerFinalResult from "@/components/multiplayer/player/PlayerFinalResult";
@@ -56,6 +57,7 @@ export default function PlayerRoomPage() {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [connectionState, setConnectionState] = useState<"connected" | "reconnecting" | "disconnected">("reconnecting");
+  const [quitDialogOpen, setQuitDialogOpen] = useState(false);
 
   // This player's OWN display language — read from their room_players row,
   // never from room.language (that's the host's language and only ever
@@ -405,6 +407,27 @@ export default function PlayerRoomPage() {
     router.push("/multiplayer");
   }
 
+  // Player-initiated quit mid-battle. Reuses the same leaveRoom() path as
+  // handleLeave/handlePlayAgain (isHost: false just deletes this player's
+  // own room_players row) — the host, room lifecycle, and every other
+  // player are untouched. Setting hasEndedRef stops this client's own
+  // timers/realtime handling and blocks any further answer submission
+  // immediately, the same guard the terminated-battle transition uses,
+  // without changing what `battleTerminated`/room.status render for anyone.
+  async function handleQuitBattle() {
+    setQuitDialogOpen(false);
+    if (!room || !myPlayerId) return;
+    hasEndedRef.current = true;
+    questionRequestRef.current += 1;
+    submittingForRoomQuestionRef.current = null;
+    try {
+      await leaveRoom(room.id, myPlayerId, false);
+    } catch (err) {
+      console.error("Quit battle failed:", err);
+    }
+    router.push("/multiplayer");
+  }
+
   async function handleLeave() {
     if (room && myPlayerId) {
       try {
@@ -475,6 +498,9 @@ export default function PlayerRoomPage() {
   const hostPlayer = players.find((p) => p.playerId === room.hostId);
   const battleTerminated = isLiveBattleTerminated(room.status);
   const hostDisconnected = room.status !== "finished" && !battleTerminated && hostPlayer !== undefined && !isConnected(hostPlayer.lastSeenAt);
+  // "Active gameplay" for the quit button = the match has started (past the
+  // waiting lobby) and hasn't already ended/finished for everyone.
+  const battleActive = !battleTerminated && room.status !== "waiting" && room.status !== "finished";
 
   const phaseLabelKey = `phase${room.status.charAt(0).toUpperCase()}${room.status.slice(1)}` as
     | "phaseWaiting"
@@ -579,6 +605,16 @@ export default function PlayerRoomPage() {
       <AnimatePresence mode="wait">
         <div key={room.status}>{content}</div>
       </AnimatePresence>
+      {battleActive && (
+        <button
+          type="button"
+          onClick={() => setQuitDialogOpen(true)}
+          className="fixed bottom-4 left-4 z-40 rounded-full border border-white/15 bg-navy-950/70 px-4 py-2 text-xs font-semibold text-[#c6cbd6] outline-none backdrop-blur-sm transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-gold-300"
+        >
+          {t.multiplayerPlayer.quitBattleButton}
+        </button>
+      )}
+      <PlayerQuitDialog t={t} open={quitDialogOpen} onContinue={() => setQuitDialogOpen(false)} onQuit={handleQuitBattle} />
       {room.status === "waiting" && <MobileBottomNav />}
     </>
   );

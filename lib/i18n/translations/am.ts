@@ -431,6 +431,11 @@ export const am: UIStrings = {
     reconnectingMessage: "ከውድድሩ ጋር በመገናኘት ላይ…",
     hostDisconnectedMessage: "አስተናጋጁ እንደገና እስኪገናኝ በመጠበቅ ላይ…",
     translationUnavailableMessage: "ትርጉም አይገኝም። በእንግሊዝኛ እየታየ ነው።",
+    quitBattleButton: "ውድድሩን ልቀቅ",
+    quitBattleConfirmTitle: "ውድድሩን መልቀቅ ይፈልጋሉ?",
+    quitBattleConfirmMessage: "ይህን ውድድር ይለቃሉ እና ያለው እድገትዎ ይጠፋል። አስተናጋጁ እና ሌሎች ተጫዋቾች ይቀጥላሉ።",
+    quitBattleContinueButton: "መጫወት ቀጥል",
+    quitBattleConfirmButton: "ውድድሩን ልቀቅ",
   },
   globalLeaderboard: {
     navLabel: "ደረጃዎች",
