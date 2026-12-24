@@ -340,16 +340,21 @@ function HomeInner() {
   }
 
   const nativeGameplay = isNativeApp && stage === "quiz" && mobileGameActive;
+  // Mission 37B — the native Home dashboard (after onboarding).
+  const nativeHome = isNativeApp && stage === "categories" && showOnboarding === false;
   // Mission 37 — the native Home screen shows compact footer links instead.
   const hideSiteFooter = nativeGameplay || (isNativeApp && stage === "categories");
 
   return (
     <main
       id="main-content"
-      className={nativeGameplay ? "w-full md:min-h-screen" : "min-h-screen w-full"}
+      className={nativeGameplay ? "w-full md:min-h-screen" : nativeHome ? "w-full" : "min-h-screen w-full"}
       style={{
         background:
           "linear-gradient(165deg,#080d22 0%,#171034 45%,#080d22 100%)",
+        // Mission 37B — native Home: <body> already adds the home-indicator
+        // inset below <main> (globals.css), so fill the screen minus it.
+        ...(nativeHome && { minHeight: "calc(100dvh - env(safe-area-inset-bottom))" }),
       }}
     >
       <Confetti active={confettiActive} />
@@ -366,6 +371,7 @@ function HomeInner() {
         onLeaderboard={handleLeaderboard}
         onProfile={handleProfile}
         stage={stage}
+        compactMobile={nativeHome}
       />
       </div>
 
@@ -546,7 +552,7 @@ function HomeInner() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
           >
-          <MobileAppShell>
+          <MobileAppShell fitNativeScreen={nativeHome}>
             <MobileHomeDashboard
               displayName={user?.displayName ?? t.common.guest}
               isGuest={isGuest}

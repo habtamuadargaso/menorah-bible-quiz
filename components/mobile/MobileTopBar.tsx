@@ -18,9 +18,12 @@ import { isEscapeKey, isOutsideTarget } from "@/lib/mobile/dismissibleMenu";
 export default function MobileTopBar({
   title,
   onHome,
+  compact = false,
 }: {
   title?: string;
   onHome?: () => void;
+  /** Mission 37B — native Home only (via Header's compactMobile): a shorter bar. The website never passes it. */
+  compact?: boolean;
 }) {
   const { t } = useLanguage();
   const { user, isGuest } = useAuth();
@@ -73,7 +76,7 @@ export default function MobileTopBar({
   );
 
   return (
-    <div className="relative z-20 flex min-h-[60px] items-center justify-between gap-2 border-b border-gold-500/20 bg-navy-950/90 px-3 pb-2 pt-[max(env(safe-area-inset-top),0.5rem)] backdrop-blur-md md:hidden">
+    <div className={`relative z-20 flex items-center justify-between gap-2 border-b border-gold-500/20 bg-navy-950/90 px-3 backdrop-blur-md md:hidden ${compact ? "min-h-[52px] pb-1 pt-[max(env(safe-area-inset-top),0.25rem)]" : "min-h-[60px] pb-2 pt-[max(env(safe-area-inset-top),0.5rem)]"}`}>
       {onHome ? (
         <button
           onClick={onHome}

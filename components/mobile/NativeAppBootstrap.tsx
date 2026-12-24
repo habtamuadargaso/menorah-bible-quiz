@@ -18,7 +18,7 @@ import { resolveDeepLinkPath } from "@/lib/mobile/deepLinks";
  *
  *  - marks <html> with a `native-app` class (globals.css scopes the
  *    bottom safe-area padding to it, so the web/PWA layout is untouched),
- *  - sets the status bar's steady-state style/color and hides the native
+ *  - sets the status bar's steady-state style (white icons) and color and hides the native
  *    splash screen once this (post-hydration) effect actually runs — the
  *    splash stays up for however long the WebView takes to load and
  *    render the real page, never a fixed timer racing against a slow
@@ -38,7 +38,9 @@ export default function NativeAppBootstrap() {
 
     document.documentElement.classList.add("native-app");
 
-    StatusBar.setStyle({ style: Style.Light }).catch(() => {});
+    // Mission 37B — Capacitor's Style.Dark means light (white) status bar
+    // content for dark backgrounds; Style.Light drew dark icons on the navy bar.
+    StatusBar.setStyle({ style: Style.Dark }).catch(() => {});
     StatusBar.setBackgroundColor({ color: "#080d22" }).catch(() => {});
     StatusBar.setOverlaysWebView({ overlay: false }).catch(() => {});
     SplashScreen.hide().catch(() => {});

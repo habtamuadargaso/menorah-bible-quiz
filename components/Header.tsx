@@ -19,6 +19,7 @@ export default function Header({
   onLeaderboard,
   onProfile,
   stage,
+  compactMobile = false,
 }: {
   onHome: () => void;
   onCategories: () => void;
@@ -27,6 +28,8 @@ export default function Header({
   onLeaderboard: () => void;
   onProfile: () => void;
   stage: string;
+  /** Mission 37B — native Home only (set by app/page.tsx): compact mobile top bar. */
+  compactMobile?: boolean;
 }) {
   const { t } = useLanguage();
   const { user, isGuest } = useAuth();
@@ -41,7 +44,7 @@ export default function Header({
 
   return (
     <>
-      <MobileTopBar onHome={onHome} />
+      <MobileTopBar onHome={onHome} compact={compactMobile} />
       <div className="relative z-10 hidden min-h-[68px] flex-wrap items-center justify-between gap-3 border-b border-gold-500/20 bg-navy-950/85 px-5 py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur-md sm:px-8 md:flex">
         <button
           onClick={onHome}
