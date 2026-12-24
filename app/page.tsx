@@ -35,7 +35,7 @@ import CampaignMap from "@/components/CampaignMap";
 import LanguageModal from "@/components/LanguageModal";
 import MobileAppShell from "@/components/mobile/MobileAppShell";
 import MobileBottomNav from "@/components/mobile/MobileBottomNav";
-import MobileHomeDashboard from "@/components/mobile/MobileHomeDashboard";
+import MobileHomeDashboard, { MobileHomeFooterLinks } from "@/components/mobile/MobileHomeDashboard";
 import MobileCampaignJourney from "@/components/mobile/MobileCampaignJourney";
 import MobileLevelComplete from "@/components/mobile/MobileLevelComplete";
 import MobileOnboarding from "@/components/mobile/onboarding/MobileOnboarding";
@@ -340,6 +340,8 @@ function HomeInner() {
   }
 
   const nativeGameplay = isNativeApp && stage === "quiz" && mobileGameActive;
+  // Mission 37 — the native Home screen shows compact footer links instead.
+  const hideSiteFooter = nativeGameplay || (isNativeApp && stage === "categories");
 
   return (
     <main
@@ -558,6 +560,7 @@ function HomeInner() {
               onDailyChallenge={handleDailyChallenge}
               onLiveBattle={handleBattleSetup}
               onChurchMode={handleChurch}
+              compact={isNativeApp}
             />
             {mobileFeature && (
               <div ref={mobileFeatureRef} data-mobile-feature={mobileFeature}>
@@ -566,6 +569,7 @@ function HomeInner() {
                   : SHOW_CHURCH_MODE && <ChurchModeSection />}
               </div>
             )}
+            {isNativeApp && <MobileHomeFooterLinks />}
           </MobileAppShell>
           </motion.div>
         )}
@@ -677,7 +681,7 @@ function HomeInner() {
         onContinue={handleLanguageContinue}
       />
 
-      <div className={nativeGameplay ? "contents max-md:hidden" : "contents"}>
+      <div className={hideSiteFooter ? "contents max-md:hidden" : "contents"}>
         <Footer />
       </div>
     </main>
