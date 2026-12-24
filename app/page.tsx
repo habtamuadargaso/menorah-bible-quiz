@@ -9,6 +9,7 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Capacitor } from "@capacitor/core";
 
 import Hero from "@/components/Hero";
 import Header from "@/components/Header";
@@ -118,6 +119,13 @@ function HomeInner() {
   // "quiz"` visit. Desktop always shows both CampaignMap + QuizCard
   // together (unchanged), so this flag has no effect there.
   const [mobileGameActive, setMobileGameActive] = useState(false);
+  // Mission 38 — inside the native app only, active Solo gameplay hides the
+  // site header/footer (below md) so the quiz fills the screen like a game.
+  // The website and desktop layouts never set this.
+  const [isNativeApp, setIsNativeApp] = useState(false);
+  useEffect(() => {
+    setIsNativeApp(Capacitor.isNativePlatform());
+  }, []);
   const [mobileProgress, setMobileProgress] = useState<Progress>({ totalXp: 0, coins: 0, quizzesCompleted: 0 });
   const [mobileStats, setMobileStats] = useState<ProfileStats | null>(null);
   const [mobileFeature, setMobileFeature] = useState<"daily" | "church" | null>(null);
@@ -331,10 +339,12 @@ function HomeInner() {
     scrollTo(churchRef);
   }
 
+  const nativeGameplay = isNativeApp && stage === "quiz" && mobileGameActive;
+
   return (
     <main
       id="main-content"
-      className="min-h-screen w-full"
+      className={nativeGameplay ? "w-full md:min-h-screen" : "min-h-screen w-full"}
       style={{
         background:
           "linear-gradient(165deg,#080d22 0%,#171034 45%,#080d22 100%)",
@@ -342,6 +352,7 @@ function HomeInner() {
     >
       <Confetti active={confettiActive} />
 
+      <div className={nativeGameplay ? "contents max-md:hidden" : "contents"}>
       <Header
         onHome={handleStart}
         onCategories={() => {
@@ -354,6 +365,7 @@ function HomeInner() {
         onProfile={handleProfile}
         stage={stage}
       />
+      </div>
 
       <div className="hidden md:block">
       <Hero
@@ -665,7 +677,9 @@ function HomeInner() {
         onContinue={handleLanguageContinue}
       />
 
-      <Footer />
+      <div className={nativeGameplay ? "contents max-md:hidden" : "contents"}>
+        <Footer />
+      </div>
     </main>
   );
 }

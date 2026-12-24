@@ -2,6 +2,7 @@
 
 import { memo, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { Capacitor } from "@capacitor/core";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { BookOpen, Check, ChevronDown, ChevronUp, Coins, Sparkles, X } from "lucide-react";
 import type { CategoryId } from "@/lib/categories";
@@ -171,6 +172,7 @@ const AnswerOption = memo(function AnswerOption({
   choiceIndex,
   onSelect,
   compact,
+  dense,
 }: {
   label: string;
   state: AnswerState;
@@ -179,6 +181,8 @@ const AnswerOption = memo(function AnswerOption({
   choiceIndex: number;
   onSelect: (choiceIndex: number) => void;
   compact?: boolean;
+  /** Mission 38 — native-app Solo Quiz only: full width (all four equal) and a 56px minimum height that still grows for long translations. */
+  dense?: boolean;
 }) {
   const stateClasses: Record<AnswerState, string> = {
     idle: "border-white/15 bg-white/[0.04] text-[#f3efe2] hover:border-gold-500/50 hover:bg-white/[0.07] hover:shadow-[0_0_28px_rgba(232,193,95,0.22)]",
@@ -204,7 +208,7 @@ const AnswerOption = memo(function AnswerOption({
       animate={shake ? { x: [0, -8, 8, -6, 6, -3, 3, 0] } : { x: 0 }}
       transition={shake ? { duration: 0.4, ease: "easeInOut" } : { duration: 0.22, ease: "easeOut" }}
       className={`relative flex items-center justify-between gap-3 rounded-2xl border text-left font-medium outline-none transition-[background-color,border-color,box-shadow] duration-200 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 ${
-        compact ? "min-h-[68px] px-4 py-3 text-sm" : "min-h-[68px] px-5 py-4 text-[15px]"
+        dense ? "min-h-[56px] w-full px-4 py-2.5 text-sm" : compact ? "min-h-[68px] px-4 py-3 text-sm" : "min-h-[68px] px-5 py-4 text-[15px]"
       } ${stateClasses[state]}`}
     >
       {/* one-shot result ripple, plays once when this option resolves to correct/wrong */}
@@ -629,6 +633,14 @@ export default function QuizCard({
   const autoNextRef = useRef<number | null>(null);
   const answerLockedRef = useRef(false);
   const mobileQuestionRef = useRef<HTMLDivElement>(null);
+  // Mission 38 — native-app Solo Quiz gets its own full-height layout with
+  // an internal scroll area (body's overflow-x: hidden rules out sticky).
+  const nativeScrollRef = useRef<HTMLDivElement>(null);
+  const [isNativeApp, setIsNativeApp] = useState(false);
+  useEffect(() => {
+    setIsNativeApp(Capacitor.isNativePlatform());
+  }, []);
+  const nativeLayout = variant === "mobile" && isNativeApp;
   const selectedAnswerRef = useRef<HTMLDivElement>(null);
   const positionedFeedbackRef = useRef<string | null>(null);
   // Mirrors `timeLeft` so handleAnswer can read the latest value without
@@ -877,15 +889,17 @@ export default function QuizCard({
       const targetRect = target.getBoundingClientRect();
       const sheetTop = window.innerHeight * 0.58;
       if (targetRect.bottom > sheetTop) {
-        window.scrollBy({
-          top: Math.min(targetRect.bottom - sheetTop + 12, Math.max(0, targetRect.top - 12)),
+        const scroller = nativeLayout ? nativeScrollRef.current : null;
+        const topLimit = scroller ? scroller.getBoundingClientRect().top : 0;
+        (scroller ?? window).scrollBy({
+          top: Math.min(targetRect.bottom - sheetTop + 12, Math.max(0, targetRect.top - topLimit - 12)),
           behavior: reduceMotion ? "auto" : "smooth",
         });
       }
     }, reduceMotion ? 0 : 250);
 
     return () => window.clearTimeout(timer);
-  }, [current, lastAnswerReward, locked, reduceMotion, selected, variant]);
+  }, [current, lastAnswerReward, locked, nativeLayout, reduceMotion, selected, variant]);
 
   if (loadingQuestions) {
     if (variant === "mobile") {
@@ -949,7 +963,11 @@ export default function QuizCard({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: "easeOut" }}
-      className="relative mx-auto max-w-2xl overflow-hidden px-5 pb-24 pt-4"
+      className={
+        nativeLayout
+          ? "relative mx-auto flex h-[calc(100vh-env(safe-area-inset-bottom))] max-w-2xl flex-col overflow-hidden px-4 pt-[max(env(safe-area-inset-top),0.5rem)] supports-[height:100dvh]:h-[calc(100dvh-env(safe-area-inset-bottom))]"
+          : "relative mx-auto max-w-2xl overflow-hidden px-5 pb-24 pt-4"
+      }
     >
       {/* animated ambient backdrop: drifting glows + soft floating particles */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -982,7 +1000,7 @@ export default function QuizCard({
       </div>
 
       {usedFallback && (
-        <div className="mb-4 rounded-xl border border-gold-500/25 bg-gold-500/5 px-4 py-2 text-center text-xs text-gold-300">
+        <div className={`${nativeLayout ? "mb-2 flex-none" : "mb-4"} rounded-xl border border-gold-500/25 bg-gold-500/5 px-4 py-2 text-center text-xs text-gold-300`}>
           {t.quiz.fallbackNotice}
         </div>
       )}
@@ -1004,9 +1022,17 @@ export default function QuizCard({
           streak={streak}
           progressPct={progressPct}
           timer={<CircularTimer compact timeLeft={timeLeft} timerPct={timerPct} timerColor={timerColor} />}
+          compact={nativeLayout}
         />
 
-        <div className="relative">
+        <div
+          ref={nativeLayout ? nativeScrollRef : undefined}
+          className={
+            nativeLayout
+              ? `relative min-h-0 flex-1 overflow-y-auto overscroll-contain ${feedbackReady ? "pb-[max(280px,42dvh)]" : "pb-3"}`
+              : "relative"
+          }
+        >
           <AnimatePresence mode="wait">
             <motion.div
               ref={mobileQuestionRef}
@@ -1015,7 +1041,7 @@ export default function QuizCard({
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -18 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="relative overflow-hidden rounded-[24px] border border-gold-500/35 bg-[#0a1730]/95 p-5 shadow-[0_22px_55px_rgba(0,0,0,0.34)] backdrop-blur-md"
+              className={`relative overflow-hidden border border-gold-500/35 bg-[#0a1730]/95 shadow-[0_22px_55px_rgba(0,0,0,0.34)] backdrop-blur-md ${nativeLayout ? "rounded-[20px] p-4" : "rounded-[24px] p-5"}`}
             >
               {/* subtle low-opacity menorah glyph — decorative only, never affects text layout */}
               <svg
@@ -1033,15 +1059,15 @@ export default function QuizCard({
                 />
               </svg>
 
-              <div className="relative mb-3 flex flex-col items-center">
-                <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-gold-500/25 bg-gold-500/10 text-gold-300"><BookOpen className="h-5 w-5" aria-hidden /></span>
-                <span className="mt-2 text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400">{t.quiz.questionLabel}</span>
+              <div className={`relative flex flex-col items-center ${nativeLayout ? "mb-2" : "mb-3"}`}>
+                {!nativeLayout && <span className="flex h-10 w-10 items-center justify-center rounded-2xl border border-gold-500/25 bg-gold-500/10 text-gold-300"><BookOpen className="h-5 w-5" aria-hidden /></span>}
+                <span className={`${nativeLayout ? "" : "mt-2 "}text-[10px] font-bold uppercase tracking-[0.2em] text-gold-400`}>{t.quiz.questionLabel}</span>
               </div>
-              <div className="relative mb-6 text-center font-display text-xl font-bold leading-snug tracking-tight text-[#fbf6e8]">
+              <div className={`relative text-center font-display text-xl font-bold leading-snug tracking-tight text-[#fbf6e8] ${nativeLayout ? "mb-4" : "mb-6"}`}>
                 {current.question}
               </div>
 
-              <div className="relative grid grid-cols-1 gap-2.5">
+              <div className={`relative grid grid-cols-1 ${nativeLayout ? "gap-2" : "gap-2.5"}`}>
                 {current.choices.map((choice, i) => {
                   const isCorrectChoice = i === current.correctIndex;
                   const isSelected = selected === i;
@@ -1055,6 +1081,7 @@ export default function QuizCard({
                     <div key={i} ref={isSelected ? selectedAnswerRef : undefined}>
                       <AnswerOption
                         compact
+                        dense={nativeLayout}
                         label={choice}
                         state={state}
                         disabled={locked}
