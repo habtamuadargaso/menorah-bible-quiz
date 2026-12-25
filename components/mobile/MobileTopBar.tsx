@@ -110,12 +110,15 @@ export default function MobileTopBar({
             <MoreVertical className="h-4 w-4" aria-hidden />
           </button>
           {menuOpen && (
-            <div className="absolute right-0 top-11 z-30 flex w-52 flex-col gap-3 rounded-card-sm border border-gold-500/25 bg-navy-900/95 p-4 shadow-premium-lg backdrop-blur-md">
+            // Mission 37C — anchored to the inline end (opens on-screen in RTL),
+            // capped to the viewport, and the language row stacks so the
+            // <select> (as wide as its longest option) stays inside the panel.
+            <div className="absolute end-0 top-11 z-30 flex w-52 max-w-[calc(100vw-1.5rem)] flex-col gap-3 rounded-card-sm border border-gold-500/25 bg-navy-900/95 p-4 shadow-premium-lg backdrop-blur-md">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-xs font-semibold text-[#c6cbd6]">{t.settings.soundLabel}</span>
+                <span className="min-w-0 text-xs font-semibold text-[#c6cbd6]">{t.settings.soundLabel}</span>
                 <SoundToggle />
               </div>
-              <div className="flex items-center justify-between gap-3">
+              <div className="flex min-w-0 flex-col gap-1.5 [&_select]:w-full [&_select]:min-w-0">
                 <span className="text-xs font-semibold text-[#c6cbd6]">{t.settings.languageLabel}</span>
                 <LanguageSelector onSelected={() => closeMenu(true)} />
               </div>

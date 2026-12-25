@@ -7,6 +7,18 @@ import type { UIStrings } from "./types";
 
 const STORAGE_KEY = "menorah-bible-quiz-lang";
 
+// Mission 37C — draft translations awaiting native-speaker review
+// (translations/pendingReview.ts) are merged only on a local development
+// server started with NEXT_PUBLIC_I18N_PREVIEW_DRAFTS=1. Production builds
+// inline NODE_ENV="production", so this branch — and the require() inside it
+// — is removed at build time: unreviewed text is neither shown to players nor
+// shipped in the production JavaScript. Drafts sit underneath each language's
+// reviewed strings and can never override them.
+const PREVIEW_DRAFTS: typeof import("./translations/pendingReview").PENDING_REVIEW | null =
+  process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_I18N_PREVIEW_DRAFTS === "1"
+    ? (require("./translations/pendingReview") as typeof import("./translations/pendingReview")).PENDING_REVIEW
+    : null;
+
 interface LanguageContextValue {
   lang: LangCode;
   setLang: (lang: LangCode) => void;
@@ -78,7 +90,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }
 
   const t = useMemo<UIStrings>(() => {
-    return deepMerge(TRANSLATIONS.en as UIStrings, TRANSLATIONS[lang]);
+    const base = TRANSLATIONS.en as UIStrings;
+    const drafts = PREVIEW_DRAFTS?.[lang];
+    return deepMerge(drafts ? deepMerge(base, drafts) : base, TRANSLATIONS[lang]);
   }, [lang]);
 
   const dir: "ltr" | "rtl" = ALL_LANGUAGES.find((l) => l.code === lang)?.rtl ? "rtl" : "ltr";

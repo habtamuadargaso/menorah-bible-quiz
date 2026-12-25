@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -11,6 +11,7 @@ import { getDailyVerse, getVerseText } from "@/lib/bible/verses";
 import type { ProfileStats } from "@/lib/profileStats";
 import { hapticLight } from "@/lib/mobile/haptics";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { UIStrings } from "@/lib/i18n/types";
 import { SHOW_CHURCH_MODE, SHOW_DAILY_CHALLENGE } from "@/lib/features/version";
 
 type Props = {
@@ -41,6 +42,26 @@ const modeTheme: Record<string, { card: string; icon: string; scene: (props: { c
   daily: { card: "border-amber-400/60 shadow-[0_0_14px_rgba(251,191,36,0.18)]", icon: "border-amber-300/50 bg-amber-600/35 text-amber-100", scene: VerseScene },
 };
 
+// Mission 37C — Home copy comes from lib/i18n (t.home.*). Plural unit forms
+// follow Intl.PluralRules for the selected language (Arabic has six forms).
+type PluralForms = UIStrings["home"]["streakDays"];
+
+function pluralForm(forms: PluralForms, count: number, lang: string): string {
+  let category: Intl.LDMLPluralRule = "other";
+  try {
+    category = new Intl.PluralRules(lang).select(count);
+  } catch {
+    // unknown locale — fall back to "other"
+  }
+  return forms[category] ?? forms.other;
+}
+
+/** Splits a translation around one placeholder: "{count} Days" → ["", " Days"]. */
+function splitTemplate(template: string, token: string): [string, string] {
+  const index = template.indexOf(token);
+  return index < 0 ? [template, ""] : [template.slice(0, index), template.slice(index + token.length)];
+}
+
 export default function MobileHomeDashboard({
   displayName,
   isGuest,
@@ -60,10 +81,30 @@ export default function MobileHomeDashboard({
   const reduceMotion = useReducedMotion();
   const [verseOpen, setVerseOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
-  const isAmharic = lang === "am";
   const name = isGuest ? t.common.guest : displayName;
   const verse = getDailyVerse();
   const verseText = getVerseText(verse, lang);
+  // Scripture is never machine-translated: languages without reviewed verse
+  // text show the English verse, marked as English so RTL layouts render its
+  // punctuation correctly.
+  const verseIsFallback = !verse.text[lang];
+  const [welcomeBefore, welcomeAfter] = splitTemplate(t.home.welcomeBack, "{name}");
+  const welcome = (
+    <>
+      {welcomeBefore.split("\n").map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>)}
+      <span className="text-gold-400"><bdi>{name}</bdi>{welcomeAfter}</span>
+    </>
+  );
+  const renderStreakCount = (forms: PluralForms, unitClassName: string) => {
+    const [before, after] = splitTemplate(pluralForm(forms, streak, lang), "{count}");
+    return (
+      <>
+        {before.trim() && <><span className={unitClassName}>{before.trim()}</span>{before.endsWith(" ") ? " " : ""}</>}
+        {streak}
+        {after.trim() && <>{after.startsWith(" ") ? " " : ""}<span className={unitClassName}>{after.trim()}</span></>}
+      </>
+    );
+  };
   const activity = stats?.recentActivity.slice(0, 3) ?? [];
   const entrance = (delay = 0) => ({
     initial: reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 },
@@ -74,45 +115,40 @@ export default function MobileHomeDashboard({
   const modes = [
     {
       key: "solo",
-      title: isAmharic ? "ብቸኛ ጥያቄ" : "Solo Quiz",
-      subtitle: isAmharic ? "በ10 ደረጃዎች ይማሩ" : "Learn through 10 levels",
-      status: isAmharic ? "10 ደረጃዎች" : "10 Levels",
+      title: t.home.modes.solo.title,
+      subtitle: t.home.modes.solo.subtitle,
       icon: Play,
       accent: "border-blue-400/25 bg-blue-500/10 text-blue-300",
       href: "/learn",
     },
     {
       key: "friends",
-      title: isAmharic ? "የጓደኞች ውድድር" : "Friends Battle",
-      subtitle: isAmharic ? "በአንድ መሣሪያ ይጫወቱ" : "Pass and play together",
-      status: isAmharic ? "1 መሣሪያ" : "1 Device",
+      title: t.friendsBattle.navTitle,
+      subtitle: t.home.modes.friends.subtitle,
       icon: Users,
       accent: "border-teal-400/25 bg-teal-500/10 text-teal-300",
       href: "/friends-battle",
     },
     {
       key: "live",
-      title: isAmharic ? "የቀጥታ ውድድር" : "Live Battle",
-      subtitle: isAmharic ? "ክፍል ይፍጠሩ ወይም ይቀላቀሉ" : "Create or join a room",
-      status: isAmharic ? "መስመር ላይ" : "Online",
+      title: t.home.modes.live.title,
+      subtitle: t.home.modes.live.subtitle,
       icon: Swords,
       accent: "border-purple-400/25 bg-purple-500/10 text-purple-300",
       onClick: onLiveBattle,
     },
     {
       key: "church",
-      title: isAmharic ? "የቤተ ክርስቲያን ሁነታ" : "Church Mode",
-      subtitle: isAmharic ? "የቡድን ውድድር ያስተናግዱ" : "Host a church competition",
-      status: isAmharic ? "ቡድን" : "Group",
+      title: t.church.heading,
+      subtitle: t.home.modes.church.subtitle,
       icon: Church,
       accent: "border-fuchsia-400/25 bg-fuchsia-500/10 text-fuchsia-300",
       onClick: onChurchMode,
     },
     {
       key: "daily",
-      title: isAmharic ? "የዕለቱ ፈተና" : "Daily Challenge",
-      subtitle: isAmharic ? "የዕለቱን ፈተና ይጫወቱ" : "Today's Bible challenge",
-      status: isAmharic ? "ዕለታዊ" : "Daily",
+      title: t.home.modes.daily.title,
+      subtitle: t.home.modes.daily.subtitle,
       icon: CalendarDays,
       accent: "border-amber-400/25 bg-amber-500/10 text-amber-300",
       onClick: onDailyChallenge,
@@ -124,17 +160,17 @@ export default function MobileHomeDashboard({
     return true;
   });
   const modeGroups = [
-    { label: isAmharic ? "አሁን ይጫወቱ" : "Play Now", items: visibleModes.slice(0, 3) },
-    { label: isAmharic ? "ልዩ ሁነታዎች" : "Special Modes", items: visibleModes.slice(3) },
+    { label: t.home.playNow, items: visibleModes.slice(0, 3) },
+    { label: t.home.specialModes, items: visibleModes.slice(3) },
   ].filter((group) => group.items.length > 0);
 
   const activityContent = activity.length === 0 ? (
-    <div className="flex flex-col items-center px-3 py-6 text-center"><BookOpen className="h-6 w-6 text-[#687184]" strokeWidth={1.6} aria-hidden /><p className="mt-3 text-sm leading-6 text-[#8f97a7]">{isAmharic ? "ሲማሩ እና ሲጫወቱ እንቅስቃሴዎ እዚህ ይታያል።" : "Your activity will appear here as you learn and play."}</p></div>
+    <div className="flex flex-col items-center px-3 py-6 text-center"><BookOpen className="h-6 w-6 text-[#687184]" strokeWidth={1.6} aria-hidden /><p className="mt-3 text-sm leading-6 text-[#8f97a7]">{t.home.activityEmpty}</p></div>
   ) : (
     <ol className="divide-y divide-white/10">
       {activity.map((entry) => {
         const category = t.categories[entry.categoryId];
-        return <li key={entry.date} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><span className="h-2 w-2 flex-none rounded-full bg-gold-500" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-[#f3efe2]">{category.title}</p><p className="mt-0.5 text-xs text-[#8f97a7]">{entry.correct}/{entry.total} {t.result.correct.toLowerCase()} · +{entry.xpEarned} XP</p></div><time className="text-[10px] text-[#737c8d]">{new Date(entry.date).toLocaleDateString(lang === "am" ? "am-ET" : undefined, { month: "short", day: "numeric" })}</time></li>;
+        return <li key={entry.date} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><span className="h-2 w-2 flex-none rounded-full bg-gold-500" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-[#f3efe2]">{category.title}</p><p className="mt-0.5 text-xs text-[#8f97a7]"><bdi>{entry.correct}/{entry.total}</bdi> {t.result.correct.toLowerCase()} · <bdi>+{entry.xpEarned} XP</bdi></p></div><time className="text-[10px] text-[#737c8d]">{new Date(entry.date).toLocaleDateString(lang === "am" ? "am-ET" : lang === "en" ? undefined : lang, { month: "short", day: "numeric" })}</time></li>;
       })}
     </ol>
   );
@@ -146,21 +182,21 @@ export default function MobileHomeDashboard({
     return (
       <div className="space-y-2 px-3 pb-1 pt-2">
         <motion.section {...entrance()} className={`relative min-h-[88px] overflow-hidden px-4 py-3 ${goldCard}`}>
-          <div aria-hidden className="absolute inset-y-0 right-0 w-[52%] overflow-hidden">
+          <div aria-hidden className="absolute inset-y-0 end-0 w-[52%] overflow-hidden">
             <Image src={heroArtwork} alt="" fill priority sizes="210px" className="object-cover" style={{ objectPosition: "right center" }} />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#111d42] via-[#111d42]/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#111d42] via-[#111d42]/30 to-transparent rtl:bg-gradient-to-l" />
           </div>
           <div className="relative z-10 flex min-h-[64px] max-w-[62%] flex-col justify-center">
             <p className="font-display text-[20px] font-bold leading-[1.08] text-[#fbf6e8] [overflow-wrap:anywhere]">
-              {isAmharic ? `እንኳን ደህና መጡ፣ ${name}!` : <>Welcome back,<br /><span className="text-gold-400">{name}!</span></>}
+              {welcome}
             </p>
             <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[#c3c9d5]">
-              {isAmharic ? "በየቀኑ በእግዚአብሔር ቃል ማደግዎን ይቀጥሉ።" : "Keep growing in God’s Word every day."}
+              {t.home.welcomeSubtitle}
             </p>
           </div>
         </motion.section>
 
-        <motion.section {...entrance(0.03)} aria-label={isAmharic ? "የተጫዋች እድገት" : "Player progress"} className={`flex min-h-[64px] items-center gap-2.5 px-2.5 py-1.5 ${goldCard}`}>
+        <motion.section {...entrance(0.03)} aria-label={t.home.playerProgressLabel} className={`flex min-h-[64px] items-center gap-2.5 px-2.5 py-1.5 ${goldCard}`}>
           <div className="relative flex h-[3.375rem] w-[3.375rem] flex-none items-center justify-center">
             <LevelMedallion className="absolute inset-0 h-full w-full drop-shadow-[0_2px_6px_rgba(201,154,46,0.35)]" />
             <span className="relative flex flex-col items-center pt-1.5 leading-none">
@@ -170,17 +206,17 @@ export default function MobileHomeDashboard({
           </div>
           <div className="min-w-0 flex-1 border-x border-gold-500/25 px-2.5">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="truncate text-[11px] font-bold text-[#f3efe2]">{isAmharic ? "የXP እድገት" : "XP Progress"}</span>
-              <span className="flex-none text-[10px] font-semibold text-[#aab1c0]">{progressPct}%</span>
+              <span className="truncate text-[11px] font-bold text-[#f3efe2]">{t.home.xpProgress}</span>
+              <span className="flex-none text-[10px] font-semibold text-[#aab1c0]"><bdi>{progressPct}%</bdi></span>
             </div>
-            <span className="block font-display text-[13px] font-bold leading-5 text-[#f7f0dc]">{xpIntoLevel} <span className="text-[11px] font-normal text-[#8f97a7]">/ {xpForNextLevel} XP</span></span>
-            <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 shadow-[0_0_8px_rgba(232,193,95,0.5)]" style={{ width: `${progressPct}%` }} /></div>
+            <span className="block font-display text-[13px] font-bold leading-5 text-[#f7f0dc]"><bdi dir="ltr">{xpIntoLevel} <span className="text-[11px] font-normal text-[#8f97a7]">/ {xpForNextLevel} XP</span></bdi></span>
+            <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 shadow-[0_0_8px_rgba(232,193,95,0.5)] rtl:bg-gradient-to-l" style={{ width: `${progressPct}%` }} /></div>
           </div>
-          <div className="flex flex-none items-center gap-1.5 pr-1">
+          <div className="flex flex-none items-center gap-1.5 pe-1">
             <Flame className={`h-7 w-7 ${streak > 0 ? "fill-orange-500/30 text-orange-400 drop-shadow-[0_0_6px_rgba(251,146,60,0.55)]" : "text-[#667084]"}`} strokeWidth={1.8} aria-hidden />
             <span className="flex flex-col leading-tight">
-              <span className="text-[10px] font-semibold text-[#aab1c0]">{isAmharic ? "ተከታታይ" : "Streak"}</span>
-              <span className="font-display text-sm font-bold text-[#f7f0dc]">{streak} <span className="text-[11px]">{isAmharic ? "ቀን" : streak === 1 ? "Day" : "Days"}</span></span>
+              <span className="text-[10px] font-semibold text-[#aab1c0]">{t.home.streak}</span>
+              <span className="font-display text-sm font-bold text-[#f7f0dc]">{renderStreakCount(t.home.streakDays, "text-[11px]")}</span>
             </span>
           </div>
         </motion.section>
@@ -188,16 +224,16 @@ export default function MobileHomeDashboard({
         <motion.div {...entrance(0.05)}>
           <Link href="/learn" onClick={hapticLight} className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-gold-200/60 bg-gradient-to-b from-[#ffe58a] via-gold-400 to-gold-600 px-5 font-display text-base font-bold text-navy-950 shadow-[0_8px_22px_rgba(201,154,46,0.35),inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_0_rgba(120,80,10,0.25)] outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950">
             <Play className="h-4 w-4 fill-navy-950" aria-hidden />
-            {isAmharic ? "ጉዞውን ይቀጥሉ" : "Continue Journey"}
-            <ArrowRight className="h-4 w-4" aria-hidden />
+            {t.home.continueJourney}
+            <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
           </Link>
         </motion.div>
 
         <motion.section {...entrance(0.07)}>
           <h2 className="mb-1.5 flex items-center gap-3 px-1 font-display text-[13px] font-bold uppercase tracking-[0.22em] text-gold-400">
-            <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-500/60" />
+            <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-500/60 rtl:bg-gradient-to-l" />
             {modeGroups[0]?.label}
-            <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-500/60" />
+            <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-500/60 rtl:bg-gradient-to-r" />
           </h2>
           <div className="grid grid-cols-2 gap-2">
             {visibleModes.map(({ icon: Icon, ...mode }, index) => {
@@ -206,31 +242,32 @@ export default function MobileHomeDashboard({
               const Scene = theme.scene;
               const content = (
                 <>
-                  <Scene className="pointer-events-none absolute inset-y-0 right-0 h-full w-[68%] opacity-90" />
-                  <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1430] via-[#0b1430]/70 to-transparent" />
+                  {/* RTL: artwork shifts toward the inline end inside its own clip box instead of being mirrored. */}
+                  <span aria-hidden className="pointer-events-none absolute inset-y-0 end-0 w-[68%] overflow-hidden"><Scene className="h-full w-full opacity-90 rtl:-translate-x-[38%]" /></span>
+                  <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1430] via-[#0b1430]/70 to-transparent rtl:bg-gradient-to-l" />
                   <span className={`pointer-events-none relative flex h-9 w-9 flex-none items-center justify-center rounded-xl border ${theme.icon}`}><Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden /></span>
                   <span className="pointer-events-none relative mt-auto block min-w-0 font-display text-[15px] font-bold leading-tight text-[#fbf6e8] [overflow-wrap:anywhere] [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">{mode.title}</span>
                   <span className="pointer-events-none relative line-clamp-2 min-w-0 max-w-[85%] text-[11px] leading-[14px] text-[#c3c9d5] [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">{mode.subtitle}</span>
                 </>
               );
-              const classes = `relative flex min-h-[100px] w-full min-w-0 flex-col items-start gap-0.5 overflow-hidden rounded-[18px] border bg-[#0b1430] p-2.5 text-left outline-none transition-transform active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-gold-300 ${theme.card} ${spanFull ? "col-span-2" : ""}`;
+              const classes = `relative flex min-h-[100px] w-full min-w-0 flex-col items-start gap-0.5 overflow-hidden rounded-[18px] border bg-[#0b1430] p-2.5 text-start outline-none transition-transform active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-gold-300 ${theme.card} ${spanFull ? "col-span-2" : ""}`;
               return mode.href ? <Link key={mode.title} href={mode.href} onClick={hapticLight} aria-label={mode.title} className={classes}>{content}</Link> : <button key={mode.title} type="button" aria-label={mode.title} onClick={() => { hapticLight(); mode.onClick?.(); }} className={classes}>{content}</button>;
             })}
           </div>
         </motion.section>
 
         <motion.section {...entrance(0.09)} className={`relative overflow-hidden ${goldCard} border-white/15`}>
-          <VerseScene className="pointer-events-none absolute inset-y-0 right-0 h-full w-[45%] opacity-70" />
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 end-0 w-[45%] overflow-hidden"><VerseScene className="h-full w-full opacity-70 rtl:-translate-x-[40%]" /></span>
           <button
             type="button"
             onClick={() => setVerseOpen((open) => !open)}
             aria-expanded={verseOpen}
-            className="relative flex min-h-[56px] w-full items-center gap-2.5 rounded-[18px] px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+            className="relative flex min-h-[56px] w-full items-center gap-2.5 rounded-[18px] px-3 py-2 text-start outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
           >
             <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-300"><BookOpen className="h-4 w-4" strokeWidth={1.8} aria-hidden /></span>
             <span className="min-w-0 flex-1">
-              <span className="flex items-center justify-between gap-2"><span className="font-display text-[13px] font-bold text-gold-400">{isAmharic ? "የዛሬ ጥቅስ" : "Today’s Verse"}</span><span className="flex-none rounded-full border border-gold-500/50 bg-navy-950/60 px-2 py-px text-[10px] font-bold text-gold-300">{verse.reference}</span></span>
-              <span className={`mt-0.5 font-display text-[12px] italic leading-4 text-[#e9e4d8] [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] ${verseOpen ? "block" : "line-clamp-1"}`}>“{verseText}”</span>
+              <span className="flex items-center justify-between gap-2"><span className="font-display text-[13px] font-bold text-gold-400">{t.home.todaysVerse}</span><span dir="ltr" className="flex-none rounded-full border border-gold-500/50 bg-navy-950/60 px-2 py-px text-[10px] font-bold text-gold-300">{verse.reference}</span></span>
+              <span lang={verseIsFallback ? "en" : undefined} dir={verseIsFallback ? "ltr" : undefined} className={`mt-0.5 font-display text-[12px] italic leading-4 text-[#e9e4d8] [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] ${verseOpen ? "block" : "line-clamp-1"}`}>“{verseText}”</span>
             </span>
             <ChevronDown className={`h-4 w-4 flex-none text-[#c3c9d5] transition-transform ${verseOpen ? "rotate-180" : ""}`} aria-hidden />
           </button>
@@ -242,7 +279,7 @@ export default function MobileHomeDashboard({
               type="button"
               onClick={() => setActivityOpen((open) => !open)}
               aria-expanded={activityOpen}
-              className="flex min-h-[44px] w-full items-center gap-2.5 rounded-[18px] px-3.5 text-left font-display text-[13px] font-bold text-[#f3efe2] outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+              className="flex min-h-[44px] w-full items-center gap-2.5 rounded-[18px] px-3.5 text-start font-display text-[13px] font-bold text-[#f3efe2] outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
             >
               <BarChart3 className="h-4 w-4 flex-none text-gold-400" strokeWidth={2.2} aria-hidden />
               <span className="min-w-0 flex-1 truncate">{t.profile.recentActivityHeading}</span>
@@ -264,10 +301,10 @@ export default function MobileHomeDashboard({
         <div aria-hidden className="absolute -right-12 -top-12 h-52 w-52 rounded-full bg-gold-500/15 blur-3xl" />
         <div className="relative z-10 max-w-[58%] pt-1">
           <p className="font-display text-[25px] font-bold leading-[1.08] text-[#fbf6e8]">
-            {isAmharic ? `እንኳን ደህና መጡ፣ ${name}!` : <>Welcome back,<br /><span className="text-gold-400">{name}!</span></>}
+            {welcome}
           </p>
           <p className="mt-3 text-[13px] leading-5 text-[#aeb5c3]">
-            {isAmharic ? "በየቀኑ በእግዚአብሔር ቃል ማደግዎን ይቀጥሉ።" : "Keep growing in God’s Word every day."}
+            {t.home.welcomeSubtitle}
           </p>
         </div>
         <div aria-hidden className="absolute inset-y-0 right-0 w-[48%] overflow-hidden">
@@ -277,35 +314,35 @@ export default function MobileHomeDashboard({
         </div>
       </motion.section>
 
-      <motion.section {...entrance(0.03)} aria-label={isAmharic ? "የተጫዋች እድገት" : "Player progress"} className="grid grid-cols-3 gap-2">
+      <motion.section {...entrance(0.03)} aria-label={t.home.playerProgressLabel} className="grid grid-cols-3 gap-2">
         <div className={`${cardSurface} flex min-h-[118px] flex-col p-3`}>
           <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f97a7]">{t.common.level}</span>
           <span className="mt-auto font-display text-3xl font-bold text-gold-400">{level}</span>
-          <span className="mt-1 text-[11px] text-[#aab1c0]">{isAmharic ? "የአሁኑ ደረጃ" : "Current level"}</span>
+          <span className="mt-1 text-[11px] text-[#aab1c0]">{t.home.currentLevel}</span>
         </div>
         <div className={`${cardSurface} col-span-1 flex min-h-[118px] flex-col p-3`}>
-          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f97a7]">{isAmharic ? "የXP እድገት" : "XP Progress"}</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f97a7]">{t.home.xpProgress}</span>
           <span className="mt-auto font-display text-lg font-bold text-[#f7f0dc]">{xpIntoLevel} <span className="text-xs text-[#8f97a7]">/ {xpForNextLevel}</span></span>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-gold-300 to-gold-600" style={{ width: `${progressPct}%` }} /></div>
           <span className="mt-1.5 text-[10px] text-[#8f97a7]">{progressPct}% · {totalXp.toLocaleString()} XP</span>
         </div>
         <div className={`${cardSurface} flex min-h-[118px] flex-col p-3`}>
-          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f97a7]">{isAmharic ? "ተከታታይ" : "Streak"}</span>
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8f97a7]">{t.home.streak}</span>
           <Flame className={`mt-auto h-6 w-6 ${streak > 0 ? "text-streak-400" : "text-[#667084]"}`} strokeWidth={1.8} aria-hidden />
-          <span className="mt-1 font-display text-lg font-bold text-[#f7f0dc]">{streak} <span className="text-xs font-normal text-[#aab1c0]">{isAmharic ? "ቀን" : streak === 1 ? "day" : "days"}</span></span>
+          <span className="mt-1 font-display text-lg font-bold text-[#f7f0dc]">{renderStreakCount(t.home.streakDaysLower, "text-xs font-normal text-[#aab1c0]")}</span>
         </div>
       </motion.section>
 
       <motion.div {...entrance(0.05)}>
         <Link href="/learn" onClick={hapticLight} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-gold-300 via-gold-400 to-gold-600 px-5 text-sm font-bold text-navy-950 shadow-[0_10px_24px_rgba(201,154,46,0.25),inset_0_1px_0_rgba(255,255,255,0.55)] outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950">
-          {isAmharic ? "ጉዞውን ይቀጥሉ" : "Continue Journey"}<ArrowRight className="h-4 w-4" aria-hidden />
+          {t.home.continueJourney}<ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </motion.div>
 
       <motion.section {...entrance(0.07)} className={`${cardSurface} flex items-center gap-3 p-4`}>
         <span className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl border border-gold-500/25 bg-gold-500/10 text-gold-300"><BookOpen className="h-5 w-5" strokeWidth={1.8} aria-hidden /></span>
         <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">{isAmharic ? "የዛሬ ጥቅስ" : "Today’s Verse"}</span><span className="flex-none text-[10px] font-bold text-gold-300">{verse.reference}</span></div>
+          <div className="flex items-center justify-between gap-2"><span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold-400">{t.home.todaysVerse}</span><span className="flex-none text-[10px] font-bold text-gold-300">{verse.reference}</span></div>
           <p className="mt-1 line-clamp-2 font-display text-[13px] italic leading-5 text-[#e9e4d8]">“{verseText}”</p>
         </div>
         <ChevronRight className="h-4 w-4 flex-none text-[#747d8e]" aria-hidden />
@@ -338,15 +375,16 @@ export default function MobileHomeDashboard({
 
 // Mission 37 — native app only: compact replacement for the website footer's
 // links (app/page.tsx hides the full footer on the native Home screen).
-// Same destinations and labels as components/Footer.tsx.
+// Same destinations as components/Footer.tsx; labels localized (Mission 37C).
 export function MobileHomeFooterLinks() {
+  const { t } = useLanguage();
   return (
     <nav aria-label="Footer" className="flex flex-wrap items-center justify-center px-3 text-xs text-[#c3c9d5]">
       {[
-        ["/about", "About"],
-        ["/privacy", "Privacy"],
-        ["/terms", "Terms"],
-        ["/support", "Support"],
+        ["/about", t.home.footer.about],
+        ["/privacy", t.home.footer.privacy],
+        ["/terms", t.home.footer.terms],
+        ["/support", t.home.footer.support],
       ].map(([href, label], index) => (
         <span key={href} className="flex items-center">
           {index > 0 && <span aria-hidden className="px-0.5 text-gold-500/60">•</span>}

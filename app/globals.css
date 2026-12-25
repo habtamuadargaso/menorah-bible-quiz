@@ -123,20 +123,25 @@ html.high-contrast .text-slate-500 {
 }
 
 /* Skip-to-content link (Part 7) — visually hidden until focused, so
-   keyboard/screen-reader users can bypass repeated header nav. */
+   keyboard/screen-reader users can bypass repeated header nav.
+   Mission 37C — hidden above the top edge instead of at left:-9999px: in RTL
+   (Arabic) a far-left offset becomes scrollable overflow (~10,000px wide
+   page). Vertical offset is direction-neutral; logical properties keep the
+   focused link in the inline-start corner for both LTR and RTL. */
 .skip-to-content {
   position: absolute;
-  left: -9999px;
+  inset-inline-start: 0;
   top: 0;
+  transform: translateY(-100%);
   z-index: 100;
   background: #e8c15f;
   color: #080d22;
   padding: 0.75rem 1.25rem;
-  border-radius: 0 0 0.5rem 0;
+  border-end-end-radius: 0.5rem;
   font-weight: 700;
 }
 .skip-to-content:focus {
-  left: 0;
+  transform: none;
 }
 
 /* Minimum 44x44px touch target (Part 6/7) for icon-only controls, applied

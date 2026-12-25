@@ -637,4 +637,33 @@ export const en: UIStrings = {
       button: "View Tutorial Again",
     },
   },
+  // Mission 37C — Home dashboard copy (moved verbatim from MobileHomeDashboard.tsx).
+  home: {
+    welcomeBack: "Welcome back,\n{name}!",
+    welcomeSubtitle: "Keep growing in God’s Word every day.",
+    playerProgressLabel: "Player progress",
+    currentLevel: "Current level",
+    xpProgress: "XP Progress",
+    streak: "Streak",
+    streakDays: { one: "{count} Day", other: "{count} Days" },
+    streakDaysLower: { one: "{count} day", other: "{count} days" },
+    continueJourney: "Continue Journey",
+    playNow: "Play Now",
+    specialModes: "Special Modes",
+    todaysVerse: "Today’s Verse",
+    activityEmpty: "Your activity will appear here as you learn and play.",
+    modes: {
+      solo: { title: "Solo Quiz", subtitle: "Learn through 10 levels" },
+      friends: { subtitle: "Pass and play together" },
+      live: { title: "Live Battle", subtitle: "Create or join a room" },
+      church: { subtitle: "Host a church competition" },
+      daily: { title: "Daily Challenge", subtitle: "Today's Bible challenge" },
+    },
+    footer: {
+      about: "About",
+      privacy: "Privacy",
+      terms: "Terms",
+      support: "Support",
+    },
+  },
 };

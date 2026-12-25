@@ -640,4 +640,31 @@ export const am: UIStrings = {
       button: "መመሪያውን እንደገና ይመልከቱ",
     },
   },
+  // Mission 37C — Home dashboard copy (moved verbatim from MobileHomeDashboard.tsx).
+  home: {
+    welcomeBack: "እንኳን ደህና መጡ፣ {name}!",
+    welcomeSubtitle: "በየቀኑ በእግዚአብሔር ቃል ማደግዎን ይቀጥሉ።",
+    playerProgressLabel: "የተጫዋች እድገት",
+    currentLevel: "የአሁኑ ደረጃ",
+    xpProgress: "የXP እድገት",
+    streak: "ተከታታይ",
+    streakDays: { one: "{count} ቀን", other: "{count} ቀን" },
+    streakDaysLower: { one: "{count} ቀን", other: "{count} ቀን" },
+    continueJourney: "ጉዞውን ይቀጥሉ",
+    playNow: "አሁን ይጫወቱ",
+    specialModes: "ልዩ ሁነታዎች",
+    todaysVerse: "የዛሬ ጥቅስ",
+    activityEmpty: "ሲማሩ እና ሲጫወቱ እንቅስቃሴዎ እዚህ ይታያል።",
+    modes: {
+      solo: { title: "ብቸኛ ጥያቄ", subtitle: "በ10 ደረጃዎች ይማሩ" },
+      friends: { subtitle: "በአንድ መሣሪያ ይጫወቱ" },
+      live: { title: "የቀጥታ ውድድር", subtitle: "ክፍል ይፍጠሩ ወይም ይቀላቀሉ" },
+      church: { subtitle: "የቡድን ውድድር ያስተናግዱ" },
+      daily: { title: "የዕለቱ ፈተና", subtitle: "የዕለቱን ፈተና ይጫወቱ" },
+    },
+    // English placeholders = the labels Amharic players see today. Drafted
+    // Amharic labels await native review in pendingReview.ts; replace these
+    // only with reviewer-approved text.
+    footer: { about: "About", privacy: "Privacy", terms: "Terms", support: "Support" },
+  },
 };

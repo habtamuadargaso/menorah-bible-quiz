@@ -18,6 +18,17 @@ export interface CategoryText {
  * reviewed translation is added, per the project's rule against
  * auto-translating Scripture without human review.
  */
+/** CLDR plural categories (Intl.PluralRules). Only "other" is required;
+ * each language supplies the categories its grammar uses. */
+export interface PluralForms {
+  zero?: string;
+  one?: string;
+  two?: string;
+  few?: string;
+  many?: string;
+  other: string;
+}
+
 export type DeepPartial<T> = {
   [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]> : T[K];
 };
@@ -638,6 +649,39 @@ export interface UIStrings {
       heading: string;
       description: string;
       button: string;
+    };
+  };
+  /** Mission 37C — Home dashboard (native app + mobile website). */
+  home: {
+    /** "{name}" is the player's display name; "\n" is a line break. */
+    welcomeBack: string;
+    welcomeSubtitle: string;
+    /** Accessible name of the progress panel (screen readers only). */
+    playerProgressLabel: string;
+    currentLevel: string;
+    xpProgress: string;
+    streak: string;
+    /** "{count}" is the number of days; forms follow Intl.PluralRules. */
+    streakDays: PluralForms;
+    /** Lowercase variant used by the mobile website card ("2 days"). */
+    streakDaysLower: PluralForms;
+    continueJourney: string;
+    playNow: string;
+    specialModes: string;
+    todaysVerse: string;
+    activityEmpty: string;
+    modes: {
+      solo: { title: string; subtitle: string };
+      friends: { subtitle: string };
+      live: { title: string; subtitle: string };
+      church: { subtitle: string };
+      daily: { title: string; subtitle: string };
+    };
+    footer: {
+      about: string;
+      privacy: string;
+      terms: string;
+      support: string;
     };
   };
 }
