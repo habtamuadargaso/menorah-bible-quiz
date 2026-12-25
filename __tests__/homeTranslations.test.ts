@@ -109,12 +109,12 @@ describe("Home / Learn / campaign translation coverage (Missions 37C–37D)", ()
     expect(scripture).toEqual([]);
   });
 
-  it("Japanese stays empty in ja.ts (review policy) — its Home text exists only as drafts", () => {
+  it("Japanese stays empty in ja.ts (review policy) — its Home text lives only in drafts or approved.json", () => {
     expect(TRANSLATIONS.ja).toEqual({});
-    expect(PENDING_REVIEW.ja?.home).toBeDefined();
+    expect(lookup(PENDING_REVIEW.ja, "home") ?? lookup(APPROVED.ja, "home")).toBeDefined();
   });
 
-  it("English is never drafted; Amharic drafts are exactly its listed English placeholders", () => {
+  it("English is never drafted; Amharic drafts/approvals cover exactly its listed English placeholders", () => {
     expect(PENDING_REVIEW.en).toBeUndefined();
     const amDrafts: string[] = [];
     const collect = (node: unknown, prefix: string) => {
@@ -124,7 +124,9 @@ describe("Home / Learn / campaign translation coverage (Missions 37C–37D)", ()
       }
     };
     collect(PENDING_REVIEW.am ?? {}, "");
-    expect(amDrafts.sort()).toEqual([...(ENGLISH_PLACEHOLDERS.am ?? [])].sort());
+    // Before release every placeholder has a draft; after release the drafts move to approved.json.
+    for (const path of amDrafts) expect(ENGLISH_PLACEHOLDERS.am ?? []).toContain(path);
+    for (const path of ENGLISH_PLACEHOLDERS.am ?? []) expect(lookup(PENDING_REVIEW.am, path) ?? lookup(APPROVED.am, path)).toBeDefined();
     // and each placeholder really is the English text today
     for (const path of ENGLISH_PLACEHOLDERS.am ?? []) expect(lookup(TRANSLATIONS.am, path)).toBe(lookup(en, path));
   });
