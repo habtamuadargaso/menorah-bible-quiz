@@ -25,25 +25,25 @@ export default function Footer() {
           href="/about"
           className="inline-flex min-h-[44px] items-center rounded px-2 py-2.5 underline decoration-dotted underline-offset-2 outline-none transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
         >
-          About
+          {t.home.footer.about}
         </Link>
         <Link
           href="/privacy"
           className="inline-flex min-h-[44px] items-center rounded px-2 py-2.5 underline decoration-dotted underline-offset-2 outline-none transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
         >
-          Privacy
+          {t.home.footer.privacy}
         </Link>
         <Link
           href="/terms"
           className="inline-flex min-h-[44px] items-center rounded px-2 py-2.5 underline decoration-dotted underline-offset-2 outline-none transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
         >
-          Terms
+          {t.home.footer.terms}
         </Link>
         <Link
           href="/support"
           className="inline-flex min-h-[44px] items-center rounded px-2 py-2.5 underline decoration-dotted underline-offset-2 outline-none transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950"
         >
-          Support
+          {t.home.footer.support}
         </Link>
       </nav>
     </footer>

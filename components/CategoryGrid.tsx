@@ -1,10 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { CATEGORIES, type CategoryId } from "@/lib/categories";
-import { completeLevelCount } from "@/lib/questions";
 import { QUESTIONS_PER_LEVEL, MAX_GAME_LEVEL } from "@/lib/levels";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
+import type { LanguagePlayability } from "@/lib/questions/playability";
 import CategoryIcon from "./CategoryIcon";
 import SectionBackdrop from "./SectionBackdrop";
 
@@ -161,15 +162,48 @@ function CategoryMotif({ id, className }: { id: CategoryId; className?: string }
   }
 }
 
+type PlayabilityState =
+  | { status: "loading" }
+  | { status: "error" }
+  | { status: "ready"; data: Pick<LanguagePlayability, "playableLevelCount" | "playableRoundCount" | "totalRoundCount"> };
+
+// Mission 37D — what the Solo loader can actually serve in this language
+// (complete category rounds; see lib/questions/playability.ts). Nothing is
+// shown until it is known, so a slow or failed request never reads as "0".
+function usePlayability(lang: string): PlayabilityState {
+  const [state, setState] = useState<PlayabilityState>({ status: "loading" });
+  useEffect(() => {
+    const controller = new AbortController();
+    setState({ status: "loading" });
+    fetch(`/api/languages/playability?lang=${encodeURIComponent(lang)}`, { signal: controller.signal })
+      .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
+      .then((data: LanguagePlayability) => setState({ status: "ready", data }))
+      .catch(() => {
+        if (!controller.signal.aborted) setState({ status: "error" });
+      });
+    return () => controller.abort();
+  }, [lang]);
+  return state;
+}
+
 export default function CategoryGrid({ onSelect }: { onSelect: (categoryId: CategoryId) => void }) {
   const { t, lang } = useLanguage();
-  const isAmharic = lang === "am";
-  const readyLevels = completeLevelCount(lang);
+  const playability = usePlayability(lang);
 
+  // Every round playable → the familiar "10/10 levels ready"; otherwise count
+  // the playable category rounds so partial content is never overstated.
   const availabilityText =
-    lang === "am"
-      ? `${readyLevels}/${MAX_GAME_LEVEL} ደረጃዎች ዝግጁ · በእያንዳንዱ ጨዋታ ${QUESTIONS_PER_LEVEL} ጥያቄዎች`
-      : `${readyLevels}/${MAX_GAME_LEVEL} levels ready · ${QUESTIONS_PER_LEVEL} questions per game`;
+    playability.status !== "ready"
+      ? null
+      : playability.data.playableRoundCount === playability.data.totalRoundCount
+        ? t.campaign.levelsReady
+            .replace("{ready}", String(playability.data.playableLevelCount))
+            .replace("{total}", String(MAX_GAME_LEVEL))
+            .replace("{count}", String(QUESTIONS_PER_LEVEL))
+        : t.campaign.roundsReady
+            .replace("{ready}", String(playability.data.playableRoundCount))
+            .replace("{total}", String(playability.data.totalRoundCount))
+            .replace("{count}", String(QUESTIONS_PER_LEVEL));
 
   return (
     <section id="categories" className="relative mx-auto max-w-5xl px-5 pb-20 pt-10">
@@ -179,8 +213,8 @@ export default function CategoryGrid({ onSelect }: { onSelect: (categoryId: Cate
           {t.categoriesSection.heading}
         </h2>
         <p className="mt-2 text-[15px] text-[#a7aebd]">{t.categoriesSection.subheading}</p>
-        <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-gold-400">
-          {availabilityText}
+        <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-gold-400" aria-live="polite">
+          {availabilityText ? <bdi>{availabilityText}</bdi> : <span className="invisible">&nbsp;</span>}
         </p>
       </div>
 
@@ -229,7 +263,7 @@ export default function CategoryGrid({ onSelect }: { onSelect: (categoryId: Cate
                       : "border-gold-400/30 bg-navy-950/50 text-gold-300"
                   }`}
                 >
-                  {isAmharic ? `ጀብዱ ${adventureNumber}` : `Adventure ${adventureNumber}`}
+                  <bdi>{t.campaign.adventure.replace("{number}", adventureNumber)}</bdi>
                 </span>
 
                 <div
@@ -253,7 +287,7 @@ export default function CategoryGrid({ onSelect }: { onSelect: (categoryId: Cate
                       isPurple ? "text-purple-300" : "text-gold-500"
                     }`}
                   >
-                    {isAmharic ? "ጀብዱ ጀምር" : "Begin Adventure"}
+                    <bdi>{t.campaign.beginAdventure}</bdi>
                   </span>
                   <span
                     className={`text-sm font-bold transition-transform duration-300 group-hover:translate-x-1 ${

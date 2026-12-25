@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { ALL_LANGUAGES, type LangCode } from "@/lib/i18n/locales";
 import { TRANSLATIONS } from "@/lib/i18n/translations";
-import { HOME_TRANSLATION_KEYS, PENDING_REVIEW } from "@/lib/i18n/translations/pendingReview";
+import { ENGLISH_PLACEHOLDERS, HOME_TRANSLATION_KEYS, LEARN_TRANSLATION_KEYS, PENDING_REVIEW } from "@/lib/i18n/translations/pendingReview";
+import approvedJson from "@/lib/i18n/translations/approved.json";
 import { CATEGORIES } from "@/lib/categories";
 
-// Mission 37C — every Home key must resolve in every selectable language from
-// either a reviewed translation (the language file) or a pending-review draft
-// — never silently from the English fallback.
+// Missions 37C/37D — every Home, Learn and campaign key must resolve in every
+// selectable language from a reviewed translation (the language file or
+// approved.json) or a pending-review draft — never silently from English.
+
+const APPROVED = approvedJson as Partial<Record<LangCode, unknown>>;
+const ALL_KEYS = [...HOME_TRANSLATION_KEYS, ...LEARN_TRANSLATION_KEYS];
 
 type Tree = Record<string, unknown>;
 
@@ -17,6 +21,7 @@ function lookup(tree: unknown, path: string): unknown {
 /** Expands "categories.*.title" and plural objects into concrete leaf paths. */
 function leafPaths(key: string): string[] {
   if (key === "categories.*.title") return CATEGORIES.map(({ id }) => `categories.${id}.title`);
+  if (key === "categories.*.blurb") return CATEGORIES.map(({ id }) => `categories.${id}.blurb`);
   return [key];
 }
 
@@ -30,13 +35,13 @@ function placeholders(text: string): string[] {
 
 const en = TRANSLATIONS.en;
 
-describe("Home translation coverage (Mission 37C)", () => {
+describe("Home / Learn / campaign translation coverage (Missions 37C–37D)", () => {
   for (const { code } of ALL_LANGUAGES) {
-    it(`${code}: every Home key is translated or drafted for review`, () => {
+    it(`${code}: every key is translated, approved or drafted for review`, () => {
       const missing: string[] = [];
-      for (const { key } of HOME_TRANSLATION_KEYS) {
+      for (const { key } of ALL_KEYS) {
         for (const path of leafPaths(key)) {
-          const reviewed = lookup(TRANSLATIONS[code], path);
+          const reviewed = lookup(APPROVED[code], path) ?? lookup(TRANSLATIONS[code], path);
           const draft = lookup(PENDING_REVIEW[code], path);
           const source = lookup(en, path);
           if (source && typeof source === "object") {
@@ -63,7 +68,7 @@ describe("Home translation coverage (Mission 37C)", () => {
         const path = prefix ? `${prefix}.${key}` : key;
         const existing = reviewed && typeof reviewed === "object" ? (reviewed as Tree)[key] : undefined;
         if (value && typeof value === "object") walk(value, existing, path, code);
-        else if (existing !== undefined && !(code === "am" && path.startsWith("home.footer."))) overlaps.push(`${code}:${path}`);
+        else if (existing !== undefined && !(ENGLISH_PLACEHOLDERS[code as LangCode] ?? []).includes(path)) overlaps.push(`${code}:${path}`);
       }
     };
     for (const [code, draft] of Object.entries(PENDING_REVIEW)) walk(draft, TRANSLATIONS[code as LangCode], "", code);
@@ -89,12 +94,19 @@ describe("Home translation coverage (Mission 37C)", () => {
     expect(mismatches).toEqual([]);
   });
 
-  it("drafts contain no Scripture (verses are never drafted)", () => {
-    for (const draft of Object.values(PENDING_REVIEW)) {
-      expect(lookup(draft, "footer.verse")).toBeUndefined();
-      expect(lookup(draft, "result.verse")).toBeUndefined();
-      expect(lookup(draft, "bible")).toBeUndefined();
-    }
+  it("drafts and approvals contain no Scripture (verse text is never drafted)", () => {
+    // Scripture lives in footer.verse, result.verse.* and lib/bible/verses.ts;
+    // the "bible" UI section holds interface labels only (titles, buttons).
+    const scripture: string[] = [];
+    const walk = (node: unknown, prefix: string) => {
+      for (const [k, v] of Object.entries((node ?? {}) as Tree)) {
+        const path = prefix ? `${prefix}.${k}` : k;
+        if (/^(footer\.verse|result\.verse)/.test(path) || /\.(text|reference|verseQuote|verseReference)$/.test(path)) scripture.push(path);
+        if (v && typeof v === "object") walk(v, path);
+      }
+    };
+    for (const tree of [...Object.values(PENDING_REVIEW), ...Object.values(APPROVED)]) walk(tree, "");
+    expect(scripture).toEqual([]);
   });
 
   it("Japanese stays empty in ja.ts (review policy) — its Home text exists only as drafts", () => {
@@ -102,9 +114,36 @@ describe("Home translation coverage (Mission 37C)", () => {
     expect(PENDING_REVIEW.ja?.home).toBeDefined();
   });
 
-  it("English and Amharic Home copy is reviewed (not drafted), except new Amharic footer labels", () => {
+  it("English is never drafted; Amharic drafts are exactly its listed English placeholders", () => {
     expect(PENDING_REVIEW.en).toBeUndefined();
-    expect(Object.keys(PENDING_REVIEW.am ?? {})).toEqual(["home"]);
-    expect(Object.keys((PENDING_REVIEW.am?.home ?? {}) as Tree)).toEqual(["footer"]);
+    const amDrafts: string[] = [];
+    const collect = (node: unknown, prefix: string) => {
+      for (const [k, v] of Object.entries(node as Tree)) {
+        const path = prefix ? `${prefix}.${k}` : k;
+        if (v && typeof v === "object") collect(v, path); else amDrafts.push(path);
+      }
+    };
+    collect(PENDING_REVIEW.am ?? {}, "");
+    expect(amDrafts.sort()).toEqual([...(ENGLISH_PLACEHOLDERS.am ?? [])].sort());
+    // and each placeholder really is the English text today
+    for (const path of ENGLISH_PLACEHOLDERS.am ?? []) expect(lookup(TRANSLATIONS.am, path)).toBe(lookup(en, path));
+  });
+
+  it("approved.json only fills missing keys or listed placeholders, with valid placeholders, and never overlaps drafts", () => {
+    const problems: string[] = [];
+    const walk = (node: unknown, prefix: string, code: LangCode) => {
+      for (const [k, v] of Object.entries(node as Tree)) {
+        const path = prefix ? `${prefix}.${k}` : k;
+        if (v && typeof v === "object" && !("other" in (v as Tree))) { walk(v, path, code); continue; }
+        const source = lookup(en, path);
+        if (source === undefined) problems.push(`${code}:${path} not an English key`);
+        const existing = lookup(TRANSLATIONS[code], path);
+        if (existing !== undefined && !(ENGLISH_PLACEHOLDERS[code] ?? []).includes(path)) problems.push(`${code}:${path} overrides a reviewed translation`);
+        if (lookup(PENDING_REVIEW[code], path) !== undefined) problems.push(`${code}:${path} still drafted`);
+        if (typeof v === "string" && typeof source === "string" && placeholders(v).join() !== placeholders(source).join()) problems.push(`${code}:${path} placeholders`);
+      }
+    };
+    for (const [code, tree] of Object.entries(APPROVED)) walk(tree, "", code as LangCode);
+    expect(problems).toEqual([]);
   });
 });

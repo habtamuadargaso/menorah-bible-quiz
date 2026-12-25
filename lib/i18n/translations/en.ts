@@ -110,6 +110,7 @@ export const en: UIStrings = {
     xp: "XP",
     lives: "Lives",
     appName: "Menorah Bible Quiz",
+    skipToContent: "Skip to content",
   },
   difficultySection: {
     heading: "Choose Your Difficulty",
@@ -200,6 +201,13 @@ export const en: UIStrings = {
     tryLevelAgain: "Try Level {level} Again",
     practiceAgain: "Practice Again",
     quizLevel: "Quiz Level",
+    // Mission 37D — moved verbatim from CategoryGrid / MobileCampaignJourney.
+    levelsReady: "{ready}/{total} levels ready · {count} questions per game",
+    roundsReady: "{ready}/{total} rounds ready · {count} questions per game",
+    adventure: "Adventure {number}",
+    beginAdventure: "Begin Adventure",
+    levelsCompleted: "{completed} of {total} levels completed",
+    continue: "Continue",
   },
   battle: {
     newMode: "New Multiplayer Mode",

@@ -28,8 +28,7 @@ export default function MobileCampaignJourney({
   progress: CampaignProgress;
   onSelectLevel: (level: number) => void;
 }) {
-  const { t, lang } = useLanguage();
-  const isAmharic = lang === "am";
+  const { t } = useLanguage();
   const reduceMotion = useReducedMotion();
   const highestUnlocked = getHighestUnlockedLevel(categoryId, progress);
   const completedCount = Math.min(MAX_GAME_LEVEL, Math.max(0, highestUnlocked - 1));
@@ -71,9 +70,7 @@ export default function MobileCampaignJourney({
           />
         </div>
         <div className="mt-1.5 text-xs font-semibold text-[#9aa1b0]">
-          {isAmharic
-            ? `${completedCount} ከ ${MAX_GAME_LEVEL} ደረጃዎች ተጠናቅቀዋል`
-            : `${completedCount} of ${MAX_GAME_LEVEL} levels completed`}
+          <bdi>{t.campaign.levelsCompleted.replace("{completed}", String(completedCount)).replace("{total}", String(MAX_GAME_LEVEL))}</bdi>
         </div>
       </div>
 
@@ -131,7 +128,7 @@ export default function MobileCampaignJourney({
 
               {current && (
                 <span className="flex-shrink-0 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 px-4 py-1.5 text-xs font-bold text-navy-900 shadow-gold">
-                  {isAmharic ? "ቀጥል" : "Continue"}
+                  <bdi>{t.campaign.continue}</bdi>
                 </span>
               )}
 

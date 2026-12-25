@@ -3,7 +3,8 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { ALL_LANGUAGES, DEFAULT_LANG, isPlayerLanguage, type LangCode } from "./locales";
 import { TRANSLATIONS } from "./translations";
-import type { UIStrings } from "./types";
+import approvedTranslations from "./translations/approved.json";
+import type { DeepPartial, UIStrings } from "./types";
 
 const STORAGE_KEY = "menorah-bible-quiz-lang";
 
@@ -14,10 +15,29 @@ const STORAGE_KEY = "menorah-bible-quiz-lang";
 // — is removed at build time: unreviewed text is neither shown to players nor
 // shipped in the production JavaScript. Drafts sit underneath each language's
 // reviewed strings and can never override them.
-const PREVIEW_DRAFTS: typeof import("./translations/pendingReview").PENDING_REVIEW | null =
-  process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_I18N_PREVIEW_DRAFTS === "1"
-    ? (require("./translations/pendingReview") as typeof import("./translations/pendingReview")).PENDING_REVIEW
-    : null;
+const PREVIEW = (process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_I18N_PREVIEW_DRAFTS === "1"
+  ? require("./translations/pendingReview")
+  : null) as typeof import("./translations/pendingReview") | null;
+const PREVIEW_DRAFTS = PREVIEW?.PENDING_REVIEW ?? null;
+
+// Mission 37D — reviewer-approved translations promoted by
+// scripts/promote-translations.mjs. Merged in production on top of each
+// language file; the script and __tests__/homeTranslations.test.ts ensure
+// they only fill missing keys or a listed English placeholder.
+const APPROVED = approvedTranslations as Partial<Record<LangCode, DeepPartial<UIStrings>>>;
+
+function pickPaths(source: unknown, paths: readonly string[]): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const path of paths) {
+    const parts = path.split(".");
+    const value = parts.reduce<unknown>((node, part) => (node && typeof node === "object" ? (node as Record<string, unknown>)[part] : undefined), source);
+    if (value === undefined) continue;
+    let node = out;
+    for (const part of parts.slice(0, -1)) node = (node[part] ??= {}) as Record<string, unknown>;
+    node[parts[parts.length - 1]] = value;
+  }
+  return out;
+}
 
 interface LanguageContextValue {
   lang: LangCode;
@@ -92,7 +112,13 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const t = useMemo<UIStrings>(() => {
     const base = TRANSLATIONS.en as UIStrings;
     const drafts = PREVIEW_DRAFTS?.[lang];
-    return deepMerge(drafts ? deepMerge(base, drafts) : base, TRANSLATIONS[lang]);
+    let merged = deepMerge(drafts ? deepMerge(base, drafts) : base, TRANSLATIONS[lang]);
+    const approved = APPROVED[lang];
+    if (approved) merged = deepMerge(merged, approved);
+    // Preview only: drafts also replace a language file's listed English placeholders.
+    const placeholders = PREVIEW?.ENGLISH_PLACEHOLDERS[lang];
+    if (drafts && placeholders) merged = deepMerge(merged, pickPaths(drafts, placeholders));
+    return merged;
   }, [lang]);
 
   const dir: "ltr" | "rtl" = ALL_LANGUAGES.find((l) => l.code === lang)?.rtl ? "rtl" : "ltr";

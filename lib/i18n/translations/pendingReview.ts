@@ -1,24 +1,26 @@
 import type { LangCode } from "@/lib/i18n/locales";
 import type { DeepPartial, UIStrings } from "../types";
+import drafts from "./pending-review.json";
 
 // ---------------------------------------------------------------------------
-// Mission 37C — DRAFT translations, PENDING NATIVE-SPEAKER REVIEW.
+// DRAFT translations, PENDING NATIVE-SPEAKER REVIEW (Missions 37C / 37D).
 //
-// Nothing in this file is reviewed. It is NOT merged into the app by default:
-// LanguageContext.tsx only uses it when the build sets
-// NEXT_PUBLIC_I18N_PREVIEW_DRAFTS=1 (review/preview builds), so production
-// keeps showing the existing reviewed strings with English fallback — the
-// same rule ja.ts documents ("intentionally empty rather than guessed").
+// The draft text lives in pending-review.json so scripts/promote-translations.mjs
+// can move reviewer-approved strings into approved.json (merged in production)
+// without hand-editing TypeScript.
 //
-// Drafts never override an existing translation: they are merged underneath
-// each language file. Once a reviewer approves a string, move it into that
-// language's file (lib/i18n/translations/<lang>.ts) and delete it here.
-//
-// Scripture is deliberately absent: verse text is never drafted here (see
-// lib/bible/verses.ts).
+// Nothing in pending-review.json is reviewed. It is never part of a
+// production build: LanguageContext.tsx only loads this module on a local
+// development server started with NEXT_PUBLIC_I18N_PREVIEW_DRAFTS=1. Drafts
+// sit underneath each language's reviewed strings and never override them.
+// Scripture is deliberately absent (see lib/bible/verses.ts).
 // ---------------------------------------------------------------------------
 
 export const PENDING_REVIEW_STATUS = "pending-native-review" as const;
+
+export const PENDING_REVIEW = drafts as Partial<Record<LangCode, DeepPartial<UIStrings>>>;
+
+export { ENGLISH_PLACEHOLDERS } from "./englishPlaceholders";
 
 /** Every translation key the Home dashboard and its header/menu/bottom nav
  * render, with where it appears — the source for coverage checks and the
@@ -67,441 +69,37 @@ export const HOME_TRANSLATION_KEYS: ReadonlyArray<{ key: string; context: string
   { key: "settings.languageLabel", context: "Header ⋮ menu: label above the language selector." },
 ];
 
-export const PENDING_REVIEW: Partial<Record<LangCode, DeepPartial<UIStrings>>> = {
-  // am.ts is typed as complete and keeps English footer placeholders (today's
-  // behaviour), which take precedence — these appear only in the review sheet.
-  am: {
-    home: { footer: { about: "ስለ እኛ", privacy: "ግላዊነት", terms: "ውሎች", support: "ድጋፍ" } },
-  },
-
-  om: {
-    common: { guest: "Keessummaa", level: "Sadarkaa" },
-    nav: { learn: "Baradhu", battle: "Wal'aansoo" },
-    profile: { title: "Ibsa dhuunfaa", recentActivityHeading: "Sochii dhiyoo" },
-    friendsBattle: { navTitle: "Wal'aansoo hiriyootaa" },
-    church: { heading: "Haala waldaa" },
-    settings: { title: "Qindaa'ina", navLabel: "Qindaa'ina", soundLabel: "Sagalee dabalataa", languageLabel: "Afaan appii" },
-    home: {
-      welcomeBack: "Baga nagaan deebitan,\n{name}!",
-      welcomeSubtitle: "Guyyaa guyyaan Dubbii Waaqayyoo keessatti guddachuu itti fufi.",
-      playerProgressLabel: "Guddina taphataa",
-      currentLevel: "Sadarkaa ammaa",
-      xpProgress: "Guddina XP",
-      streak: "Walitti fufiinsa",
-      streakDays: { one: "Guyyaa {count}", other: "Guyyaa {count}" },
-      streakDaysLower: { one: "guyyaa {count}", other: "guyyaa {count}" },
-      continueJourney: "Imala itti fufi",
-      playNow: "Amma taphadhu",
-      specialModes: "Haalawwan addaa",
-      todaysVerse: "Lakkoofsa har'aa",
-      activityEmpty: "Sochiin kee yeroo barattuu fi taphattu as irratti mul'ata.",
-      modes: {
-        solo: { title: "Gaaffii kophaa", subtitle: "Sadarkaalee 10 keessaan baradhu" },
-        friends: { subtitle: "Walitti dabarsaa waliin taphadhaa" },
-        live: { title: "Wal'aansoo kallattii", subtitle: "Kutaa uumi ykn itti makami" },
-        church: { subtitle: "Dorgommii waldaa qopheessi" },
-        daily: { title: "Qormaata guyyaa", subtitle: "Qormaata Macaafa Qulqulluu har'aa" },
-      },
-      footer: { about: "Waa'ee", privacy: "Icciitii", terms: "Haalawwan", support: "Deeggarsa" },
-    },
-  },
-
-  ti: {
-    common: { guest: "ጋሻ", level: "ደረጃ" },
-    nav: { learn: "ተማሃር", battle: "ውድድር" },
-    profile: { title: "መግለጺ", recentActivityHeading: "ናይ ቀረባ እዋን ንጥፈታት" },
-    friendsBattle: { navTitle: "ውድድር ኣዕሩኽ" },
-    church: { heading: "ኣገባብ ቤተ ክርስቲያን" },
-    settings: { title: "ምቅናዕ", navLabel: "ምቅናዕ", soundLabel: "ድምጻዊ ተፅእኖታት", languageLabel: "ቋንቋ መተግበሪ" },
-    home: {
-      welcomeBack: "እንቋዕ ብደሓን ተመለስኩም፣\n{name}!",
-      welcomeSubtitle: "መዓልቲ መዓልቲ ብቓል እግዚኣብሔር ምዕባይ ቀጽሉ።",
-      playerProgressLabel: "ምዕባለ ተጻዋታይ",
-      currentLevel: "ህሉው ደረጃ",
-      xpProgress: "ምዕባለ XP",
-      streak: "ቀጻልነት",
-      streakDays: { one: "{count} መዓልቲ", other: "{count} መዓልቲ" },
-      streakDaysLower: { one: "{count} መዓልቲ", other: "{count} መዓልቲ" },
-      continueJourney: "ጉዕዞ ቀጽል",
-      playNow: "ሕጂ ተጻወት",
-      specialModes: "ፍሉያት ኣገባባት",
-      todaysVerse: "ጥቕሲ ናይ ሎሚ",
-      activityEmpty: "ክትመሃርን ክትጻወትን ከለኻ ንጥፈታትካ ኣብዚ ክርአ እዩ።",
-      modes: {
-        solo: { title: "ውልቃዊ ሕቶታት", subtitle: "ብ10 ደረጃታት ተማሃር" },
-        friends: { subtitle: "ብተራ ሓቢርኩም ተጻወቱ" },
-        live: { title: "ቀጥታ ውድድር", subtitle: "ክፍሊ ፍጠር ወይ ተሓወስ" },
-        church: { subtitle: "ውድድር ቤተ ክርስቲያን ኣዳሉ" },
-        daily: { title: "ዕለታዊ ብድሆ", subtitle: "ናይ ሎሚ ብድሆ መጽሓፍ ቅዱስ" },
-      },
-      footer: { about: "ብዛዕባና", privacy: "ምስጢራዊነት", terms: "ውዕላት", support: "ደገፍ" },
-    },
-  },
-
-  es: {
-    common: { guest: "Invitado", level: "Nivel" },
-    nav: { learn: "Aprender", battle: "Batalla" },
-    profile: { title: "Perfil", recentActivityHeading: "Actividad reciente" },
-    friendsBattle: { navTitle: "Batalla entre amigos" },
-    church: { heading: "Modo iglesia" },
-    settings: { title: "Ajustes", navLabel: "Ajustes", soundLabel: "Efectos de sonido", languageLabel: "Idioma de la app" },
-    home: {
-      welcomeBack: "¡Hola de nuevo,\n{name}!",
-      welcomeSubtitle: "Sigue creciendo cada día en la Palabra de Dios.",
-      playerProgressLabel: "Progreso del jugador",
-      currentLevel: "Nivel actual",
-      xpProgress: "Progreso de XP",
-      streak: "Racha",
-      streakDays: { one: "{count} día", many: "{count} días", other: "{count} días" },
-      streakDaysLower: { one: "{count} día", many: "{count} días", other: "{count} días" },
-      continueJourney: "Continuar el viaje",
-      playNow: "Juega ahora",
-      specialModes: "Modos especiales",
-      todaysVerse: "Versículo del día",
-      activityEmpty: "Tu actividad aparecerá aquí a medida que aprendas y juegues.",
-      modes: {
-        solo: { title: "Quiz individual", subtitle: "Aprende en 10 niveles" },
-        friends: { subtitle: "Pásalo y jueguen juntos" },
-        live: { title: "Batalla en vivo", subtitle: "Crea una sala o únete" },
-        church: { subtitle: "Organiza una competencia en tu iglesia" },
-        daily: { title: "Desafío diario", subtitle: "El desafío bíblico de hoy" },
-      },
-      footer: { about: "Acerca de", privacy: "Privacidad", terms: "Términos", support: "Soporte" },
-    },
-  },
-
-  fr: {
-    common: { guest: "Invité", level: "Niveau" },
-    nav: { learn: "Apprendre", battle: "Duel" },
-    profile: { title: "Profil", recentActivityHeading: "Activité récente" },
-    friendsBattle: { navTitle: "Duel entre amis" },
-    church: { heading: "Mode Église" },
-    settings: { title: "Paramètres", navLabel: "Paramètres", soundLabel: "Effets sonores", languageLabel: "Langue de l’app" },
-    home: {
-      welcomeBack: "Bon retour,\n{name} !",
-      welcomeSubtitle: "Continuez à grandir chaque jour dans la Parole de Dieu.",
-      playerProgressLabel: "Progression du joueur",
-      currentLevel: "Niveau actuel",
-      xpProgress: "Progression XP",
-      streak: "Série",
-      streakDays: { one: "{count} jour", many: "{count} jours", other: "{count} jours" },
-      streakDaysLower: { one: "{count} jour", many: "{count} jours", other: "{count} jours" },
-      continueJourney: "Continuer le parcours",
-      playNow: "Jouer maintenant",
-      specialModes: "Modes spéciaux",
-      todaysVerse: "Verset du jour",
-      activityEmpty: "Votre activité apparaîtra ici au fil de vos apprentissages et de vos parties.",
-      modes: {
-        solo: { title: "Quiz solo", subtitle: "Apprenez en 10 niveaux" },
-        friends: { subtitle: "Passez l’appareil et jouez ensemble" },
-        live: { title: "Duel en direct", subtitle: "Créez ou rejoignez un salon" },
-        church: { subtitle: "Organisez une compétition à l’église" },
-        daily: { title: "Défi quotidien", subtitle: "Le défi biblique du jour" },
-      },
-      footer: { about: "À propos", privacy: "Confidentialité", terms: "Conditions", support: "Assistance" },
-    },
-  },
-
-  ar: {
-    common: { guest: "ضيف", level: "المستوى" },
-    nav: { learn: "تعلّم", battle: "تحدٍّ" },
-    profile: { title: "الملف الشخصي", recentActivityHeading: "النشاط الأخير" },
-    friendsBattle: { navTitle: "تحدي الأصدقاء" },
-    church: { heading: "وضع الكنيسة" },
-    settings: { title: "الإعدادات", navLabel: "الإعدادات", soundLabel: "المؤثرات الصوتية", languageLabel: "لغة التطبيق" },
-    home: {
-      welcomeBack: "مرحبًا بعودتك،\n{name}!",
-      welcomeSubtitle: "استمر في النمو في كلمة الله كل يوم.",
-      playerProgressLabel: "تقدّم اللاعب",
-      currentLevel: "المستوى الحالي",
-      xpProgress: "تقدّم XP",
-      streak: "سلسلة الأيام",
-      streakDays: { zero: "{count} يوم", one: "{count} يوم", two: "{count} يومان", few: "{count} أيام", many: "{count} يومًا", other: "{count} يوم" },
-      streakDaysLower: { zero: "{count} يوم", one: "{count} يوم", two: "{count} يومان", few: "{count} أيام", many: "{count} يومًا", other: "{count} يوم" },
-      continueJourney: "تابع رحلتك",
-      playNow: "العب الآن",
-      specialModes: "أوضاع خاصة",
-      todaysVerse: "آية اليوم",
-      activityEmpty: "سيظهر نشاطك هنا أثناء التعلّم واللعب.",
-      modes: {
-        solo: { title: "اختبار فردي", subtitle: "تعلّم عبر 10 مستويات" },
-        friends: { subtitle: "تبادلوا الجهاز والعبوا معًا" },
-        live: { title: "تحدٍّ مباشر", subtitle: "أنشئ غرفة أو انضم إليها" },
-        church: { subtitle: "استضف مسابقة كنسية" },
-        daily: { title: "التحدي اليومي", subtitle: "تحدي الكتاب المقدس اليوم" },
-      },
-      footer: { about: "حول", privacy: "الخصوصية", terms: "الشروط", support: "الدعم" },
-    },
-  },
-
-  pt: {
-    common: { guest: "Convidado", level: "Nível" },
-    nav: { learn: "Aprender", battle: "Batalha" },
-    profile: { title: "Perfil", recentActivityHeading: "Atividade recente" },
-    friendsBattle: { navTitle: "Batalha entre amigos" },
-    church: { heading: "Modo igreja" },
-    settings: { title: "Configurações", navLabel: "Configurações", soundLabel: "Efeitos sonoros", languageLabel: "Idioma do app" },
-    home: {
-      welcomeBack: "Olá de novo,\n{name}!",
-      welcomeSubtitle: "Continue crescendo na Palavra de Deus todos os dias.",
-      playerProgressLabel: "Progresso do jogador",
-      currentLevel: "Nível atual",
-      xpProgress: "Progresso de XP",
-      streak: "Sequência",
-      streakDays: { one: "{count} dia", many: "{count} dias", other: "{count} dias" },
-      streakDaysLower: { one: "{count} dia", many: "{count} dias", other: "{count} dias" },
-      continueJourney: "Continuar a jornada",
-      playNow: "Jogue agora",
-      specialModes: "Modos especiais",
-      todaysVerse: "Versículo do dia",
-      activityEmpty: "Sua atividade aparecerá aqui conforme você aprende e joga.",
-      modes: {
-        solo: { title: "Quiz individual", subtitle: "Aprenda em 10 níveis" },
-        friends: { subtitle: "Passe o aparelho e joguem juntos" },
-        live: { title: "Batalha ao vivo", subtitle: "Crie ou entre em uma sala" },
-        church: { subtitle: "Organize uma competição na igreja" },
-        daily: { title: "Desafio diário", subtitle: "O desafio bíblico de hoje" },
-      },
-      footer: { about: "Sobre", privacy: "Privacidade", terms: "Termos", support: "Suporte" },
-    },
-  },
-
-  sw: {
-    common: { guest: "Mgeni", level: "Kiwango" },
-    nav: { learn: "Jifunze", battle: "Shindano" },
-    profile: { title: "Wasifu", recentActivityHeading: "Shughuli za hivi karibuni" },
-    friendsBattle: { navTitle: "Mashindano ya marafiki" },
-    church: { heading: "Hali ya kanisa" },
-    settings: { title: "Mipangilio", navLabel: "Mipangilio", soundLabel: "Sauti za athari", languageLabel: "Lugha ya programu" },
-    home: {
-      welcomeBack: "Karibu tena,\n{name}!",
-      welcomeSubtitle: "Endelea kukua katika Neno la Mungu kila siku.",
-      playerProgressLabel: "Maendeleo ya mchezaji",
-      currentLevel: "Kiwango cha sasa",
-      xpProgress: "Maendeleo ya XP",
-      streak: "Mfululizo",
-      streakDays: { one: "Siku {count}", other: "Siku {count}" },
-      streakDaysLower: { one: "siku {count}", other: "siku {count}" },
-      continueJourney: "Endelea na safari",
-      playNow: "Cheza sasa",
-      specialModes: "Njia maalum",
-      todaysVerse: "Mstari wa leo",
-      activityEmpty: "Shughuli zako zitaonekana hapa unapojifunza na kucheza.",
-      modes: {
-        solo: { title: "Maswali ya peke yako", subtitle: "Jifunze kupitia viwango 10" },
-        friends: { subtitle: "Pasianeni na mcheze pamoja" },
-        live: { title: "Mashindano ya moja kwa moja", subtitle: "Unda au jiunge na chumba" },
-        church: { subtitle: "Andaa shindano la kanisa" },
-        daily: { title: "Changamoto ya kila siku", subtitle: "Changamoto ya Biblia ya leo" },
-      },
-      footer: { about: "Kuhusu", privacy: "Faragha", terms: "Masharti", support: "Msaada" },
-    },
-  },
-
-  hi: {
-    common: { guest: "अतिथि", level: "स्तर" },
-    nav: { learn: "सीखें", battle: "प्रतियोगिता" },
-    profile: { title: "प्रोफ़ाइल", recentActivityHeading: "हाल की गतिविधि" },
-    friendsBattle: { navTitle: "दोस्तों की प्रतियोगिता" },
-    church: { heading: "चर्च मोड" },
-    settings: { title: "सेटिंग्स", navLabel: "सेटिंग्स", soundLabel: "ध्वनि प्रभाव", languageLabel: "ऐप की भाषा" },
-    home: {
-      welcomeBack: "फिर से स्वागत है,\n{name}!",
-      welcomeSubtitle: "हर दिन परमेश्वर के वचन में बढ़ते रहें।",
-      playerProgressLabel: "खिलाड़ी की प्रगति",
-      currentLevel: "वर्तमान स्तर",
-      xpProgress: "XP प्रगति",
-      streak: "लगातार दिन",
-      streakDays: { one: "{count} दिन", other: "{count} दिन" },
-      streakDaysLower: { one: "{count} दिन", other: "{count} दिन" },
-      continueJourney: "यात्रा जारी रखें",
-      playNow: "अभी खेलें",
-      specialModes: "विशेष मोड",
-      todaysVerse: "आज का वचन",
-      activityEmpty: "जैसे-जैसे आप सीखेंगे और खेलेंगे, आपकी गतिविधि यहाँ दिखाई देगी।",
-      modes: {
-        solo: { title: "एकल क्विज़", subtitle: "10 स्तरों में सीखें" },
-        friends: { subtitle: "बारी-बारी से साथ खेलें" },
-        live: { title: "लाइव प्रतियोगिता", subtitle: "रूम बनाएँ या उसमें शामिल हों" },
-        church: { subtitle: "चर्च प्रतियोगिता आयोजित करें" },
-        daily: { title: "दैनिक चुनौती", subtitle: "आज की बाइबिल चुनौती" },
-      },
-      footer: { about: "परिचय", privacy: "गोपनीयता", terms: "शर्तें", support: "सहायता" },
-    },
-  },
-
-  zh: {
-    common: { guest: "访客", level: "等级" },
-    nav: { learn: "学习", battle: "对战" },
-    profile: { title: "个人资料", recentActivityHeading: "最近动态" },
-    friendsBattle: { navTitle: "好友对战" },
-    church: { heading: "教会模式" },
-    settings: { title: "设置", navLabel: "设置", soundLabel: "音效", languageLabel: "应用语言" },
-    home: {
-      welcomeBack: "欢迎回来，\n{name}！",
-      welcomeSubtitle: "每天在神的话语中不断成长。",
-      playerProgressLabel: "玩家进度",
-      currentLevel: "当前等级",
-      xpProgress: "经验值进度",
-      streak: "连续天数",
-      streakDays: { other: "{count} 天" },
-      streakDaysLower: { other: "{count} 天" },
-      continueJourney: "继续旅程",
-      playNow: "立即开始",
-      specialModes: "特别模式",
-      todaysVerse: "今日经文",
-      activityEmpty: "你在学习和游戏时的动态会显示在这里。",
-      modes: {
-        solo: { title: "单人问答", subtitle: "通过 10 个关卡学习" },
-        friends: { subtitle: "轮流传递，一起来玩" },
-        live: { title: "实时对战", subtitle: "创建或加入房间" },
-        church: { subtitle: "举办教会比赛" },
-        daily: { title: "每日挑战", subtitle: "今日圣经挑战" },
-      },
-      footer: { about: "关于", privacy: "隐私", terms: "条款", support: "支持" },
-    },
-  },
-
-  ko: {
-    common: { guest: "게스트", level: "레벨" },
-    nav: { learn: "학습", battle: "대결" },
-    profile: { title: "프로필", recentActivityHeading: "최근 활동" },
-    friendsBattle: { navTitle: "친구 대결" },
-    church: { heading: "교회 모드" },
-    settings: { title: "설정", navLabel: "설정", soundLabel: "효과음", languageLabel: "앱 언어" },
-    home: {
-      welcomeBack: "다시 오신 것을 환영해요,\n{name}님!",
-      welcomeSubtitle: "매일 하나님의 말씀 안에서 계속 자라가세요.",
-      playerProgressLabel: "플레이어 진행 상황",
-      currentLevel: "현재 레벨",
-      xpProgress: "XP 진행도",
-      streak: "연속 기록",
-      streakDays: { other: "{count}일" },
-      streakDaysLower: { other: "{count}일" },
-      continueJourney: "여정 계속하기",
-      playNow: "지금 플레이",
-      specialModes: "특별 모드",
-      todaysVerse: "오늘의 말씀",
-      activityEmpty: "학습하고 플레이하면 활동 내역이 여기에 표시됩니다.",
-      modes: {
-        solo: { title: "솔로 퀴즈", subtitle: "10단계로 배우기" },
-        friends: { subtitle: "번갈아 함께 플레이" },
-        live: { title: "실시간 대결", subtitle: "방 만들기 또는 참여" },
-        church: { subtitle: "교회 대회 열기" },
-        daily: { title: "일일 챌린지", subtitle: "오늘의 성경 챌린지" },
-      },
-      footer: { about: "소개", privacy: "개인정보", terms: "약관", support: "지원" },
-    },
-  },
-
-  de: {
-    common: { guest: "Gast", level: "Stufe" },
-    nav: { learn: "Lernen", battle: "Duell" },
-    profile: { title: "Profil", recentActivityHeading: "Letzte Aktivitäten" },
-    friendsBattle: { navTitle: "Freunde-Duell" },
-    church: { heading: "Gemeindemodus" },
-    settings: { title: "Einstellungen", navLabel: "Einstellungen", soundLabel: "Soundeffekte", languageLabel: "App-Sprache" },
-    home: {
-      welcomeBack: "Willkommen zurück,\n{name}!",
-      welcomeSubtitle: "Wachse jeden Tag weiter in Gottes Wort.",
-      playerProgressLabel: "Spielerfortschritt",
-      currentLevel: "Aktuelle Stufe",
-      xpProgress: "XP-Fortschritt",
-      streak: "Serie",
-      streakDays: { one: "{count} Tag", other: "{count} Tage" },
-      streakDaysLower: { one: "{count} Tag", other: "{count} Tage" },
-      continueJourney: "Reise fortsetzen",
-      playNow: "Jetzt spielen",
-      specialModes: "Spezialmodi",
-      todaysVerse: "Vers des Tages",
-      activityEmpty: "Deine Aktivitäten erscheinen hier, während du lernst und spielst.",
-      modes: {
-        solo: { title: "Solo-Quiz", subtitle: "Lerne in 10 Stufen" },
-        friends: { subtitle: "Gerät weitergeben und gemeinsam spielen" },
-        live: { title: "Live-Duell", subtitle: "Raum erstellen oder beitreten" },
-        church: { subtitle: "Veranstalte einen Gemeindewettbewerb" },
-        daily: { title: "Tägliche Challenge", subtitle: "Die Bibel-Challenge von heute" },
-      },
-      footer: { about: "Über uns", privacy: "Datenschutz", terms: "Bedingungen", support: "Hilfe" },
-    },
-  },
-
-  it: {
-    common: { guest: "Ospite", level: "Livello" },
-    nav: { learn: "Impara", battle: "Sfida" },
-    profile: { title: "Profilo", recentActivityHeading: "Attività recenti" },
-    friendsBattle: { navTitle: "Sfida tra amici" },
-    church: { heading: "Modalità chiesa" },
-    settings: { title: "Impostazioni", navLabel: "Impostazioni", soundLabel: "Effetti sonori", languageLabel: "Lingua dell’app" },
-    home: {
-      welcomeBack: "Ciao di nuovo,\n{name}!",
-      welcomeSubtitle: "Continua a crescere ogni giorno nella Parola di Dio.",
-      playerProgressLabel: "Progressi del giocatore",
-      currentLevel: "Livello attuale",
-      xpProgress: "Progressi XP",
-      streak: "Serie",
-      streakDays: { one: "{count} giorno", many: "{count} giorni", other: "{count} giorni" },
-      streakDaysLower: { one: "{count} giorno", many: "{count} giorni", other: "{count} giorni" },
-      continueJourney: "Continua il viaggio",
-      playNow: "Gioca ora",
-      specialModes: "Modalità speciali",
-      todaysVerse: "Versetto del giorno",
-      activityEmpty: "La tua attività apparirà qui mentre impari e giochi.",
-      modes: {
-        solo: { title: "Quiz in solitario", subtitle: "Impara in 10 livelli" },
-        friends: { subtitle: "Passa il telefono e giocate insieme" },
-        live: { title: "Sfida dal vivo", subtitle: "Crea o entra in una stanza" },
-        church: { subtitle: "Organizza una gara in chiesa" },
-        daily: { title: "Sfida quotidiana", subtitle: "La sfida biblica di oggi" },
-      },
-      footer: { about: "Info", privacy: "Privacy", terms: "Termini", support: "Assistenza" },
-    },
-  },
-
-  // Japanese: ja.ts stays intentionally empty per its review policy. These
-  // drafts exist only for the native-speaker review and preview builds.
-  ja: {
-    common: { guest: "ゲスト", level: "レベル" },
-    nav: { home: "ホーム", learn: "学ぶ", battle: "対戦", leaderboard: "ランキング" },
-    profile: { title: "プロフィール", recentActivityHeading: "最近のアクティビティ" },
-    friendsBattle: { navTitle: "フレンド対戦" },
-    church: { heading: "教会モード" },
-    settings: { title: "設定", navLabel: "設定", soundLabel: "効果音", languageLabel: "アプリの言語" },
-    result: { correct: "正解" },
-    categories: {
-      "old-testament": { title: "旧約聖書" },
-      "new-testament": { title: "新約聖書" },
-      "life-of-jesus": { title: "イエスの生涯" },
-      apostles: { title: "使徒たち" },
-      "bible-characters": { title: "聖書の人物" },
-      "youth-challenge": { title: "ユースチャレンジ" },
-      "psalms-proverbs": { title: "詩篇と箴言" },
-      "faith-prayer": { title: "信仰と祈り" },
-      "gospel-challenge": { title: "福音チャレンジ" },
-      "hard-questions": { title: "難しい聖書の質問" },
-    },
-    home: {
-      welcomeBack: "おかえりなさい、\n{name}さん！",
-      welcomeSubtitle: "毎日、神のみことばのうちに成長し続けましょう。",
-      playerProgressLabel: "プレイヤーの進捗",
-      currentLevel: "現在のレベル",
-      xpProgress: "XP進捗",
-      streak: "連続記録",
-      streakDays: { other: "{count}日" },
-      streakDaysLower: { other: "{count}日" },
-      continueJourney: "旅を続ける",
-      playNow: "今すぐプレイ",
-      specialModes: "スペシャルモード",
-      todaysVerse: "今日のみことば",
-      activityEmpty: "学習やプレイの記録がここに表示されます。",
-      modes: {
-        solo: { title: "ソロクイズ", subtitle: "10のレベルで学ぶ" },
-        friends: { subtitle: "端末を回して一緒にプレイ" },
-        live: { title: "ライブ対戦", subtitle: "ルームを作成または参加" },
-        church: { subtitle: "教会大会を開催" },
-        daily: { title: "デイリーチャレンジ", subtitle: "今日の聖書チャレンジ" },
-      },
-      footer: { about: "概要", privacy: "プライバシー", terms: "利用規約", support: "サポート" },
-    },
-  },
-};
+/** Mission 37D — Learn, category selection and campaign screens. */
+export const LEARN_TRANSLATION_KEYS: ReadonlyArray<{ key: string; context: string }> = [
+  { key: "bible.heading", context: "Learn screen section heading." },
+  { key: "bible.subheading", context: "Learn screen section subheading." },
+  { key: "bible.dailyVerse.title", context: "Card title; the verse itself stays untranslated (Scripture policy)." },
+  { key: "bible.memoryVerse.title", context: "Card title." },
+  { key: "bible.memoryVerse.subtitle", context: "Card instructions." },
+  { key: "bible.memoryVerse.reveal", context: "Button." },
+  { key: "bible.memoryVerse.hideAgain", context: "Button." },
+  { key: "campaign.journey", context: "Campaign level list heading." },
+  { key: "campaign.passInstruction", context: "Level list / result instructions." },
+  { key: "campaign.foundation", context: "Tier name for levels 1–3." },
+  { key: "campaign.growingDisciple", context: "Tier name for levels 4–7." },
+  { key: "campaign.scriptureMaster", context: "Tier name for levels 8–10." },
+  { key: "campaign.completedAll", context: "Result screen after level 10." },
+  { key: "campaign.unlocked", context: "Result screen. {level} = number." },
+  { key: "campaign.needToUnlock", context: "Result screen." },
+  { key: "campaign.continueToLevel", context: "Result button. {level} = number." },
+  { key: "campaign.tryLevelAgain", context: "Result button. {level} = number." },
+  { key: "campaign.practiceAgain", context: "Result button." },
+  { key: "campaign.quizLevel", context: "Label." },
+  { key: "campaign.levelsReady", context: "Learn counter when every round is playable: {ready}/{total} levels, {count} questions per game." },
+  { key: "campaign.roundsReady", context: "Learn counter when only some category rounds are playable: {ready}/{total} rounds, {count} questions per game." },
+  { key: "campaign.adventure", context: "Category card label. {number} = 01–10." },
+  { key: "campaign.beginAdventure", context: "Category card button." },
+  { key: "campaign.levelsCompleted", context: "Campaign progress: {completed} of {total} levels." },
+  { key: "campaign.continue", context: "Level row button." },
+  { key: "common.skipToContent", context: "Hidden keyboard/screen-reader link (all screens)." },
+  { key: "categoriesSection.heading", context: "Learn screen heading above the category cards." },
+  { key: "categoriesSection.subheading", context: "Learn screen subheading." },
+  { key: "footer.tagline", context: "Site footer line under Learn / campaign screens. Keep the brand name." },
+  { key: "categories.*.title", context: "Category name on the Learn screen." },
+  { key: "categories.*.blurb", context: "Category description on the Learn screen." },
+];

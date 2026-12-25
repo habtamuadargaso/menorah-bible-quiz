@@ -94,7 +94,8 @@ export default function MobileTopBar({
       )}
 
       <div className="flex flex-shrink-0 items-center gap-1">
-        <div className="flex items-center gap-1 rounded-full border border-gold-500/30 bg-gold-500/[0.06] px-2 py-1 text-[11px] font-semibold text-gold-400">
+        {/* Mission 37D — dir="auto": an English-fallback "Level 1" keeps its order inside RTL. */}
+        <div dir="auto" className="flex items-center gap-1 rounded-full border border-gold-500/30 bg-gold-500/[0.06] px-2 py-1 text-[11px] font-semibold text-gold-400">
           <span className="hidden min-[370px]:inline">{t.common.level}</span>
           <span className="text-gold-300">{level}</span>
         </div>

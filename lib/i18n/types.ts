@@ -136,6 +136,8 @@ export interface UIStrings {
     xp: string;
     lives: string;
     appName: string;
+    /** Mission 37D — keyboard/screen-reader skip link. */
+    skipToContent: string;
   };
   difficultySection: {
     heading: string;
@@ -240,6 +242,16 @@ export interface UIStrings {
     tryLevelAgain: string;
     practiceAgain: string;
     quizLevel: string;
+    /** Mission 37D — Learn counter when every round is playable. {ready}/{total} levels, {count} questions per game. */
+    levelsReady: string;
+    /** Mission 37D — Learn counter when only some category rounds are playable. {ready}/{total} rounds. */
+    roundsReady: string;
+    /** Category card label. {number} = 01–10. */
+    adventure: string;
+    beginAdventure: string;
+    /** {completed} of {total} levels completed in one category. */
+    levelsCompleted: string;
+    continue: string;
   };
   battle: {
     newMode: string;

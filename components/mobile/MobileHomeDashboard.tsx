@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
@@ -41,6 +41,41 @@ const modeTheme: Record<string, { card: string; icon: string; scene: (props: { c
   church: { card: "border-fuchsia-400/60 shadow-[0_0_14px_rgba(232,121,249,0.2)]", icon: "border-fuchsia-300/50 bg-fuchsia-600/35 text-fuchsia-100", scene: ChurchScene },
   daily: { card: "border-amber-400/60 shadow-[0_0_14px_rgba(251,191,36,0.18)]", icon: "border-amber-300/50 bg-amber-600/35 text-amber-100", scene: VerseScene },
 };
+
+// Mission 37D — the medallion's tiny "Level" label is scaled down only when a
+// language's word is wider than the shield face (Afaan Oromo, Swahili,
+// Italian); labels that fit get no style at all, so the shield is unchanged.
+const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+const MEDALLION_FACE_RATIO = 0.48; // usable shield face width / medallion width
+
+function MedallionLabel({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [scale, setScale] = useState(1);
+  useIsomorphicLayoutEffect(() => {
+    const label = ref.current;
+    const medallion = label?.closest<HTMLElement>("[data-medallion]");
+    if (!label || !medallion) return;
+    const fit = () => {
+      const available = medallion.clientWidth * MEDALLION_FACE_RATIO;
+      const needed = label.scrollWidth;
+      setScale(needed > available && needed > 0 ? available / needed : 1);
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(medallion);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => observer.disconnect();
+  }, [text]);
+  return (
+    <span
+      ref={ref}
+      className="whitespace-nowrap text-[0.40625rem] font-bold uppercase tracking-[0.06em] text-gold-300"
+      style={scale < 1 ? { transform: `scale(${scale})` } : undefined}
+    >
+      {text}
+    </span>
+  );
+}
 
 // Mission 37C — Home copy comes from lib/i18n (t.home.*). Plural unit forms
 // follow Intl.PluralRules for the selected language (Arabic has six forms).
@@ -91,18 +126,18 @@ export default function MobileHomeDashboard({
   const [welcomeBefore, welcomeAfter] = splitTemplate(t.home.welcomeBack, "{name}");
   const welcome = (
     <>
-      {welcomeBefore.split("\n").map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>)}
-      <span className="text-gold-400"><bdi>{name}</bdi>{welcomeAfter}</span>
+      {welcomeBefore.split("\n").map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line && <bdi>{line}</bdi>}</Fragment>)}
+      <span className="text-gold-400"><bdi>{name}{welcomeAfter}</bdi></span>
     </>
   );
   const renderStreakCount = (forms: PluralForms, unitClassName: string) => {
     const [before, after] = splitTemplate(pluralForm(forms, streak, lang), "{count}");
     return (
-      <>
+      <bdi>
         {before.trim() && <><span className={unitClassName}>{before.trim()}</span>{before.endsWith(" ") ? " " : ""}</>}
         {streak}
         {after.trim() && <>{after.startsWith(" ") ? " " : ""}<span className={unitClassName}>{after.trim()}</span></>}
-      </>
+      </bdi>
     );
   };
   const activity = stats?.recentActivity.slice(0, 3) ?? [];
@@ -165,12 +200,12 @@ export default function MobileHomeDashboard({
   ].filter((group) => group.items.length > 0);
 
   const activityContent = activity.length === 0 ? (
-    <div className="flex flex-col items-center px-3 py-6 text-center"><BookOpen className="h-6 w-6 text-[#687184]" strokeWidth={1.6} aria-hidden /><p className="mt-3 text-sm leading-6 text-[#8f97a7]">{t.home.activityEmpty}</p></div>
+    <div className="flex flex-col items-center px-3 py-6 text-center"><BookOpen className="h-6 w-6 text-[#687184]" strokeWidth={1.6} aria-hidden /><p className="mt-3 text-sm leading-6 text-[#8f97a7]"><bdi>{t.home.activityEmpty}</bdi></p></div>
   ) : (
     <ol className="divide-y divide-white/10">
       {activity.map((entry) => {
         const category = t.categories[entry.categoryId];
-        return <li key={entry.date} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><span className="h-2 w-2 flex-none rounded-full bg-gold-500" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-[#f3efe2]">{category.title}</p><p className="mt-0.5 text-xs text-[#8f97a7]"><bdi>{entry.correct}/{entry.total}</bdi> {t.result.correct.toLowerCase()} · <bdi>+{entry.xpEarned} XP</bdi></p></div><time className="text-[10px] text-[#737c8d]">{new Date(entry.date).toLocaleDateString(lang === "am" ? "am-ET" : lang === "en" ? undefined : lang, { month: "short", day: "numeric" })}</time></li>;
+        return <li key={entry.date} className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"><span className="h-2 w-2 flex-none rounded-full bg-gold-500" /><div className="min-w-0 flex-1"><p className="truncate text-sm font-semibold text-[#f3efe2]"><bdi>{category.title}</bdi></p><p className="mt-0.5 text-xs text-[#8f97a7]"><bdi><bdi>{entry.correct}/{entry.total}</bdi> {t.result.correct.toLowerCase()} · <bdi>+{entry.xpEarned} XP</bdi></bdi></p></div><time className="text-[10px] text-[#737c8d]">{new Date(entry.date).toLocaleDateString(lang === "am" ? "am-ET" : lang === "en" ? undefined : lang, { month: "short", day: "numeric" })}</time></li>;
       })}
     </ol>
   );
@@ -191,22 +226,22 @@ export default function MobileHomeDashboard({
               {welcome}
             </p>
             <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[#c3c9d5]">
-              {t.home.welcomeSubtitle}
+              <bdi>{t.home.welcomeSubtitle}</bdi>
             </p>
           </div>
         </motion.section>
 
         <motion.section {...entrance(0.03)} aria-label={t.home.playerProgressLabel} className={`flex min-h-[64px] items-center gap-2.5 px-2.5 py-1.5 ${goldCard}`}>
-          <div className="relative flex h-[3.375rem] w-[3.375rem] flex-none items-center justify-center">
+          <div data-medallion className="relative flex h-[3.375rem] w-[3.375rem] flex-none items-center justify-center">
             <LevelMedallion className="absolute inset-0 h-full w-full drop-shadow-[0_2px_6px_rgba(201,154,46,0.35)]" />
             <span className="relative flex flex-col items-center pt-1.5 leading-none">
-              <span className="text-[0.40625rem] font-bold uppercase tracking-[0.06em] text-gold-300">{t.common.level}</span>
+              <MedallionLabel text={t.common.level} />
               <span className="mt-0.5 font-display text-lg font-bold text-gold-400">{level}</span>
             </span>
           </div>
           <div className="min-w-0 flex-1 border-x border-gold-500/25 px-2.5">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="truncate text-[11px] font-bold text-[#f3efe2]">{t.home.xpProgress}</span>
+              <span className="truncate text-[11px] font-bold text-[#f3efe2]"><bdi>{t.home.xpProgress}</bdi></span>
               <span className="flex-none text-[10px] font-semibold text-[#aab1c0]"><bdi>{progressPct}%</bdi></span>
             </div>
             <span className="block font-display text-[13px] font-bold leading-5 text-[#f7f0dc]"><bdi dir="ltr">{xpIntoLevel} <span className="text-[11px] font-normal text-[#8f97a7]">/ {xpForNextLevel} XP</span></bdi></span>
@@ -215,7 +250,7 @@ export default function MobileHomeDashboard({
           <div className="flex flex-none items-center gap-1.5 pe-1">
             <Flame className={`h-7 w-7 ${streak > 0 ? "fill-orange-500/30 text-orange-400 drop-shadow-[0_0_6px_rgba(251,146,60,0.55)]" : "text-[#667084]"}`} strokeWidth={1.8} aria-hidden />
             <span className="flex flex-col leading-tight">
-              <span className="text-[10px] font-semibold text-[#aab1c0]">{t.home.streak}</span>
+              <span className="text-[10px] font-semibold text-[#aab1c0]"><bdi>{t.home.streak}</bdi></span>
               <span className="font-display text-sm font-bold text-[#f7f0dc]">{renderStreakCount(t.home.streakDays, "text-[11px]")}</span>
             </span>
           </div>
@@ -224,7 +259,7 @@ export default function MobileHomeDashboard({
         <motion.div {...entrance(0.05)}>
           <Link href="/learn" onClick={hapticLight} className="flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-gold-200/60 bg-gradient-to-b from-[#ffe58a] via-gold-400 to-gold-600 px-5 font-display text-base font-bold text-navy-950 shadow-[0_8px_22px_rgba(201,154,46,0.35),inset_0_1px_0_rgba(255,255,255,0.65),inset_0_-2px_0_rgba(120,80,10,0.25)] outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950">
             <Play className="h-4 w-4 fill-navy-950" aria-hidden />
-            {t.home.continueJourney}
+            <bdi>{t.home.continueJourney}</bdi>
             <ArrowRight className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
           </Link>
         </motion.div>
@@ -232,7 +267,7 @@ export default function MobileHomeDashboard({
         <motion.section {...entrance(0.07)}>
           <h2 className="mb-1.5 flex items-center gap-3 px-1 font-display text-[13px] font-bold uppercase tracking-[0.22em] text-gold-400">
             <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-500/60 rtl:bg-gradient-to-l" />
-            {modeGroups[0]?.label}
+            <bdi>{modeGroups[0]?.label}</bdi>
             <span aria-hidden className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-500/60 rtl:bg-gradient-to-r" />
           </h2>
           <div className="grid grid-cols-2 gap-2">
@@ -246,8 +281,8 @@ export default function MobileHomeDashboard({
                   <span aria-hidden className="pointer-events-none absolute inset-y-0 end-0 w-[68%] overflow-hidden"><Scene className="h-full w-full opacity-90 rtl:-translate-x-[38%]" /></span>
                   <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0b1430] via-[#0b1430]/70 to-transparent rtl:bg-gradient-to-l" />
                   <span className={`pointer-events-none relative flex h-9 w-9 flex-none items-center justify-center rounded-xl border ${theme.icon}`}><Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden /></span>
-                  <span className="pointer-events-none relative mt-auto block min-w-0 font-display text-[15px] font-bold leading-tight text-[#fbf6e8] [overflow-wrap:anywhere] [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">{mode.title}</span>
-                  <span className="pointer-events-none relative line-clamp-2 min-w-0 max-w-[85%] text-[11px] leading-[14px] text-[#c3c9d5] [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]">{mode.subtitle}</span>
+                  <span className="pointer-events-none relative mt-auto block min-w-0 font-display text-[15px] font-bold leading-tight text-[#fbf6e8] [overflow-wrap:anywhere] [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]"><bdi>{mode.title}</bdi></span>
+                  <span className="pointer-events-none relative line-clamp-2 min-w-0 max-w-[85%] text-[11px] leading-[14px] text-[#c3c9d5] [text-shadow:0_1px_3px_rgba(0,0,0,0.7)]"><bdi>{mode.subtitle}</bdi></span>
                 </>
               );
               const classes = `relative flex min-h-[100px] w-full min-w-0 flex-col items-start gap-0.5 overflow-hidden rounded-[18px] border bg-[#0b1430] p-2.5 text-start outline-none transition-transform active:scale-[0.985] focus-visible:ring-2 focus-visible:ring-gold-300 ${theme.card} ${spanFull ? "col-span-2" : ""}`;
@@ -266,7 +301,7 @@ export default function MobileHomeDashboard({
           >
             <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl border border-gold-500/40 bg-gold-500/10 text-gold-300"><BookOpen className="h-4 w-4" strokeWidth={1.8} aria-hidden /></span>
             <span className="min-w-0 flex-1">
-              <span className="flex items-center justify-between gap-2"><span className="font-display text-[13px] font-bold text-gold-400">{t.home.todaysVerse}</span><span dir="ltr" className="flex-none rounded-full border border-gold-500/50 bg-navy-950/60 px-2 py-px text-[10px] font-bold text-gold-300">{verse.reference}</span></span>
+              <span className="flex items-center justify-between gap-2"><span className="font-display text-[13px] font-bold text-gold-400"><bdi>{t.home.todaysVerse}</bdi></span><span dir="ltr" className="flex-none rounded-full border border-gold-500/50 bg-navy-950/60 px-2 py-px text-[10px] font-bold text-gold-300">{verse.reference}</span></span>
               <span lang={verseIsFallback ? "en" : undefined} dir={verseIsFallback ? "ltr" : undefined} className={`mt-0.5 font-display text-[12px] italic leading-4 text-[#e9e4d8] [text-shadow:0_1px_3px_rgba(0,0,0,0.7)] ${verseOpen ? "block" : "line-clamp-1"}`}>“{verseText}”</span>
             </span>
             <ChevronDown className={`h-4 w-4 flex-none text-[#c3c9d5] transition-transform ${verseOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -282,7 +317,7 @@ export default function MobileHomeDashboard({
               className="flex min-h-[44px] w-full items-center gap-2.5 rounded-[18px] px-3.5 text-start font-display text-[13px] font-bold text-[#f3efe2] outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
             >
               <BarChart3 className="h-4 w-4 flex-none text-gold-400" strokeWidth={2.2} aria-hidden />
-              <span className="min-w-0 flex-1 truncate">{t.profile.recentActivityHeading}</span>
+              <span className="min-w-0 flex-1 truncate"><bdi>{t.profile.recentActivityHeading}</bdi></span>
               <span className="flex items-center gap-1.5 font-body text-xs font-semibold text-[#aab1c0]">
                 {activity.length > 0 && activity.length}
                 <ChevronDown className={`h-4 w-4 transition-transform ${activityOpen ? "rotate-180" : ""}`} aria-hidden />
@@ -392,7 +427,7 @@ export function MobileHomeFooterLinks() {
             href={href}
             className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded px-2.5 underline decoration-gold-500/40 underline-offset-[3px] outline-none transition-colors hover:text-gold-400 focus-visible:ring-2 focus-visible:ring-gold-300"
           >
-            {label}
+            <bdi>{label}</bdi>
           </Link>
         </span>
       ))}

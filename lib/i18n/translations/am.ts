@@ -113,6 +113,8 @@ export const am: UIStrings = {
     xp: "ልምድ ነጥብ",
     lives: "ህይወቶች",
     appName: "የመሲብ መጽሐፍ ቅዱስ ጥያቄ",
+    // English placeholder = today's behaviour; Amharic draft awaits review.
+    skipToContent: "Skip to content",
   },
   difficultySection: {
     heading: "የከበደት ደረጃ ይምረጡ",
@@ -203,6 +205,15 @@ export const am: UIStrings = {
     tryLevelAgain: "ደረጃ {level}ን እንደገና ይሞክሩ",
     practiceAgain: "እንደገና ይለማመዱ",
     quizLevel: "የጥያቄ ደረጃ",
+    // Mission 37D — moved verbatim from CategoryGrid / MobileCampaignJourney.
+    levelsReady: "{ready}/{total} ደረጃዎች ዝግጁ · በእያንዳንዱ ጨዋታ {count} ጥያቄዎች",
+    // English placeholder (Amharic has every round playable, so this is not
+    // shown); the drafted Amharic wording awaits review in pendingReview.
+    roundsReady: "{ready}/{total} rounds ready · {count} questions per game",
+    adventure: "ጀብዱ {number}",
+    beginAdventure: "ጀብዱ ጀምር",
+    levelsCompleted: "{completed} ከ {total} ደረጃዎች ተጠናቅቀዋል",
+    continue: "ቀጥል",
   },
   battle: {
     newMode: "አዲስ የብዙ ተጫዋች ሁነታ",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Providers from "@/components/Providers";
+import SkipToContent from "@/components/SkipToContent";
 import { assertPublicEnv } from "@/lib/env";
 
 // Fails fast with a clear, value-free error if required config is missing,
@@ -63,10 +64,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="font-body bg-navy-950 text-[#f3efe2] antialiased">
-        <a href="#main-content" className="skip-to-content">
-          Skip to content
-        </a>
-        <Providers>{children}</Providers>
+        <Providers>
+          <SkipToContent />
+          {children}
+        </Providers>
       </body>
     </html>
   );
