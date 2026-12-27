@@ -6,8 +6,10 @@ import { CATEGORIES, type CategoryId } from "@/lib/categories";
 import { QUESTIONS_PER_LEVEL, MAX_GAME_LEVEL } from "@/lib/levels";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import type { LanguagePlayability } from "@/lib/questions/playability";
+import { Trophy } from "lucide-react";
 import CategoryIcon from "./CategoryIcon";
 import SectionBackdrop from "./SectionBackdrop";
+import { BibleHeader, CategoryScene } from "./learn/CategoryArt";
 
 // Hardcoded (rather than computed with Math.cos/Math.sin at render time) because
 // server and client can round transcendental functions to different last bits,
@@ -205,8 +207,65 @@ export default function CategoryGrid({ onSelect }: { onSelect: (categoryId: Cate
             .replace("{total}", String(playability.data.totalRoundCount))
             .replace("{count}", String(QUESTIONS_PER_LEVEL));
 
+  const counter = availabilityText ? <bdi>{availabilityText}</bdi> : <span className="invisible">&nbsp;</span>;
+
   return (
-    <section id="categories" className="relative mx-auto max-w-5xl px-5 pb-20 pt-10">
+    <>
+    {/* Mission 37F — phone layout of Learn › Choose Your Category (native app and
+        mobile web). Desktop keeps the section below unchanged (it is also the
+        desktop website Home's category grid). Same translations, availability
+        counter and onSelect navigation; illustrations are decorative. */}
+    <section aria-labelledby="learn-categories-heading" className="relative px-3 pb-6 md:hidden">
+      <BibleHeader className="-mx-3 aspect-[3/1]" />
+      <h2 id="learn-categories-heading" className="relative -mt-5 bg-gradient-to-b from-[#fff8e4] via-[#f6e3a8] to-[#dcb056] bg-clip-text text-center font-display text-[26px] font-bold leading-tight text-transparent [filter:drop-shadow(0_2px_10px_rgba(232,193,95,0.35))]">
+        <bdi>{t.categoriesSection.heading}</bdi>
+      </h2>
+      <div aria-hidden className="mx-auto mt-1.5 flex w-48 items-center gap-1.5">
+        <span className="h-px flex-1 bg-gradient-to-r from-transparent to-gold-400/90" />
+        <span className="h-1.5 w-1.5 rotate-45 bg-gold-300 shadow-[0_0_6px_rgba(232,193,95,0.8)]" />
+        <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold-400/90" />
+      </div>
+      <p className="mt-2 text-center text-[12px] leading-4 text-[#d6dae3]">
+        <bdi>{t.categoriesSection.subheading}</bdi>
+      </p>
+      <p
+        aria-live="polite"
+        className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-gold-400/90 bg-gradient-to-b from-[#1b1830]/90 to-[#0b1226]/90 px-4 py-2 text-center text-[13px] font-bold leading-4 text-gold-300 shadow-[0_0_16px_rgba(232,193,95,0.22),inset_0_1px_0_rgba(255,230,160,0.12)]"
+      >
+        <Trophy className="h-4 w-4 flex-none text-gold-400" strokeWidth={2.2} aria-hidden />
+        {counter}
+      </p>
+
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {CATEGORIES.map((category, index) => {
+          const text = t.categories[category.id];
+          const adventureNumber = String(index + 1).padStart(2, "0");
+          return (
+            <button
+              key={category.id}
+              type="button"
+              onClick={() => onSelect(category.id)}
+              aria-label={text.title}
+              className="relative flex min-h-[6.75rem] min-w-0 flex-col overflow-hidden rounded-2xl border-[1.5px] border-gold-400/90 bg-[#0b1226] text-center shadow-[0_6px_18px_rgba(0,0,0,0.4),0_0_12px_rgba(232,193,95,0.22)] outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-gold-300"
+            >
+              <CategoryScene id={category.id} className="pointer-events-none absolute inset-0 h-full w-full" />
+              <span aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070b1c]/90 via-[#070b1c]/35 via-55% to-transparent" />
+              <span className="pointer-events-none relative m-1.5 self-start rounded-full border border-gold-500/60 bg-[#070b1c]/85 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.12em] text-gold-300">
+                <bdi>{t.campaign.adventure.replace("{number}", adventureNumber)}</bdi>
+              </span>
+              <span className="pointer-events-none relative mt-auto px-1.5 font-display text-[15px] font-bold leading-tight text-[#fffaf0] [overflow-wrap:anywhere] [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">
+                <bdi>{text.title}</bdi>
+              </span>
+              <span className="pointer-events-none relative mb-1.5 mt-0.5 px-1.5 text-[10px] leading-[12px] text-[#ebe6da] [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
+                <bdi>{text.blurb}</bdi>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </section>
+
+    <section id="categories" className="relative mx-auto max-w-5xl px-5 pb-20 pt-10 max-md:hidden">
       <SectionBackdrop tint="purple" />
       <div className="mb-10 text-center">
         <h2 className="font-display text-3xl font-bold text-[#fbf6e8] sm:text-4xl">
@@ -303,5 +362,6 @@ export default function CategoryGrid({ onSelect }: { onSelect: (categoryId: Cate
         })}
       </div>
     </section>
+    </>
   );
 }
