@@ -1,11 +1,13 @@
 "use client";
 
-import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BarChart3, BookOpen, CalendarDays, ChevronDown, ChevronRight, Church, Flame, Play, Swords, Users } from "lucide-react";
 import heroArtwork from "@/public/images/menorah-hero-premium.webp";
+import welcomeBannerArt from "@/public/images/home-welcome-banner.webp";
+import { Laurel } from "@/components/learn/CategoryArt";
 import { ChurchScene, FriendsScene, LevelMedallion, LiveScene, SoloScene, VerseScene } from "@/components/mobile/ModeIllustrations";
 import { getDailyVerse, getVerseText } from "@/lib/bible/verses";
 import type { ProfileStats } from "@/lib/profileStats";
@@ -95,6 +97,28 @@ function pluralForm(forms: PluralForms, count: number, lang: string): string {
 function splitTemplate(template: string, token: string): [string, string] {
   const index = template.indexOf(token);
   return index < 0 ? [template, ""] : [template.slice(0, index), template.slice(index + token.length)];
+}
+
+/** Mission 37I — glowing gold-and-orange streak flame; grey when there is no streak. */
+function StreakFlame({ lit, className }: { lit: boolean; className?: string }) {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg viewBox="0 0 40 48" aria-hidden focusable={false} className={`${className ?? ""} ${lit ? "drop-shadow-[0_0_8px_rgba(255,150,40,0.6)]" : ""}`}>
+      <defs>
+        <linearGradient id={`${id}o`} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor={lit ? "#d9480f" : "#4b5263"} />
+          <stop offset="0.55" stopColor={lit ? "#fb8c1d" : "#5d6577"} />
+          <stop offset="1" stopColor={lit ? "#ffd166" : "#717a8d"} />
+        </linearGradient>
+        <linearGradient id={`${id}i`} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor={lit ? "#ffb13b" : "#6b7386"} />
+          <stop offset="1" stopColor={lit ? "#fff4c2" : "#8a92a4"} />
+        </linearGradient>
+      </defs>
+      <path d="M20 2 C23 11 33 15 33 29 C33 39 27 46 20 46 C13 46 7 39 7 29 C7 22 11 18 13 13 C14 19 16 21 18 22 C17 15 17 8 20 2 Z" fill={`url(#${id}o)`} />
+      <path d="M20 20 C22 26 27 29 27 35 C27 40 24 44 20 44 C16 44 13 40 13 35 C13 31 15 29 17 26 C17 30 18 31 19 32 C19 28 19 24 20 20 Z" fill={`url(#${id}i)`} />
+    </svg>
+  );
 }
 
 export default function MobileHomeDashboard({
@@ -216,42 +240,46 @@ export default function MobileHomeDashboard({
     const goldCard = "rounded-[18px] border border-gold-500/35 bg-gradient-to-br from-[#13214a]/90 to-[#0a1430]/95 shadow-[0_10px_28px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.05)]";
     return (
       <div className="space-y-2 px-3 pb-1 pt-2">
-        <motion.section {...entrance()} className={`relative min-h-[88px] overflow-hidden px-4 py-3 ${goldCard}`}>
-          <div aria-hidden className="absolute inset-y-0 end-0 w-[52%] overflow-hidden">
-            <Image src={heroArtwork} alt="" fill priority sizes="210px" className="object-cover" style={{ objectPosition: "right center" }} />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#111d42] via-[#111d42]/30 to-transparent rtl:bg-gradient-to-l" />
-          </div>
-          <div className="relative z-10 flex min-h-[64px] max-w-[62%] flex-col justify-center">
-            <p className="font-display text-[20px] font-bold leading-[1.08] text-[#fbf6e8] [overflow-wrap:anywhere]">
+        {/* Mission 37I — cinematic welcome banner: sunrise mountains, golden menorah on an open Bible (text-free art). */}
+        <motion.section {...entrance()} className="relative min-h-[108px] overflow-hidden rounded-[18px] border-[1.5px] border-gold-400/85 bg-[#0a1230] px-4 py-2.5 shadow-[0_8px_24px_rgba(0,0,0,0.35),0_0_14px_rgba(232,193,95,0.22)]">
+          <Image src={welcomeBannerArt} alt="" fill priority sizes="(max-width: 767px) 100vw, 1px" className="object-cover object-right rtl:-scale-x-100" />
+          <div className="relative z-10 flex min-h-[82px] max-w-[60%] flex-col justify-center">
+            <p className="font-display text-[19px] font-bold leading-[1.1] text-[#fbf6e8] [overflow-wrap:anywhere] [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] [&>span]:mt-0.5 [&>span]:inline-block [&>span]:bg-gradient-to-b [&>span]:from-[#fff3c4] [&>span]:to-[#e2ac45] [&>span]:bg-clip-text [&>span]:text-[23px] [&>span]:italic [&>span]:text-transparent">
               {welcome}
             </p>
-            <p className="mt-1 line-clamp-1 text-[11px] leading-4 text-[#c3c9d5]">
+            <span aria-hidden className="mt-1 h-[2px] w-24 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-transparent rtl:bg-gradient-to-l" />
+            <p className="mt-1 line-clamp-2 font-display text-[12px] italic leading-[15px] text-[#e4e7ee] [text-shadow:0_1px_4px_rgba(0,0,0,0.85)]">
               <bdi>{t.home.welcomeSubtitle}</bdi>
             </p>
           </div>
         </motion.section>
 
-        <motion.section {...entrance(0.03)} aria-label={t.home.playerProgressLabel} className={`flex min-h-[64px] items-center gap-2.5 px-2.5 py-1.5 ${goldCard}`}>
-          <div data-medallion className="relative flex h-[3.375rem] w-[3.375rem] flex-none items-center justify-center">
-            <LevelMedallion className="absolute inset-0 h-full w-full drop-shadow-[0_2px_6px_rgba(201,154,46,0.35)]" />
-            <span className="relative flex flex-col items-center pt-1.5 leading-none">
-              <MedallionLabel text={t.common.level} />
-              <span className="mt-0.5 font-display text-lg font-bold text-gold-400">{level}</span>
-            </span>
-          </div>
-          <div className="min-w-0 flex-1 border-x border-gold-500/25 px-2.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="truncate text-[11px] font-bold text-[#f3efe2]"><bdi>{t.home.xpProgress}</bdi></span>
-              <span className="flex-none text-[10px] font-semibold text-[#aab1c0]"><bdi>{progressPct}%</bdi></span>
+        {/* Mission 37I — player progress: laurelled gold shield, glowing XP bar, streak flame. Values are the live props. */}
+        <motion.section {...entrance(0.03)} aria-label={t.home.playerProgressLabel} className="flex min-h-[76px] items-center gap-2 rounded-[18px] border-[1.5px] border-gold-400/80 bg-gradient-to-br from-[#14224e]/95 to-[#0a1430] px-2 py-1.5 shadow-[0_8px_22px_rgba(0,0,0,0.32),0_0_12px_rgba(232,193,95,0.18),inset_0_1px_0_rgba(255,236,170,0.08)]">
+          <div className="relative flex flex-none items-center">
+            <Laurel className="h-11 w-auto -me-2.5" />
+            <div data-medallion className="relative flex h-[3.75rem] w-[3.75rem] flex-none items-center justify-center">
+              <LevelMedallion className="absolute inset-0 h-full w-full drop-shadow-[0_0_8px_rgba(232,193,95,0.5)]" />
+              <span className="relative flex flex-col items-center pt-1.5 leading-none">
+                <MedallionLabel text={t.common.level} />
+                <span className="mt-0.5 font-display text-[22px] font-bold text-gold-300 [text-shadow:0_1px_4px_rgba(0,0,0,0.6)]">{level}</span>
+              </span>
             </div>
-            <span className="block font-display text-[13px] font-bold leading-5 text-[#f7f0dc]"><bdi dir="ltr">{xpIntoLevel} <span className="text-[11px] font-normal text-[#8f97a7]">/ {xpForNextLevel} XP</span></bdi></span>
-            <div className="mt-0.5 h-1.5 overflow-hidden rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-600 shadow-[0_0_8px_rgba(232,193,95,0.5)] rtl:bg-gradient-to-l" style={{ width: `${progressPct}%` }} /></div>
+            <Laurel className="h-11 w-auto -ms-2.5 -scale-x-100" />
           </div>
-          <div className="flex flex-none items-center gap-1.5 pe-1">
-            <Flame className={`h-7 w-7 ${streak > 0 ? "fill-orange-500/30 text-orange-400 drop-shadow-[0_0_6px_rgba(251,146,60,0.55)]" : "text-[#667084]"}`} strokeWidth={1.8} aria-hidden />
+          <div className="min-w-0 flex-1 border-x border-gold-500/30 px-2.5">
+            <div className="flex items-center justify-between gap-1.5">
+              <span className="truncate font-display text-[12px] font-bold text-[#f3efe2]"><bdi>{t.home.xpProgress}</bdi></span>
+              <span className="flex-none rounded-full border border-gold-400/70 bg-navy-950/60 px-1.5 text-[10px] font-bold leading-4 text-gold-300"><bdi>{progressPct}%</bdi></span>
+            </div>
+            <span className="block font-display text-[16px] font-bold leading-5 text-gold-300"><bdi dir="ltr">{xpIntoLevel} <span className="text-[11px] font-normal text-[#c3c9d5]">/ {xpForNextLevel} XP</span></bdi></span>
+            <div className="mt-1 h-2 overflow-hidden rounded-full border border-white/10 bg-navy-950/70"><div className="h-full rounded-full bg-gradient-to-r from-[#fff0b0] via-gold-400 to-gold-600 shadow-[0_0_8px_rgba(255,214,110,0.75)] rtl:bg-gradient-to-l" style={{ width: `${progressPct}%` }} /></div>
+          </div>
+          <div className="flex flex-none items-center gap-1 pe-1">
+            <StreakFlame lit={streak > 0} className="h-9 w-auto" />
             <span className="flex flex-col leading-tight">
-              <span className="text-[10px] font-semibold text-[#aab1c0]"><bdi>{t.home.streak}</bdi></span>
-              <span className="font-display text-sm font-bold text-[#f7f0dc]">{renderStreakCount(t.home.streakDays, "text-[11px]")}</span>
+              <span className="font-display text-[11px] font-bold text-[#f3efe2]"><bdi>{t.home.streak}</bdi></span>
+              <span className={`font-display text-[15px] font-bold ${streak > 0 ? "text-gold-300" : "text-[#c3c9d5]"}`}>{renderStreakCount(t.home.streakDays, "text-[11px]")}</span>
             </span>
           </div>
         </motion.section>
