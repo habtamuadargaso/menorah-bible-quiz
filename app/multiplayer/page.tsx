@@ -13,6 +13,7 @@ import { createBattleRoom, fetchRoomById, getSavedPlayerName, seedRoomQuestions 
 import { OfflineBanner } from "@/components/ui/OfflineBanner";
 import { useOnlineStatus } from "@/lib/useOnlineStatus";
 import MobileBottomNav from "@/components/mobile/MobileBottomNav";
+import MobileBattleEntry from "@/components/multiplayer/MobileBattleEntry";
 import { SHOW_FUTURE_FEATURES } from "@/lib/features/version";
 
 // Mission 14: the host previously only picked from 3 fixed "Difficulty"
@@ -117,6 +118,13 @@ export default function MultiplayerPage() {
     }
   }
 
+  // Mission 37H — the phone layout's inline room-code field hands off to the
+  // existing join page (which already accepts ?code= from host QR links); that
+  // page keeps all validation, name/language confirmation and joining.
+  function handleJoinWithCode(code: string) {
+    router.push(code ? `/multiplayer/join?code=${encodeURIComponent(code)}` : "/multiplayer/join");
+  }
+
   const selectClass =
     "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-[#f3efe2] outline-none transition-colors focus:border-gold-500/60 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950";
 
@@ -125,6 +133,28 @@ export default function MultiplayerPage() {
       className="min-h-screen w-full px-4 py-12 pb-24 text-[#f3efe2] sm:px-8 md:pb-12"
       style={{ background: "linear-gradient(165deg,#080d22 0%,#171034 45%,#080d22 100%)" }}
     >
+      <MobileBattleEntry
+        className="md:hidden"
+        playerName={playerName}
+        onPlayerNameChange={setPlayerName}
+        categoryId={categoryId}
+        onCategoryChange={setCategoryId}
+        level={level}
+        onLevelChange={setLevel}
+        levelOptions={LEVEL_OPTIONS}
+        maxPlayers={maxPlayers}
+        onMaxPlayersChange={setMaxPlayers}
+        maxPlayerOptions={MAX_PLAYER_OPTIONS}
+        status={status}
+        isLoading={isLoading}
+        isSwitchingPlayer={isSwitchingPlayer}
+        isOnline={isOnline}
+        onCreateRoom={handleCreateRoom}
+        onJoinWithCode={handleJoinWithCode}
+        onSwitchPlayer={switchPlayer}
+        onBackToHome={() => router.push("/")}
+      />
+      <div className="max-md:hidden">
       <div className="mx-auto max-w-5xl">
         <OfflineBanner mode="block" reassureText="" blockText={t.offline.liveBattleBlocked} />
         <motion.header
@@ -303,6 +333,7 @@ export default function MultiplayerPage() {
             {tm.backToHome}
           </button>
         </div>
+      </div>
       </div>
       <MobileBottomNav />
     </main>

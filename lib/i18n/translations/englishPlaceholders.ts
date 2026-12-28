@@ -5,5 +5,5 @@ import type { LangCode } from "@/lib/i18n/locales";
  * translation is still a draft. scripts/promote-translations.mjs may replace
  * exactly these; every other reviewed string is protected. */
 export const ENGLISH_PLACEHOLDERS: Partial<Record<LangCode, readonly string[]>> = {
-  am: ["home.footer.about", "home.footer.privacy", "home.footer.terms", "home.footer.support", "campaign.roundsReady", "common.skipToContent", "bible.dailyVerse.copy", "bible.dailyVerse.share", "bible.dailyVerse.copied"],
+  am: ["home.footer.about", "home.footer.privacy", "home.footer.terms", "home.footer.support", "campaign.roundsReady", "common.skipToContent", "bible.dailyVerse.copy", "bible.dailyVerse.share", "bible.dailyVerse.copied", "multiplayerLobby.createGameHostTitle", "multiplayerLobby.joinExistingRoomTitle", "multiplayerLobby.featurePlayTogether", "multiplayerLobby.featurePlayers", "multiplayerLobby.featureForEveryone", "multiplayerLobby.featureAudience", "multiplayerLobby.featureLearnCompete", "multiplayerLobby.featureLearnCompeteHint"],
 };

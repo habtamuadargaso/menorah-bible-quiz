@@ -355,6 +355,14 @@ export interface UIStrings {
     yourLanguageLabel: string;
     yourLanguageHint: string;
     languageLockedHint: string;
+    createGameHostTitle: string;
+    joinExistingRoomTitle: string;
+    featurePlayTogether: string;
+    featurePlayers: string;
+    featureForEveryone: string;
+    featureAudience: string;
+    featureLearnCompete: string;
+    featureLearnCompeteHint: string;
   };
   battleShared: {
     connectedLabel: string;

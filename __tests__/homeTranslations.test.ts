@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ALL_LANGUAGES, type LangCode } from "@/lib/i18n/locales";
 import { TRANSLATIONS } from "@/lib/i18n/translations";
-import { ENGLISH_PLACEHOLDERS, HOME_TRANSLATION_KEYS, LEARN_TRANSLATION_KEYS, PENDING_REVIEW } from "@/lib/i18n/translations/pendingReview";
+import { BATTLE_TRANSLATION_KEYS, ENGLISH_PLACEHOLDERS, HOME_TRANSLATION_KEYS, LEARN_TRANSLATION_KEYS, PENDING_REVIEW } from "@/lib/i18n/translations/pendingReview";
 import approvedJson from "@/lib/i18n/translations/approved.json";
 import { CATEGORIES } from "@/lib/categories";
 
@@ -10,7 +10,7 @@ import { CATEGORIES } from "@/lib/categories";
 // approved.json) or a pending-review draft — never silently from English.
 
 const APPROVED = approvedJson as Partial<Record<LangCode, unknown>>;
-const ALL_KEYS = [...HOME_TRANSLATION_KEYS, ...LEARN_TRANSLATION_KEYS];
+const ALL_KEYS = [...HOME_TRANSLATION_KEYS, ...LEARN_TRANSLATION_KEYS, ...BATTLE_TRANSLATION_KEYS];
 
 type Tree = Record<string, unknown>;
 
