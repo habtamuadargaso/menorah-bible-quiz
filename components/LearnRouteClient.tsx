@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import CategoryGrid from "@/components/CategoryGrid";
 import BibleLearningSection from "@/components/BibleLearningSection";
+import MobileBibleLearning from "@/components/learn/MobileBibleLearning";
 import MobileBottomNav from "@/components/mobile/MobileBottomNav";
 import type { CategoryId } from "@/lib/categories";
 
@@ -36,7 +37,11 @@ export default function LearnRouteClient({ verseDateIso }: { verseDateIso: strin
       <div aria-hidden className="h-3 md:hidden" />
 
       <CategoryGrid onSelect={handleSelectCategory} />
-      <BibleLearningSection verseDateIso={verseDateIso} />
+      {/* Mission 37G — phones get the illustrated Bible Learning layout; desktop keeps BibleLearningSection. */}
+      <MobileBibleLearning verseDateIso={verseDateIso} className="md:hidden" />
+      <div className="max-md:hidden">
+        <BibleLearningSection verseDateIso={verseDateIso} />
+      </div>
       <MobileBottomNav />
     </main>
   );

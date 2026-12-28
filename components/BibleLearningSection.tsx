@@ -4,23 +4,10 @@ import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { getDailyVerse, getMemoryVerse, getVerseText } from "@/lib/bible/verses";
+import { maskVerse } from "@/lib/bible/memoryVerse";
 import ComingSoonCard from "./ComingSoonCard";
 import SectionBackdrop from "./SectionBackdrop";
 import { SHOW_FUTURE_FEATURES } from "@/lib/features/version";
-
-function maskVerse(text: string) {
-  // Blanks out every other word (keeps short words/punctuation-only tokens visible)
-  return text
-    .split(" ")
-    .map((word, i) => {
-      const clean = word.replace(/[.,;:!]/g, "");
-      if (clean.length > 3 && i % 2 === 1) {
-        return "▁".repeat(Math.min(clean.length, 6));
-      }
-      return word;
-    })
-    .join(" ");
-}
 
 function FeatureIcon({ path }: { path: string }) {
   return (

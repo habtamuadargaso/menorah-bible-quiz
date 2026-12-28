@@ -61,7 +61,7 @@ export function BibleHeader({ className }: { className?: string }) {
 }
 
 /** One gold laurel branch (left-hand; mirror with -scale-x-100 for the right). */
-function Laurel({ className }: { className?: string }) {
+export function Laurel({ className }: { className?: string }) {
   const id = useId().replace(/:/g, "");
   const leaf = (x: number, y: number, r: number) => (
     <ellipse key={`${x}-${y}`} cx={x} cy={y} rx="3.4" ry="8" transform={`rotate(${r} ${x} ${y})`} />

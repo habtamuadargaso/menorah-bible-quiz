@@ -1,1 +1,128 @@
-{}
+{
+  "am": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "ጥቅሱን ቅዳ",
+        "share": "ጥቅሱን አጋራ",
+        "copied": "ጥቅሱ ተቀድቷል"
+      }
+    }
+  },
+  "om": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "Keeyyata garagalchi",
+        "share": "Keeyyata qoodi",
+        "copied": "Keeyyanni garagalfameera"
+      }
+    }
+  },
+  "ti": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "ጥቕሲ ቕዳሕ",
+        "share": "ጥቕሲ ኣካፍል",
+        "copied": "ጥቕሲ ተቐዲሑ"
+      }
+    }
+  },
+  "es": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "Copiar versículo",
+        "share": "Compartir versículo",
+        "copied": "Versículo copiado"
+      }
+    }
+  },
+  "fr": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "Copier le verset",
+        "share": "Partager le verset",
+        "copied": "Verset copié"
+      }
+    }
+  },
+  "ar": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "نسخ الآية",
+        "share": "مشاركة الآية",
+        "copied": "تم نسخ الآية"
+      }
+    }
+  },
+  "pt": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "Copiar versículo",
+        "share": "Compartilhar versículo",
+        "copied": "Versículo copiado"
+      }
+    }
+  },
+  "sw": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "Nakili mstari",
+        "share": "Shiriki mstari",
+        "copied": "Mstari umenakiliwa"
+      }
+    }
+  },
+  "hi": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "पद कॉपी करें",
+        "share": "पद साझा करें",
+        "copied": "पद कॉपी हो गया"
+      }
+    }
+  },
+  "zh": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "复制经文",
+        "share": "分享经文",
+        "copied": "经文已复制"
+      }
+    }
+  },
+  "ko": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "구절 복사",
+        "share": "구절 공유",
+        "copied": "구절이 복사되었습니다"
+      }
+    }
+  },
+  "de": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "Vers kopieren",
+        "share": "Vers teilen",
+        "copied": "Vers kopiert"
+      }
+    }
+  },
+  "it": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "Copia versetto",
+        "share": "Condividi versetto",
+        "copied": "Versetto copiato"
+      }
+    }
+  },
+  "ja": {
+    "bible": {
+      "dailyVerse": {
+        "copy": "聖句をコピー",
+        "share": "聖句を共有",
+        "copied": "聖句をコピーしました"
+      }
+    }
+  }
+}

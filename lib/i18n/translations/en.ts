@@ -137,7 +137,7 @@ export const en: UIStrings = {
   bible: {
     heading: "Bible Learning",
     subheading: "Grow in the Word beyond the quiz",
-    dailyVerse: { title: "Daily Bible Verse" },
+    dailyVerse: { title: "Daily Bible Verse", copy: "Copy verse", share: "Share verse", copied: "Verse copied" },
     memoryVerse: {
       title: "Memory Verse Challenge",
       subtitle: "Read it, hide it, then try to recall it from memory",

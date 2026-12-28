@@ -141,7 +141,7 @@ export const am: UIStrings = {
   bible: {
     heading: "የመጽሐፍ ቅዱስ ትምህርት",
     subheading: "ከጥያቄው ባሻገር በቃሉ ይደጉ",
-    dailyVerse: { title: "የዕለት የመጽሐፍ ቅዱስ ጥቅስ" },
+    dailyVerse: { title: "የዕለት የመጽሐፍ ቅዱስ ጥቅስ", copy: "Copy verse", share: "Share verse", copied: "Verse copied" },
     memoryVerse: {
       title: "የመሸምደድ ፈተና",
       subtitle: "ያንብቡት፣ ይደብቁት፣ ከዚያም ከትዝታ ለማስታወስ ይሞክሩ",

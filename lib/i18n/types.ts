@@ -157,7 +157,7 @@ export interface UIStrings {
   bible: {
     heading: string;
     subheading: string;
-    dailyVerse: { title: string };
+    dailyVerse: { title: string; copy: string; share: string; copied: string };
     memoryVerse: { title: string; subtitle: string; reveal: string; hideAgain: string };
     readingPlan: { title: string; subtitle: string };
     favorites: { title: string; subtitle: string };
