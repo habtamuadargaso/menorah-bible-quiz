@@ -430,6 +430,14 @@ export interface UIStrings {
     leaderboardPreviewUnavailable: string;
     leaderboardPreviewEmpty: string;
     viewFullLeaderboardButton: string;
+    roomStatisticsHeading: string;
+    roomStatusHeading: string;
+    endBattleButton: string;
+    endBattleDialogTitle: string;
+    endBattleDialogBody: string;
+    endBattleEnding: string;
+    endBattleContinue: string;
+    shareRoomMessage: string;
   };
   multiplayerPlayer: {
     joinedAsLabel: string; // "{name}" placeholder

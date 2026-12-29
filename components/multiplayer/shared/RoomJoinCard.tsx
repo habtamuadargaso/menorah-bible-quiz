@@ -14,6 +14,7 @@ export default function RoomJoinCard({
   copyLabel,
   copiedLabel,
   shareLabel,
+  shareText,
 }: {
   roomCode: string;
   joinUrl: string;
@@ -24,6 +25,8 @@ export default function RoomJoinCard({
   copyLabel: string;
   copiedLabel: string;
   shareLabel: string;
+  /** Localized share-sheet message (defaults to the original English text). */
+  shareText?: string;
 }) {
   const reduceMotion = useReducedMotion();
   const [copied, setCopied] = useState(false);
@@ -41,7 +44,7 @@ export default function RoomJoinCard({
   async function handleShare() {
     try {
       if (typeof navigator !== "undefined" && navigator.share) {
-        await navigator.share({ text: `Join my Bible Battle room! Code: ${roomCode}`, url: joinUrl });
+        await navigator.share({ text: shareText ?? `Join my Bible Battle room! Code: ${roomCode}`, url: joinUrl });
         return;
       }
       await handleCopy();
@@ -62,21 +65,22 @@ export default function RoomJoinCard({
         <p className="max-w-[168px] text-center text-[11px] leading-snug text-[#a7aebd]">{qrHint}</p>
       </div>
 
-      <div className="flex flex-col justify-center text-center sm:text-left">
+      <div className="flex min-w-0 flex-col justify-center text-center sm:text-left">
         <span className="text-xs font-bold uppercase tracking-[0.2em] text-gold-400">{qrHeading}</span>
         <p className="mt-2 text-[11px] uppercase tracking-wide text-[#8d94a3]">{roomCodeLabel}</p>
         <button
           type="button"
           onClick={handleCopy}
           aria-label={`${copyLabel}: ${roomCode}`}
-          className="mx-auto mt-1 flex w-fit items-center gap-3 rounded-2xl border border-gold-500/50 bg-gold-500/10 px-6 py-3 outline-none transition-colors hover:bg-gold-500/15 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 sm:mx-0"
+          className="mx-auto mt-1 flex w-fit max-w-full items-center gap-3 rounded-2xl border border-gold-500/50 bg-gold-500/10 px-6 py-3 outline-none transition-colors hover:bg-gold-500/15 focus-visible:ring-2 focus-visible:ring-gold-300 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-950 sm:mx-0"
         >
-          <span className="font-display text-3xl font-black tracking-[0.35em] text-gold-300">{roomCode}</span>
+          <span className="font-display text-[1.625rem] font-black tracking-[0.35em] text-gold-300 min-[360px]:text-3xl">{roomCode}</span>
           <span aria-hidden>{copied ? "✓" : "📋"}</span>
         </button>
 
         <p className="mt-3 text-[11px] uppercase tracking-wide text-[#8d94a3]">{joinUrlLabel}</p>
-        <p className="truncate text-sm text-[#c6cbd6]">{joinUrl}</p>
+        {/* wraps instead of forcing the card wider than the phone */}
+        <p className="break-all text-sm text-[#c6cbd6]">{joinUrl}</p>
 
         <div className="mt-4 flex flex-wrap justify-center gap-3 sm:justify-start">
           <button

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { Capacitor } from "@capacitor/core";
 import { motion, useReducedMotion } from "framer-motion";
 import type { UIStrings } from "@/lib/i18n/types";
 import type { CategoryId } from "@/lib/categories";
@@ -12,6 +13,7 @@ import RoomJoinCard from "../shared/RoomJoinCard";
 import ConnectionStatus from "../shared/ConnectionStatus";
 import HostPlayerRoster from "./HostPlayerRoster";
 import HostLeaderboardPreview from "./HostLeaderboardPreview";
+import MobileHostLobby from "./MobileHostLobby";
 
 function StatTile({
   icon,
@@ -119,6 +121,20 @@ export default function HostLobby({
 
   const allPlayersReady = players.length > 0 && readyCount === players.length;
 
+  // Mission 37J — the native app gets the premium phone layout (same props and
+  // handlers). The website (desktop and mobile browsers) keeps this layout.
+  const [isNativeApp, setIsNativeApp] = useState(false);
+  useLayoutEffect(() => setIsNativeApp(Capacitor.isNativePlatform()), []);
+  if (isNativeApp) {
+    return (
+      <MobileHostLobby
+        t={t} roomCode={roomCode} joinUrl={joinUrl} hostId={hostId} players={players} categoryId={categoryId}
+        level={level} questionCount={questionCount} maxPlayers={maxPlayers} language={language} canStart={canStart}
+        isStarting={isStarting} connectionState={connectionState} onStart={onStart} onEndRoom={onEndRoom} onRemovePlayer={onRemovePlayer}
+      />
+    );
+  }
+
   return (
     <main
       className="min-h-screen w-full px-4 py-10 text-[#f3efe2] sm:px-8 lg:px-12"
@@ -162,7 +178,9 @@ export default function HostLobby({
           <StatTile icon="🎟️" label={th.maximumPlayersLabel} value={String(maxPlayers)} delay={0.1} reduceMotion={reduceMotion} />
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[1.1fr,0.9fr]">
+        {/* Mission 37J — grid-cols-1 (minmax(0,1fr)) lets the column shrink to the phone width; the
+            implicit auto column used before grew to the unbreakable join URL and overflowed. */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.1fr,0.9fr]">
           <div className="flex flex-col gap-6">
             <RoomJoinCard
               roomCode={roomCode}
@@ -174,6 +192,7 @@ export default function HostLobby({
               copyLabel={tm.copyCodeButton}
               copiedLabel={tm.copiedMessage}
               shareLabel={tm.shareButton}
+              shareText={th.shareRoomMessage.replace("{code}", roomCode)}
             />
 
             <div>

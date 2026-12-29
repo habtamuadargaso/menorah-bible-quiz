@@ -593,11 +593,11 @@ export default function HostRoomPage() {
       {endDialogOpen && (
         <div className="fixed inset-0 z-[100] grid place-items-center bg-black/75 p-4" role="presentation">
           <div ref={endDialogRef} role="alertdialog" aria-modal="true" aria-labelledby="end-battle-title" aria-describedby="end-battle-description" tabIndex={-1} className="w-full max-w-md rounded-[28px] border border-red-300/20 bg-navy-950 p-6 text-[#f3efe2] shadow-2xl outline-none sm:p-8">
-            <h2 id="end-battle-title" className="text-2xl font-bold">End Battle?</h2>
-            <p id="end-battle-description" className="mt-3 leading-7 text-[#c6cbd6]">This immediately ends the battle for every player. The incomplete match will not continue.</p>
+            <h2 id="end-battle-title" className="text-2xl font-bold">{t.multiplayerHost.endBattleDialogTitle}</h2>
+            <p id="end-battle-description" className="mt-3 leading-7 text-[#c6cbd6]">{t.multiplayerHost.endBattleDialogBody}</p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row-reverse">
-              <button type="button" onClick={confirmEndRoom} disabled={isEnding} className="min-h-12 flex-1 rounded-full bg-red-500 px-5 font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-red-300 disabled:opacity-50">{isEnding ? "Ending…" : "End Battle"}</button>
-              <button type="button" onClick={() => { setEndDialogOpen(false); window.requestAnimationFrame(() => endBattleButtonRef.current?.focus()); }} disabled={isEnding} className="min-h-12 flex-1 rounded-full border border-white/15 px-5 font-bold text-[#f3efe2] outline-none hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-gold-300 disabled:opacity-50">Continue Battle</button>
+              <button type="button" onClick={confirmEndRoom} disabled={isEnding} className="min-h-12 flex-1 rounded-full bg-red-500 px-5 font-bold text-white outline-none focus-visible:ring-2 focus-visible:ring-red-300 disabled:opacity-50">{isEnding ? t.multiplayerHost.endBattleEnding : t.multiplayerHost.endBattleButton}</button>
+              <button type="button" onClick={() => { setEndDialogOpen(false); window.requestAnimationFrame(() => endBattleButtonRef.current?.focus()); }} disabled={isEnding} className="min-h-12 flex-1 rounded-full border border-white/15 px-5 font-bold text-[#f3efe2] outline-none hover:bg-white/5 focus-visible:ring-2 focus-visible:ring-gold-300 disabled:opacity-50">{t.multiplayerHost.endBattleContinue}</button>
             </div>
           </div>
         </div>

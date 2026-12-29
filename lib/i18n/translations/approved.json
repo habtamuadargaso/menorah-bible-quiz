@@ -23,6 +23,16 @@
       "featureAudience": "ቤተሰብ • ጓደኞች • ቤተ ክርስቲያን",
       "featureLearnCompete": "ተማር እና ተወዳደር",
       "featureLearnCompeteHint": "የመጽሐፍ ቅዱስ እውቀትህን ፈትን"
+    },
+    "multiplayerHost": {
+      "roomStatisticsHeading": "የክፍል ስታቲስቲክስ",
+      "roomStatusHeading": "የክፍል ሁኔታ",
+      "endBattleButton": "ውድድሩን ጨርስ",
+      "endBattleDialogTitle": "ውድድሩ ይጠናቀቅ?",
+      "endBattleDialogBody": "ይህ ውድድሩን ለሁሉም ተጫዋቾች ወዲያውኑ ያጠናቅቃል። ያልተጠናቀቀው ጨዋታ አይቀጥልም።",
+      "endBattleEnding": "በማጠናቀቅ ላይ…",
+      "endBattleContinue": "ውድድሩን ቀጥል",
+      "shareRoomMessage": "የመጽሐፍ ቅዱስ ውድድር ክፍሌን ተቀላቀሉ! ኮድ፦ {code}"
     }
   },
   "om": {
@@ -159,7 +169,55 @@
       "featureForEveryone": "Hundaaf",
       "featureAudience": "Maatii • Hiriyyoota • Waldaa",
       "featureLearnCompete": "Baradhu, dorgomi",
-      "featureLearnCompeteHint": "Beekumsa Macaafa Qulqulluu kee qori"
+      "featureLearnCompeteHint": "Beekumsa Macaafa Qulqulluu kee qori",
+      "copyCodeButton": "Koodii garagalchi",
+      "copiedMessage": "Garagalfameera!",
+      "shareButton": "Kutaa qoodi",
+      "difficultyLabel": "Ulfaatina",
+      "startingBattle": "Wal'aansoon jalqabaa jira...",
+      "minPlayersHint": "Jalqabuuf yoo xiqqaate taphattoota 2 barbaachisa.",
+      "hostBadge": "Keessummeessaa",
+      "readyBadge": "Qophaa'eera",
+      "waitingBadge": "Eegaa jira..."
+    },
+    "battle": {
+      "title": "Wal'aansoo kallattii"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "Gabatee keessummeessaa",
+      "liveGameStatusLabel": "Haala kallattii",
+      "roomStatisticsHeading": "Istaatistiksii kutaa",
+      "playersConnectedLabel": "Taphattoota walqunnaman",
+      "readyPlayersLabel": "Taphattoota qophaa'an",
+      "maximumPlayersLabel": "Taphattoota hanga ol'aanaa",
+      "qrHeading": "Seenuuf iskaan godhi",
+      "gameInformationHeading": "Odeeffannoo taphaa",
+      "questionCountLabel": "Gaaffilee",
+      "hostControlsHeading": "To'annoo keessummeessaa",
+      "startBattleButton": "Wal'aansoo jalqabi",
+      "endBattleButton": "Wal'aansoo xumuri",
+      "roomStatusHeading": "Haala kutaa",
+      "readyCountLabel": "Qophaa'an: {ready} / {total}",
+      "livePlayerListHeading": "Tarree taphattootaa kallattii",
+      "connectedPlayersLabel": "{count} walqunnaman",
+      "noPlayersYet": "Taphattoonni akka makaman eegaa jira…",
+      "removePlayerButton": "Baasi",
+      "leaderboardPreviewHeading": "Mo'attoota addunyaa",
+      "viewFullLeaderboardButton": "Sarara injifannoo guutuu ilaali",
+      "leaderboardPreviewEmpty": "Ammaaf taphattoonni sadarkaa qaban hin jiran.",
+      "leaderboardPreviewUnavailable": "Sararri injifannoo amma hin argamu.",
+      "leaderboardPreviewLoading": "Sararri injifannoo fe'amaa jira…",
+      "endBattleDialogTitle": "Wal'aansichi haa xumuramu?",
+      "endBattleDialogBody": "Kun wal'aansoo taphattoota hundaaf battaluma xumura. Taphni hin xumuramne hin itti fufu.",
+      "endBattleEnding": "Xumuramaa jira…",
+      "endBattleContinue": "Wal'aansoo itti fufi",
+      "shareRoomMessage": "Kutaa wal'aansoo Macaafa Qulqulluu koo seeni! Koodii: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "Walqunnameera",
+      "reconnectingLabel": "Irra deebi'ee walqunnamaa jira…",
+      "disconnectedLabel": "Walqunnamtiin cite",
+      "phaseWaiting": "Eegaa jira"
     }
   },
   "ti": {
@@ -296,7 +354,55 @@
       "featureForEveryone": "ንኹሉ",
       "featureAudience": "ስድራ • ኣዕሩኽ • ቤተ ክርስቲያን",
       "featureLearnCompete": "ተማሃር ተወዳደር",
-      "featureLearnCompeteHint": "ፍልጠት መጽሓፍ ቅዱስካ ፈትን"
+      "featureLearnCompeteHint": "ፍልጠት መጽሓፍ ቅዱስካ ፈትን",
+      "copyCodeButton": "ኮድ ቕዳሕ",
+      "copiedMessage": "ተቐዲሑ!",
+      "shareButton": "ክፍሊ ኣካፍል",
+      "difficultyLabel": "ክብደት",
+      "startingBattle": "ውድድር ይጅምር ኣሎ...",
+      "minPlayersHint": "ንምጅማር እንተወሓደ 2 ተጻወትቲ የድልዩ።",
+      "hostBadge": "ኣዳላዊ",
+      "readyBadge": "ድሉው",
+      "waitingBadge": "ይጽበ ኣሎ..."
+    },
+    "battle": {
+      "title": "ቀጥታ ውድድር"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "ዳሽቦርድ ኣዳላዊ",
+      "liveGameStatusLabel": "ቀጥታ ኩነታት",
+      "roomStatisticsHeading": "ጸብጻብ ክፍሊ",
+      "playersConnectedLabel": "ዝተራኸቡ ተጻወትቲ",
+      "readyPlayersLabel": "ድሉዋት ተጻወትቲ",
+      "maximumPlayersLabel": "ዝበዝሑ ተጻወትቲ",
+      "qrHeading": "ንምሕዋስ ስካን ግበር",
+      "gameInformationHeading": "ሓበሬታ ጸወታ",
+      "questionCountLabel": "ሕቶታት",
+      "hostControlsHeading": "ምቁጽጻር ኣዳላዊ",
+      "startBattleButton": "ውድድር ጀምር",
+      "endBattleButton": "ውድድር ደምድም",
+      "roomStatusHeading": "ኩነታት ክፍሊ",
+      "readyCountLabel": "ድሉዋት: {ready} / {total}",
+      "livePlayerListHeading": "ቀጥታ ዝርዝር ተጻወትቲ",
+      "connectedPlayersLabel": "{count} ተራኺቦም",
+      "noPlayersYet": "ተጻወትቲ ክሕወሱ ይጽበ ኣሎ…",
+      "removePlayerButton": "ኣውጽእ",
+      "leaderboardPreviewHeading": "ዓለምለኻዊ ሻምፒዮናት",
+      "viewFullLeaderboardButton": "ምሉእ ሰሌዳ ደረጃ ርአ",
+      "leaderboardPreviewEmpty": "ገና ደረጃ ዘለዎም ተጻወትቲ የለዉን።",
+      "leaderboardPreviewUnavailable": "ሰሌዳ ደረጃ ሕጂ ኣይርከብን።",
+      "leaderboardPreviewLoading": "ሰሌዳ ደረጃ ይጽዓን ኣሎ…",
+      "endBattleDialogTitle": "ውድድር ይደምደም?",
+      "endBattleDialogBody": "እዚ ንኹሎም ተጻወትቲ ብቕጽበት ውድድር ይድምድሞ። እቲ ዘይተወድአ ጸወታ ኣይቅጽልን።",
+      "endBattleEnding": "ይድምደም ኣሎ…",
+      "endBattleContinue": "ውድድር ቀጽል",
+      "shareRoomMessage": "ናብ ክፍሊ ውድድር መጽሓፍ ቅዱሰይ ተሓወሱ! ኮድ: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "ተራኺቡ",
+      "reconnectingLabel": "ዳግማይ ይራኸብ ኣሎ…",
+      "disconnectedLabel": "ርክብ ተቋሪጹ",
+      "phaseWaiting": "ምጽባይ"
     }
   },
   "es": {
@@ -435,7 +541,55 @@
       "featureForEveryone": "Para todos",
       "featureAudience": "Familia • Amigos • Iglesia",
       "featureLearnCompete": "Aprende y compite",
-      "featureLearnCompeteHint": "Pon a prueba tu conocimiento bíblico"
+      "featureLearnCompeteHint": "Pon a prueba tu conocimiento bíblico",
+      "copyCodeButton": "Copiar código",
+      "copiedMessage": "¡Copiado!",
+      "shareButton": "Compartir sala",
+      "difficultyLabel": "Dificultad",
+      "startingBattle": "Iniciando la batalla...",
+      "minPlayersHint": "Se necesitan al menos 2 jugadores para empezar.",
+      "hostBadge": "Anfitrión",
+      "readyBadge": "Listo",
+      "waitingBadge": "Esperando..."
+    },
+    "battle": {
+      "title": "Batalla en vivo"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "Panel del anfitrión",
+      "liveGameStatusLabel": "Estado en vivo",
+      "roomStatisticsHeading": "Estadísticas de la sala",
+      "playersConnectedLabel": "Jugadores conectados",
+      "readyPlayersLabel": "Jugadores listos",
+      "maximumPlayersLabel": "Máx. jugadores",
+      "qrHeading": "Escanea para unirte",
+      "gameInformationHeading": "Información del juego",
+      "questionCountLabel": "Preguntas",
+      "hostControlsHeading": "Controles del anfitrión",
+      "startBattleButton": "Iniciar batalla",
+      "endBattleButton": "Terminar batalla",
+      "roomStatusHeading": "Estado de la sala",
+      "readyCountLabel": "Listos: {ready} / {total}",
+      "livePlayerListHeading": "Lista de jugadores en vivo",
+      "connectedPlayersLabel": "{count} conectados",
+      "noPlayersYet": "Esperando a que se unan jugadores…",
+      "removePlayerButton": "Quitar",
+      "leaderboardPreviewHeading": "Campeones mundiales",
+      "viewFullLeaderboardButton": "Ver clasificación completa",
+      "leaderboardPreviewEmpty": "Aún no hay jugadores clasificados.",
+      "leaderboardPreviewUnavailable": "La clasificación no está disponible ahora.",
+      "leaderboardPreviewLoading": "Cargando clasificación…",
+      "endBattleDialogTitle": "¿Terminar la batalla?",
+      "endBattleDialogBody": "Esto termina la batalla de inmediato para todos los jugadores. La partida incompleta no continuará.",
+      "endBattleEnding": "Terminando…",
+      "endBattleContinue": "Continuar batalla",
+      "shareRoomMessage": "¡Únete a mi sala de Batalla bíblica! Código: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "Conectado",
+      "reconnectingLabel": "Reconectando…",
+      "disconnectedLabel": "Desconectado",
+      "phaseWaiting": "Esperando"
     }
   },
   "fr": {
@@ -574,7 +728,55 @@
       "featureForEveryone": "Pour tous",
       "featureAudience": "Famille • Amis • Église",
       "featureLearnCompete": "Apprends et rivalise",
-      "featureLearnCompeteHint": "Teste tes connaissances bibliques"
+      "featureLearnCompeteHint": "Teste tes connaissances bibliques",
+      "copyCodeButton": "Copier le code",
+      "copiedMessage": "Copié !",
+      "shareButton": "Partager le salon",
+      "difficultyLabel": "Difficulté",
+      "startingBattle": "Lancement du duel...",
+      "minPlayersHint": "Il faut au moins 2 joueurs pour commencer.",
+      "hostBadge": "Hôte",
+      "readyBadge": "Prêt",
+      "waitingBadge": "En attente..."
+    },
+    "battle": {
+      "title": "Duel en direct"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "Tableau de bord de l'hôte",
+      "liveGameStatusLabel": "Statut en direct",
+      "roomStatisticsHeading": "Statistiques du salon",
+      "playersConnectedLabel": "Joueurs connectés",
+      "readyPlayersLabel": "Joueurs prêts",
+      "maximumPlayersLabel": "Joueurs max.",
+      "qrHeading": "Scanne pour rejoindre",
+      "gameInformationHeading": "Infos de la partie",
+      "questionCountLabel": "Questions",
+      "hostControlsHeading": "Commandes de l'hôte",
+      "startBattleButton": "Lancer le duel",
+      "endBattleButton": "Terminer le duel",
+      "roomStatusHeading": "État du salon",
+      "readyCountLabel": "Prêts : {ready} / {total}",
+      "livePlayerListHeading": "Joueurs en direct",
+      "connectedPlayersLabel": "{count} connectés",
+      "noPlayersYet": "En attente de joueurs…",
+      "removePlayerButton": "Retirer",
+      "leaderboardPreviewHeading": "Champions mondiaux",
+      "viewFullLeaderboardButton": "Voir le classement complet",
+      "leaderboardPreviewEmpty": "Aucun joueur classé pour l'instant.",
+      "leaderboardPreviewUnavailable": "Classement indisponible pour le moment.",
+      "leaderboardPreviewLoading": "Chargement du classement…",
+      "endBattleDialogTitle": "Terminer le duel ?",
+      "endBattleDialogBody": "Cela termine immédiatement le duel pour tous les joueurs. La partie inachevée ne continuera pas.",
+      "endBattleEnding": "Fin du duel…",
+      "endBattleContinue": "Continuer le duel",
+      "shareRoomMessage": "Rejoins mon salon de Duel biblique ! Code : {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "Connecté",
+      "reconnectingLabel": "Reconnexion…",
+      "disconnectedLabel": "Déconnecté",
+      "phaseWaiting": "En attente"
     }
   },
   "ar": {
@@ -719,7 +921,55 @@
       "featureForEveryone": "للجميع",
       "featureAudience": "العائلة • الأصدقاء • الكنيسة",
       "featureLearnCompete": "تعلّم وتنافس",
-      "featureLearnCompeteHint": "اختبر معرفتك بالكتاب المقدس"
+      "featureLearnCompeteHint": "اختبر معرفتك بالكتاب المقدس",
+      "copyCodeButton": "نسخ الرمز",
+      "copiedMessage": "تم النسخ!",
+      "shareButton": "مشاركة الغرفة",
+      "difficultyLabel": "الصعوبة",
+      "startingBattle": "جارٍ بدء التحدي...",
+      "minPlayersHint": "يلزم لاعبان على الأقل للبدء.",
+      "hostBadge": "المضيف",
+      "readyBadge": "جاهز",
+      "waitingBadge": "في الانتظار..."
+    },
+    "battle": {
+      "title": "تحدٍّ مباشر"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "لوحة المضيف",
+      "liveGameStatusLabel": "الحالة المباشرة",
+      "roomStatisticsHeading": "إحصاءات الغرفة",
+      "playersConnectedLabel": "اللاعبون المتصلون",
+      "readyPlayersLabel": "اللاعبون الجاهزون",
+      "maximumPlayersLabel": "الحد الأقصى للاعبين",
+      "qrHeading": "امسح للانضمام",
+      "gameInformationHeading": "معلومات اللعبة",
+      "questionCountLabel": "الأسئلة",
+      "hostControlsHeading": "أدوات تحكم المضيف",
+      "startBattleButton": "ابدأ التحدي",
+      "endBattleButton": "أنهِ التحدي",
+      "roomStatusHeading": "حالة الغرفة",
+      "readyCountLabel": "الجاهزون: {ready} / {total}",
+      "livePlayerListHeading": "قائمة اللاعبين المباشرة",
+      "connectedPlayersLabel": "متصلون: {count}",
+      "noPlayersYet": "في انتظار انضمام اللاعبين…",
+      "removePlayerButton": "إزالة",
+      "leaderboardPreviewHeading": "أبطال العالم",
+      "viewFullLeaderboardButton": "عرض لوحة الصدارة كاملة",
+      "leaderboardPreviewEmpty": "لا يوجد لاعبون مصنفون بعد.",
+      "leaderboardPreviewUnavailable": "لوحة الصدارة غير متاحة الآن.",
+      "leaderboardPreviewLoading": "جارٍ تحميل لوحة الصدارة…",
+      "endBattleDialogTitle": "إنهاء التحدي؟",
+      "endBattleDialogBody": "سيؤدي هذا إلى إنهاء التحدي فورًا لجميع اللاعبين، ولن تستمر المباراة غير المكتملة.",
+      "endBattleEnding": "جارٍ الإنهاء…",
+      "endBattleContinue": "متابعة التحدي",
+      "shareRoomMessage": "انضم إلى غرفة تحدي الكتاب المقدس الخاصة بي! الرمز: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "متصل",
+      "reconnectingLabel": "جارٍ إعادة الاتصال…",
+      "disconnectedLabel": "غير متصل",
+      "phaseWaiting": "في الانتظار"
     }
   },
   "pt": {
@@ -858,7 +1108,55 @@
       "featureForEveryone": "Para todos",
       "featureAudience": "Família • Amigos • Igreja",
       "featureLearnCompete": "Aprenda e compita",
-      "featureLearnCompeteHint": "Teste seu conhecimento bíblico"
+      "featureLearnCompeteHint": "Teste seu conhecimento bíblico",
+      "copyCodeButton": "Copiar código",
+      "copiedMessage": "Copiado!",
+      "shareButton": "Compartilhar sala",
+      "difficultyLabel": "Dificuldade",
+      "startingBattle": "Iniciando a batalha...",
+      "minPlayersHint": "São necessários pelo menos 2 jogadores para começar.",
+      "hostBadge": "Anfitrião",
+      "readyBadge": "Pronto",
+      "waitingBadge": "Aguardando..."
+    },
+    "battle": {
+      "title": "Batalha ao vivo"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "Painel do anfitrião",
+      "liveGameStatusLabel": "Status ao vivo",
+      "roomStatisticsHeading": "Estatísticas da sala",
+      "playersConnectedLabel": "Jogadores conectados",
+      "readyPlayersLabel": "Jogadores prontos",
+      "maximumPlayersLabel": "Máx. de jogadores",
+      "qrHeading": "Escaneie para entrar",
+      "gameInformationHeading": "Informações do jogo",
+      "questionCountLabel": "Perguntas",
+      "hostControlsHeading": "Controles do anfitrião",
+      "startBattleButton": "Iniciar batalha",
+      "endBattleButton": "Encerrar batalha",
+      "roomStatusHeading": "Status da sala",
+      "readyCountLabel": "Prontos: {ready} / {total}",
+      "livePlayerListHeading": "Lista de jogadores ao vivo",
+      "connectedPlayersLabel": "{count} conectados",
+      "noPlayersYet": "Aguardando jogadores entrarem…",
+      "removePlayerButton": "Remover",
+      "leaderboardPreviewHeading": "Campeões mundiais",
+      "viewFullLeaderboardButton": "Ver classificação completa",
+      "leaderboardPreviewEmpty": "Ainda não há jogadores classificados.",
+      "leaderboardPreviewUnavailable": "A classificação não está disponível agora.",
+      "leaderboardPreviewLoading": "Carregando classificação…",
+      "endBattleDialogTitle": "Encerrar a batalha?",
+      "endBattleDialogBody": "Isso encerra a batalha imediatamente para todos os jogadores. A partida incompleta não continuará.",
+      "endBattleEnding": "Encerrando…",
+      "endBattleContinue": "Continuar batalha",
+      "shareRoomMessage": "Entre na minha sala de Batalha bíblica! Código: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "Conectado",
+      "reconnectingLabel": "Reconectando…",
+      "disconnectedLabel": "Desconectado",
+      "phaseWaiting": "Aguardando"
     }
   },
   "sw": {
@@ -995,7 +1293,55 @@
       "featureForEveryone": "Kwa kila mtu",
       "featureAudience": "Familia • Marafiki • Kanisa",
       "featureLearnCompete": "Jifunze na ushindane",
-      "featureLearnCompeteHint": "Pima ujuzi wako wa Biblia"
+      "featureLearnCompeteHint": "Pima ujuzi wako wa Biblia",
+      "copyCodeButton": "Nakili msimbo",
+      "copiedMessage": "Imenakiliwa!",
+      "shareButton": "Shiriki chumba",
+      "difficultyLabel": "Ugumu",
+      "startingBattle": "Inaanza mashindano...",
+      "minPlayersHint": "Wachezaji angalau 2 wanahitajika kuanza.",
+      "hostBadge": "Mwenyeji",
+      "readyBadge": "Tayari",
+      "waitingBadge": "Inasubiri..."
+    },
+    "battle": {
+      "title": "Mashindano ya moja kwa moja"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "Dashibodi ya mwenyeji",
+      "liveGameStatusLabel": "Hali ya moja kwa moja",
+      "roomStatisticsHeading": "Takwimu za chumba",
+      "playersConnectedLabel": "Wachezaji waliounganishwa",
+      "readyPlayersLabel": "Wachezaji walio tayari",
+      "maximumPlayersLabel": "Wachezaji wa juu",
+      "qrHeading": "Changanua ili ujiunge",
+      "gameInformationHeading": "Taarifa za mchezo",
+      "questionCountLabel": "Maswali",
+      "hostControlsHeading": "Vidhibiti vya mwenyeji",
+      "startBattleButton": "Anza mashindano",
+      "endBattleButton": "Maliza mashindano",
+      "roomStatusHeading": "Hali ya chumba",
+      "readyCountLabel": "Tayari: {ready} / {total}",
+      "livePlayerListHeading": "Orodha ya wachezaji",
+      "connectedPlayersLabel": "{count} wameunganishwa",
+      "noPlayersYet": "Inasubiri wachezaji wajiunge…",
+      "removePlayerButton": "Ondoa",
+      "leaderboardPreviewHeading": "Mabingwa wa dunia",
+      "viewFullLeaderboardButton": "Tazama ubao kamili wa ushindi",
+      "leaderboardPreviewEmpty": "Bado hakuna wachezaji walioorodheshwa.",
+      "leaderboardPreviewUnavailable": "Ubao wa ushindi haupatikani kwa sasa.",
+      "leaderboardPreviewLoading": "Inapakia ubao wa ushindi…",
+      "endBattleDialogTitle": "Maliza mashindano?",
+      "endBattleDialogBody": "Hii inamaliza mashindano mara moja kwa wachezaji wote. Mchezo ambao haujakamilika hautaendelea.",
+      "endBattleEnding": "Inamaliza…",
+      "endBattleContinue": "Endelea na mashindano",
+      "shareRoomMessage": "Jiunge na chumba changu cha Mashindano ya Biblia! Msimbo: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "Imeunganishwa",
+      "reconnectingLabel": "Inaunganisha tena…",
+      "disconnectedLabel": "Haijaunganishwa",
+      "phaseWaiting": "Inasubiri"
     }
   },
   "hi": {
@@ -1132,7 +1478,55 @@
       "featureForEveryone": "सबके लिए",
       "featureAudience": "परिवार • दोस्त • चर्च",
       "featureLearnCompete": "सीखें और मुकाबला करें",
-      "featureLearnCompeteHint": "अपने बाइबल ज्ञान को परखें"
+      "featureLearnCompeteHint": "अपने बाइबल ज्ञान को परखें",
+      "copyCodeButton": "कोड कॉपी करें",
+      "copiedMessage": "कॉपी हो गया!",
+      "shareButton": "रूम साझा करें",
+      "difficultyLabel": "कठिनाई",
+      "startingBattle": "प्रतियोगिता शुरू हो रही है...",
+      "minPlayersHint": "शुरू करने के लिए कम से कम 2 खिलाड़ी चाहिए।",
+      "hostBadge": "होस्ट",
+      "readyBadge": "तैयार",
+      "waitingBadge": "प्रतीक्षा..."
+    },
+    "battle": {
+      "title": "लाइव प्रतियोगिता"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "होस्ट डैशबोर्ड",
+      "liveGameStatusLabel": "लाइव स्थिति",
+      "roomStatisticsHeading": "रूम आँकड़े",
+      "playersConnectedLabel": "जुड़े हुए खिलाड़ी",
+      "readyPlayersLabel": "तैयार खिलाड़ी",
+      "maximumPlayersLabel": "अधिकतम खिलाड़ी",
+      "qrHeading": "जुड़ने के लिए स्कैन करें",
+      "gameInformationHeading": "खेल की जानकारी",
+      "questionCountLabel": "प्रश्न",
+      "hostControlsHeading": "होस्ट नियंत्रण",
+      "startBattleButton": "प्रतियोगिता शुरू करें",
+      "endBattleButton": "प्रतियोगिता समाप्त करें",
+      "roomStatusHeading": "रूम की स्थिति",
+      "readyCountLabel": "तैयार: {ready} / {total}",
+      "livePlayerListHeading": "लाइव खिलाड़ी सूची",
+      "connectedPlayersLabel": "{count} जुड़े हुए",
+      "noPlayersYet": "खिलाड़ियों के जुड़ने की प्रतीक्षा…",
+      "removePlayerButton": "हटाएँ",
+      "leaderboardPreviewHeading": "वैश्विक चैंपियन",
+      "viewFullLeaderboardButton": "पूरा लीडरबोर्ड देखें",
+      "leaderboardPreviewEmpty": "अभी कोई रैंक वाला खिलाड़ी नहीं है।",
+      "leaderboardPreviewUnavailable": "लीडरबोर्ड अभी उपलब्ध नहीं है।",
+      "leaderboardPreviewLoading": "लीडरबोर्ड लोड हो रहा है…",
+      "endBattleDialogTitle": "प्रतियोगिता समाप्त करें?",
+      "endBattleDialogBody": "इससे सभी खिलाड़ियों के लिए प्रतियोगिता तुरंत समाप्त हो जाएगी। अधूरा मैच जारी नहीं रहेगा।",
+      "endBattleEnding": "समाप्त हो रहा है…",
+      "endBattleContinue": "प्रतियोगिता जारी रखें",
+      "shareRoomMessage": "मेरे बाइबल प्रतियोगिता रूम में जुड़ें! कोड: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "जुड़ा हुआ",
+      "reconnectingLabel": "फिर से जुड़ रहा है…",
+      "disconnectedLabel": "डिस्कनेक्ट",
+      "phaseWaiting": "प्रतीक्षा"
     }
   },
   "zh": {
@@ -1267,7 +1661,55 @@
       "featureForEveryone": "人人适合",
       "featureAudience": "家人 • 朋友 • 教会",
       "featureLearnCompete": "学习与竞赛",
-      "featureLearnCompeteHint": "测试你的圣经知识"
+      "featureLearnCompeteHint": "测试你的圣经知识",
+      "copyCodeButton": "复制房间码",
+      "copiedMessage": "已复制！",
+      "shareButton": "分享房间",
+      "difficultyLabel": "难度",
+      "startingBattle": "正在开始对战...",
+      "minPlayersHint": "至少需要 2 名玩家才能开始。",
+      "hostBadge": "房主",
+      "readyBadge": "已准备",
+      "waitingBadge": "等待中..."
+    },
+    "battle": {
+      "title": "实时对战"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "房主控制台",
+      "liveGameStatusLabel": "实时状态",
+      "roomStatisticsHeading": "房间统计",
+      "playersConnectedLabel": "已连接玩家",
+      "readyPlayersLabel": "已准备玩家",
+      "maximumPlayersLabel": "最多玩家",
+      "qrHeading": "扫码加入",
+      "gameInformationHeading": "游戏信息",
+      "questionCountLabel": "题目",
+      "hostControlsHeading": "房主控制",
+      "startBattleButton": "开始对战",
+      "endBattleButton": "结束对战",
+      "roomStatusHeading": "房间状态",
+      "readyCountLabel": "已准备：{ready} / {total}",
+      "livePlayerListHeading": "实时玩家列表",
+      "connectedPlayersLabel": "已连接 {count} 人",
+      "noPlayersYet": "等待玩家加入…",
+      "removePlayerButton": "移除",
+      "leaderboardPreviewHeading": "全球冠军",
+      "viewFullLeaderboardButton": "查看完整排行榜",
+      "leaderboardPreviewEmpty": "暂无上榜玩家。",
+      "leaderboardPreviewUnavailable": "排行榜暂时无法使用。",
+      "leaderboardPreviewLoading": "正在加载排行榜…",
+      "endBattleDialogTitle": "结束对战？",
+      "endBattleDialogBody": "这将立即为所有玩家结束对战，未完成的比赛不会继续。",
+      "endBattleEnding": "正在结束…",
+      "endBattleContinue": "继续对战",
+      "shareRoomMessage": "加入我的圣经对战房间！房间码：{code}"
+    },
+    "battleShared": {
+      "connectedLabel": "已连接",
+      "reconnectingLabel": "正在重新连接…",
+      "disconnectedLabel": "已断开",
+      "phaseWaiting": "等待中"
     }
   },
   "ko": {
@@ -1402,7 +1844,55 @@
       "featureForEveryone": "모두를 위한",
       "featureAudience": "가족 • 친구 • 교회",
       "featureLearnCompete": "배우고 겨루기",
-      "featureLearnCompeteHint": "성경 지식을 시험해 보세요"
+      "featureLearnCompeteHint": "성경 지식을 시험해 보세요",
+      "copyCodeButton": "코드 복사",
+      "copiedMessage": "복사됨!",
+      "shareButton": "방 공유",
+      "difficultyLabel": "난이도",
+      "startingBattle": "대결을 시작하는 중...",
+      "minPlayersHint": "시작하려면 플레이어가 2명 이상 필요해요.",
+      "hostBadge": "호스트",
+      "readyBadge": "준비 완료",
+      "waitingBadge": "대기 중..."
+    },
+    "battle": {
+      "title": "실시간 대결"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "호스트 대시보드",
+      "liveGameStatusLabel": "실시간 상태",
+      "roomStatisticsHeading": "방 통계",
+      "playersConnectedLabel": "접속한 플레이어",
+      "readyPlayersLabel": "준비된 플레이어",
+      "maximumPlayersLabel": "최대 인원",
+      "qrHeading": "스캔하여 참여",
+      "gameInformationHeading": "게임 정보",
+      "questionCountLabel": "문제",
+      "hostControlsHeading": "호스트 제어",
+      "startBattleButton": "대결 시작",
+      "endBattleButton": "대결 종료",
+      "roomStatusHeading": "방 상태",
+      "readyCountLabel": "준비: {ready} / {total}",
+      "livePlayerListHeading": "실시간 플레이어 목록",
+      "connectedPlayersLabel": "{count}명 접속",
+      "noPlayersYet": "플레이어 참여를 기다리는 중…",
+      "removePlayerButton": "제거",
+      "leaderboardPreviewHeading": "글로벌 챔피언",
+      "viewFullLeaderboardButton": "전체 리더보드 보기",
+      "leaderboardPreviewEmpty": "아직 순위에 오른 플레이어가 없어요.",
+      "leaderboardPreviewUnavailable": "지금은 리더보드를 이용할 수 없어요.",
+      "leaderboardPreviewLoading": "리더보드 불러오는 중…",
+      "endBattleDialogTitle": "대결을 종료할까요?",
+      "endBattleDialogBody": "모든 플레이어의 대결이 즉시 종료됩니다. 완료되지 않은 경기는 계속되지 않아요.",
+      "endBattleEnding": "종료하는 중…",
+      "endBattleContinue": "대결 계속하기",
+      "shareRoomMessage": "내 성경 대결 방에 참여하세요! 코드: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "연결됨",
+      "reconnectingLabel": "다시 연결하는 중…",
+      "disconnectedLabel": "연결 끊김",
+      "phaseWaiting": "대기 중"
     }
   },
   "de": {
@@ -1539,7 +2029,55 @@
       "featureForEveryone": "Für alle",
       "featureAudience": "Familie • Freunde • Gemeinde",
       "featureLearnCompete": "Lernen & wetteifern",
-      "featureLearnCompeteHint": "Teste dein Bibelwissen"
+      "featureLearnCompeteHint": "Teste dein Bibelwissen",
+      "copyCodeButton": "Code kopieren",
+      "copiedMessage": "Kopiert!",
+      "shareButton": "Raum teilen",
+      "difficultyLabel": "Schwierigkeit",
+      "startingBattle": "Duell wird gestartet...",
+      "minPlayersHint": "Zum Starten sind mindestens 2 Spieler nötig.",
+      "hostBadge": "Host",
+      "readyBadge": "Bereit",
+      "waitingBadge": "Wartet..."
+    },
+    "battle": {
+      "title": "Live-Duell"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "Host-Dashboard",
+      "liveGameStatusLabel": "Live-Status",
+      "roomStatisticsHeading": "Raumstatistik",
+      "playersConnectedLabel": "Verbundene Spieler",
+      "readyPlayersLabel": "Bereite Spieler",
+      "maximumPlayersLabel": "Max. Spieler",
+      "qrHeading": "Zum Beitreten scannen",
+      "gameInformationHeading": "Spielinfos",
+      "questionCountLabel": "Fragen",
+      "hostControlsHeading": "Host-Steuerung",
+      "startBattleButton": "Duell starten",
+      "endBattleButton": "Duell beenden",
+      "roomStatusHeading": "Raumstatus",
+      "readyCountLabel": "Bereit: {ready} / {total}",
+      "livePlayerListHeading": "Live-Spielerliste",
+      "connectedPlayersLabel": "{count} verbunden",
+      "noPlayersYet": "Warte auf Spieler…",
+      "removePlayerButton": "Entfernen",
+      "leaderboardPreviewHeading": "Globale Champions",
+      "viewFullLeaderboardButton": "Ganze Bestenliste ansehen",
+      "leaderboardPreviewEmpty": "Noch keine Spieler in der Rangliste.",
+      "leaderboardPreviewUnavailable": "Bestenliste gerade nicht verfügbar.",
+      "leaderboardPreviewLoading": "Bestenliste wird geladen…",
+      "endBattleDialogTitle": "Duell beenden?",
+      "endBattleDialogBody": "Dadurch endet das Duell sofort für alle Spieler. Das unvollständige Spiel wird nicht fortgesetzt.",
+      "endBattleEnding": "Wird beendet…",
+      "endBattleContinue": "Duell fortsetzen",
+      "shareRoomMessage": "Tritt meinem Bibelduell-Raum bei! Code: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "Verbunden",
+      "reconnectingLabel": "Verbinde neu…",
+      "disconnectedLabel": "Getrennt",
+      "phaseWaiting": "Warten"
     }
   },
   "it": {
@@ -1678,7 +2216,55 @@
       "featureForEveryone": "Per tutti",
       "featureAudience": "Famiglia • Amici • Chiesa",
       "featureLearnCompete": "Impara e gareggia",
-      "featureLearnCompeteHint": "Metti alla prova la tua conoscenza biblica"
+      "featureLearnCompeteHint": "Metti alla prova la tua conoscenza biblica",
+      "copyCodeButton": "Copia codice",
+      "copiedMessage": "Copiato!",
+      "shareButton": "Condividi stanza",
+      "difficultyLabel": "Difficoltà",
+      "startingBattle": "Avvio della sfida...",
+      "minPlayersHint": "Servono almeno 2 giocatori per iniziare.",
+      "hostBadge": "Host",
+      "readyBadge": "Pronto",
+      "waitingBadge": "In attesa..."
+    },
+    "battle": {
+      "title": "Sfida dal vivo"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "Pannello dell'host",
+      "liveGameStatusLabel": "Stato live",
+      "roomStatisticsHeading": "Statistiche della stanza",
+      "playersConnectedLabel": "Giocatori connessi",
+      "readyPlayersLabel": "Giocatori pronti",
+      "maximumPlayersLabel": "Max giocatori",
+      "qrHeading": "Scansiona per entrare",
+      "gameInformationHeading": "Info partita",
+      "questionCountLabel": "Domande",
+      "hostControlsHeading": "Controlli dell'host",
+      "startBattleButton": "Avvia la sfida",
+      "endBattleButton": "Termina la sfida",
+      "roomStatusHeading": "Stato della stanza",
+      "readyCountLabel": "Pronti: {ready} / {total}",
+      "livePlayerListHeading": "Giocatori in diretta",
+      "connectedPlayersLabel": "{count} connessi",
+      "noPlayersYet": "In attesa che i giocatori entrino…",
+      "removePlayerButton": "Rimuovi",
+      "leaderboardPreviewHeading": "Campioni globali",
+      "viewFullLeaderboardButton": "Vedi la classifica completa",
+      "leaderboardPreviewEmpty": "Ancora nessun giocatore in classifica.",
+      "leaderboardPreviewUnavailable": "Classifica non disponibile al momento.",
+      "leaderboardPreviewLoading": "Caricamento classifica…",
+      "endBattleDialogTitle": "Terminare la sfida?",
+      "endBattleDialogBody": "La sfida termina subito per tutti i giocatori. La partita incompleta non proseguirà.",
+      "endBattleEnding": "Chiusura in corso…",
+      "endBattleContinue": "Continua la sfida",
+      "shareRoomMessage": "Entra nella mia stanza della Sfida biblica! Codice: {code}"
+    },
+    "battleShared": {
+      "connectedLabel": "Connesso",
+      "reconnectingLabel": "Riconnessione…",
+      "disconnectedLabel": "Disconnesso",
+      "phaseWaiting": "In attesa"
     }
   },
   "ja": {
@@ -1867,7 +2453,16 @@
       "featureForEveryone": "だれでも",
       "featureAudience": "家族 • 友人 • 教会",
       "featureLearnCompete": "学んで競う",
-      "featureLearnCompeteHint": "聖書の知識を試そう"
+      "featureLearnCompeteHint": "聖書の知識を試そう",
+      "copyCodeButton": "コードをコピー",
+      "copiedMessage": "コピーしました！",
+      "shareButton": "ルームを共有",
+      "difficultyLabel": "難易度",
+      "startingBattle": "対戦を開始しています...",
+      "minPlayersHint": "開始するには2人以上のプレイヤーが必要です。",
+      "hostBadge": "ホスト",
+      "readyBadge": "準備完了",
+      "waitingBadge": "待機中..."
     },
     "quiz": {
       "difficulty": {
@@ -1875,6 +2470,45 @@
         "Medium": "ふつう",
         "Hard": "むずかしい"
       }
+    },
+    "battle": {
+      "title": "ライブ対戦"
+    },
+    "multiplayerHost": {
+      "dashboardEyebrow": "ホストダッシュボード",
+      "liveGameStatusLabel": "ライブ状況",
+      "roomStatisticsHeading": "ルーム統計",
+      "playersConnectedLabel": "接続中のプレイヤー",
+      "readyPlayersLabel": "準備完了のプレイヤー",
+      "maximumPlayersLabel": "最大人数",
+      "qrHeading": "スキャンして参加",
+      "gameInformationHeading": "ゲーム情報",
+      "questionCountLabel": "問題数",
+      "hostControlsHeading": "ホスト操作",
+      "startBattleButton": "対戦を開始",
+      "endBattleButton": "対戦を終了",
+      "roomStatusHeading": "ルームの状況",
+      "readyCountLabel": "準備完了：{ready} / {total}",
+      "livePlayerListHeading": "参加プレイヤー一覧",
+      "connectedPlayersLabel": "{count}人が接続中",
+      "noPlayersYet": "プレイヤーの参加を待っています…",
+      "removePlayerButton": "退出させる",
+      "leaderboardPreviewHeading": "世界のチャンピオン",
+      "viewFullLeaderboardButton": "ランキングをすべて見る",
+      "leaderboardPreviewEmpty": "まだランキングに載っているプレイヤーはいません。",
+      "leaderboardPreviewUnavailable": "現在ランキングを表示できません。",
+      "leaderboardPreviewLoading": "ランキングを読み込み中…",
+      "endBattleDialogTitle": "対戦を終了しますか？",
+      "endBattleDialogBody": "すべてのプレイヤーの対戦がすぐに終了します。未完了の試合は続行されません。",
+      "endBattleEnding": "終了しています…",
+      "endBattleContinue": "対戦を続ける",
+      "shareRoomMessage": "私の聖書対戦ルームに参加しよう！コード：{code}"
+    },
+    "battleShared": {
+      "connectedLabel": "接続中",
+      "reconnectingLabel": "再接続中…",
+      "disconnectedLabel": "切断されました",
+      "phaseWaiting": "待機中"
     }
   }
 }
