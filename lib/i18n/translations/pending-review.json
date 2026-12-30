@@ -6,6 +6,68 @@
         "share": "ጥቅሱን አጋራ",
         "copied": "ጥቅሱ ተቀድቷል"
       }
+    },
+    "onboarding": {
+      "stepLabel": "ገጽ {n} ከ{t}",
+      "pickOne": "ለመቀጠል ቢያንስ አንዱን ይምረጡ።",
+      "welcome": {
+        "play": "ይጫወቱ",
+        "learn": "ይማሩ",
+        "grow": "ያድጉ"
+      },
+      "language": {
+        "available": "15 ቋንቋዎች ይገኛሉ"
+      },
+      "howItWorks": {
+        "heading": "እንዴት",
+        "headingAccent": "ይሠራል?",
+        "subheading": "መጽሐፍ ቅዱስን ደረጃ በደረጃ ለመማር ቀላልና አስደሳች መንገድ።",
+        "chooseMode": {
+          "title": "ሁነታ ይምረጡ",
+          "description": "እንዴት መጫወት እንደሚፈልጉ ይምረጡ"
+        },
+        "answer": {
+          "title": "ጥያቄዎችን ይመልሱ",
+          "description": "የመጽሐፍ ቅዱስ እውቀትዎን ይፈትኑ"
+        },
+        "earn": {
+          "title": "ነጥብና XP ያግኙ",
+          "description": "ሲጫወቱ እድገትዎን ይገንቡ"
+        },
+        "compete": {
+          "title": "ይወዳደሩ እና ያሸንፉ",
+          "description": "ሌሎችን ይግጠሙ፣ ከፍ ይበሉ"
+        }
+      },
+      "features": {
+        "heading": "ዋና",
+        "headingAccent": "ባህሪያት",
+        "subheading": "ለበለጸገ የመጽሐፍ ቅዱስ ትምህርት የሚያስፈልግዎ ሁሉ።",
+        "languages": {
+          "title": "ቋንቋዎች",
+          "description": "15 ቋንቋዎች"
+        },
+        "multiplayer": {
+          "title": "ባለብዙ ተጫዋች",
+          "description": "ከ2–12 ተጫዋቾች ጋር በቀጥታ"
+        },
+        "levels": {
+          "title": "ደረጃዎች",
+          "description": "10 ደረጃዎች፣ ከቀላል እስከ ከባድ"
+        },
+        "achievements": {
+          "title": "ስኬቶች",
+          "description": "ሲያድጉ ባጆችን ይክፈቱ"
+        },
+        "bibleLearning": {
+          "title": "የመጽሐፍ ቅዱስ ትምህርት",
+          "description": "የዕለት ጥቅስና የማስታወስ ፈተና"
+        },
+        "leaderboard": {
+          "title": "ደረጃ ሰንጠረዥ",
+          "description": "ደረጃዎን ይመልከቱ"
+        }
+      }
     }
   },
   "om": {
@@ -14,6 +76,111 @@
         "copy": "Keeyyata garagalchi",
         "share": "Keeyyata qoodi",
         "copied": "Keeyyanni garagalfameera"
+      }
+    },
+    "onboarding": {
+      "stepLabel": "Tarkaanfii {n}/{t}",
+      "pickOne": "Itti fufuuf yoo xiqqaate tokko filadhu.",
+      "skip": "Irra darbi",
+      "back": "Duubatti",
+      "continueButton": "Itti fufi",
+      "welcome": {
+        "eyebrow": "Baga nagaan dhufte",
+        "play": "Taphadhu",
+        "learn": "Baradhu",
+        "grow": "Guddadhu"
+      },
+      "language": {
+        "heading": "Afaan kee",
+        "headingAccent": "filadhu",
+        "available": "Afaanota 15 ni argamu",
+        "subheading": "Dubbii Waaqayyoo afaan keetiin dubbisi."
+      },
+      "experience": {
+        "heading": "Muuxannoo kee",
+        "headingAccent": "filadhu",
+        "soloCampaign": {
+          "title": "Gaaffii kophaa",
+          "description": "Beekumsa kee qoradhu, guyyaa guyyaan guddadhu."
+        },
+        "liveBattle": {
+          "title": "Wal'aansoo kallattii",
+          "description": "Taphattoota addunyaa guutuu waliin kallattiin morkadhu."
+        },
+        "friendsBattle": {
+          "title": "Wal'aansoo hiriyootaa",
+          "description": "Meeshaa tokko irratti hiriyoota fi maatii kee morkadhu."
+        },
+        "churchMode": {
+          "title": "Haala waldaa",
+          "description": "Akka waldaatti waliin taphadhaa, baradhaa."
+        },
+        "subheading": "Dubbii Waaqayyoo keessatti akkamitti guddachuu barbaadda?"
+      },
+      "goal": {
+        "heading": "Kaayyoon kee maali?",
+        "study": "Macaafa Qulqulluu qo'achuu",
+        "church": "Waldaaf qophaa'uu",
+        "compete": "Hiriyoota waliin morkachuu",
+        "devotion": "Yeroo hafuuraa guyyaa",
+        "family": "Barnoota maatii",
+        "knowledge": "Beekumsa Macaafa Qulqulluu guddisuu",
+        "subheading": "Har'a maaliif asitti argamte?"
+      },
+      "howItWorks": {
+        "heading": "Akkamitti",
+        "headingAccent": "hojjeta?",
+        "subheading": "Karaa salphaa fi bashannansiisaa Macaafa Qulqulluu tarkaanfiin itti barattan.",
+        "chooseMode": {
+          "title": "Haala filadhu",
+          "description": "Akka taphachuu barbaaddu filadhu"
+        },
+        "answer": {
+          "title": "Gaaffiiwwan deebisi",
+          "description": "Beekumsa Macaafa Qulqulluu kee qori"
+        },
+        "earn": {
+          "title": "Qabxii fi XP argadhu",
+          "description": "Yeroo taphattu guddina kee ijaari"
+        },
+        "compete": {
+          "title": "Morkadhu, mo'adhu",
+          "description": "Kaan morkadhuu ol ba'i"
+        }
+      },
+      "features": {
+        "heading": "Amaloota",
+        "headingAccent": "ijoo",
+        "subheading": "Barnoota Macaafa Qulqulluu badhaadhaaf waan si barbaachisu hunda.",
+        "languages": {
+          "title": "Afaanota",
+          "description": "Afaanota 15"
+        },
+        "multiplayer": {
+          "title": "Taphattoota hedduu",
+          "description": "Taphattoota 2–12 waliin kallattiin"
+        },
+        "levels": {
+          "title": "Sadarkaalee",
+          "description": "Sadarkaalee 10, salphaa hanga cimaa"
+        },
+        "achievements": {
+          "title": "Milkaa'ina",
+          "description": "Yeroo guddattu mallattoo banadhu"
+        },
+        "bibleLearning": {
+          "title": "Barnoota Macaafa Qulqulluu",
+          "description": "Lakkoofsa guyyaa fi qormaata yaadachuu"
+        },
+        "leaderboard": {
+          "title": "Sarara Injifannoo",
+          "description": "Sadarkaa kee ilaali"
+        }
+      },
+      "ready": {
+        "headline": "Ati qophaa'eera!",
+        "startButton": "Imala koo jalqabi",
+        "subtitle": "Imalli kee Dubbii Waaqayyoo keessaa har'a jalqaba."
       }
     }
   },
@@ -24,6 +191,111 @@
         "share": "ጥቕሲ ኣካፍል",
         "copied": "ጥቕሲ ተቐዲሑ"
       }
+    },
+    "onboarding": {
+      "stepLabel": "ስጉምቲ {n} ካብ {t}",
+      "pickOne": "ንምቕጻል እንተወሓደ ሓደ ምረጽ።",
+      "skip": "ሕለፍ",
+      "back": "ተመለስ",
+      "continueButton": "ቀጽል",
+      "welcome": {
+        "eyebrow": "እንቋዕ ብደሓን መጻእኩም ናብ",
+        "play": "ተጻወት",
+        "learn": "ተማሃር",
+        "grow": "ዕበ"
+      },
+      "language": {
+        "heading": "ቋንቋኻ",
+        "headingAccent": "ምረጽ",
+        "available": "15 ቋንቋታት ይርከቡ",
+        "subheading": "ቃል እግዚኣብሔር ብቋንቋኻ ኣንብብ።"
+      },
+      "experience": {
+        "heading": "ተሞክሮኻ",
+        "headingAccent": "ምረጽ",
+        "soloCampaign": {
+          "title": "ውልቃዊ ሕቶታት",
+          "description": "ፍልጠትካ ፈትንን መዓልታዊ ዕበን።"
+        },
+        "liveBattle": {
+          "title": "ቀጥታ ውድድር",
+          "description": "ምስ ተጻወትቲ ካብ ኩሉ ዓለም ብቀጥታ ተወዳደር።"
+        },
+        "friendsBattle": {
+          "title": "ውድድር ኣዕሩኽ",
+          "description": "ንኣዕሩኽካን ስድራኻን ኣብ ሓደ መሳርሒ ተወዳደሮም።"
+        },
+        "churchMode": {
+          "title": "ኣገባብ ቤተ ክርስቲያን",
+          "description": "ከም ቤተ ክርስቲያን ብሓባር ተጻወቱን ተማሃሩን።"
+        },
+        "subheading": "ብቓል እግዚኣብሔር ከመይ ክትዓቢ ትደሊ?"
+      },
+      "goal": {
+        "heading": "ዕላማኻ እንታይ እዩ?",
+        "study": "መጽሓፍ ቅዱስ ምጽናዕ",
+        "church": "ንቤተ ክርስቲያን ምድላው",
+        "compete": "ምስ ኣዕሩኽ ምውድዳር",
+        "devotion": "ዕለታዊ መንፈሳዊ ግዜ",
+        "family": "ስድራቤታዊ ትምህርቲ",
+        "knowledge": "ፍልጠት መጽሓፍ ቅዱስ ምምሕያሽ",
+        "subheading": "ሎሚ ስለምንታይ ኢኻ ኣብዚ ዘለኻ?"
+      },
+      "howItWorks": {
+        "heading": "ከመይ",
+        "headingAccent": "ይሰርሕ?",
+        "subheading": "መጽሓፍ ቅዱስ ስጉምቲ ብስጉምቲ ንምምሃር ቀሊልን ባህ ዘብልን መንገዲ።",
+        "chooseMode": {
+          "title": "ኣገባብ ምረጽ",
+          "description": "ከመይ ክትጻወት ከም እትደሊ ምረጽ"
+        },
+        "answer": {
+          "title": "ሕቶታት መልስ",
+          "description": "ፍልጠት መጽሓፍ ቅዱስካ ፈትን"
+        },
+        "earn": {
+          "title": "ነጥብን XPን ርኸብ",
+          "description": "ክትጻወት ከለኻ ምዕባለኻ ህነጽ"
+        },
+        "compete": {
+          "title": "ተወዳደርን ተዓወትን",
+          "description": "ንኻልኦት ተወዳደርን ልዕል በልን"
+        }
+      },
+      "features": {
+        "heading": "ቀንዲ",
+        "headingAccent": "ባህርያት",
+        "subheading": "ንዝሃብተመ ምምሃር መጽሓፍ ቅዱስ ዘድልየካ ኩሉ።",
+        "languages": {
+          "title": "ቋንቋታት",
+          "description": "15 ቋንቋታት"
+        },
+        "multiplayer": {
+          "title": "ብዙሓት ተጻወትቲ",
+          "description": "ምስ 2–12 ተጻወትቲ ብቀጥታ"
+        },
+        "levels": {
+          "title": "ደረጃታት",
+          "description": "10 ደረጃታት፣ ካብ ቀሊል ክሳብ ከቢድ"
+        },
+        "achievements": {
+          "title": "ዓወታት",
+          "description": "ክትዓቢ ከለኻ ምልክታት ክፈት"
+        },
+        "bibleLearning": {
+          "title": "ምምሃር መጽሓፍ ቅዱስ",
+          "description": "ዕለታዊ ጥቕስን ፈተና ምዝካርን"
+        },
+        "leaderboard": {
+          "title": "ሰሌዳ ደረጃ",
+          "description": "ደረጃኻ ርአ"
+        }
+      },
+      "ready": {
+        "headline": "ድሉው ኢኻ!",
+        "startButton": "ጉዕዞይ ጀምር",
+        "subtitle": "ጉዕዞኻ ኣብ ቃል እግዚኣብሔር ሎሚ ይጅምር።"
+      }
     }
   },
   "es": {
@@ -32,6 +304,111 @@
         "copy": "Copiar versículo",
         "share": "Compartir versículo",
         "copied": "Versículo copiado"
+      }
+    },
+    "onboarding": {
+      "stepLabel": "Paso {n} de {t}",
+      "pickOne": "Elige al menos una opción para continuar.",
+      "skip": "Omitir",
+      "back": "Atrás",
+      "continueButton": "Continuar",
+      "welcome": {
+        "eyebrow": "Bienvenido a",
+        "play": "Juega",
+        "learn": "Aprende",
+        "grow": "Crece"
+      },
+      "language": {
+        "heading": "Elige tu",
+        "headingAccent": "idioma",
+        "available": "15 idiomas disponibles",
+        "subheading": "Lee la Palabra de Dios en tu propio idioma."
+      },
+      "experience": {
+        "heading": "Elige tu",
+        "headingAccent": "experiencia",
+        "soloCampaign": {
+          "title": "Quiz individual",
+          "description": "Pon a prueba tu conocimiento y crece cada día."
+        },
+        "liveBattle": {
+          "title": "Batalla en vivo",
+          "description": "Compite en tiempo real con jugadores de todo el mundo."
+        },
+        "friendsBattle": {
+          "title": "Batalla entre amigos",
+          "description": "Reta a tus amigos y familia en un solo dispositivo."
+        },
+        "churchMode": {
+          "title": "Modo iglesia",
+          "description": "Jueguen y aprendan juntos como iglesia."
+        },
+        "subheading": "¿Cómo te gustaría crecer en la Palabra de Dios?"
+      },
+      "goal": {
+        "heading": "¿Cuál es tu meta?",
+        "study": "Estudiar la Biblia",
+        "church": "Prepararme para la iglesia",
+        "compete": "Competir con amigos",
+        "devotion": "Devocional diario",
+        "family": "Aprender en familia",
+        "knowledge": "Mejorar mi conocimiento bíblico",
+        "subheading": "¿Por qué estás aquí hoy?"
+      },
+      "howItWorks": {
+        "heading": "Cómo",
+        "headingAccent": "funciona",
+        "subheading": "Una forma sencilla y divertida de aprender la Biblia, paso a paso.",
+        "chooseMode": {
+          "title": "Elige un modo",
+          "description": "Decide cómo quieres jugar"
+        },
+        "answer": {
+          "title": "Responde preguntas",
+          "description": "Pon a prueba tu conocimiento bíblico"
+        },
+        "earn": {
+          "title": "Gana puntos y XP",
+          "description": "Construye tu progreso mientras juegas"
+        },
+        "compete": {
+          "title": "Compite y gana",
+          "description": "Reta a otros y sube más alto"
+        }
+      },
+      "features": {
+        "heading": "Funciones",
+        "headingAccent": "principales",
+        "subheading": "Todo lo que necesitas para aprender la Biblia más a fondo.",
+        "languages": {
+          "title": "Idiomas",
+          "description": "15 idiomas"
+        },
+        "multiplayer": {
+          "title": "Multijugador",
+          "description": "En vivo con 2–12 jugadores"
+        },
+        "levels": {
+          "title": "Niveles",
+          "description": "10 niveles, de fácil a difícil"
+        },
+        "achievements": {
+          "title": "Logros",
+          "description": "Desbloquea insignias al avanzar"
+        },
+        "bibleLearning": {
+          "title": "Aprendizaje bíblico",
+          "description": "Versículo diario y reto de memoria"
+        },
+        "leaderboard": {
+          "title": "Clasificación",
+          "description": "Mira tu posición"
+        }
+      },
+      "ready": {
+        "headline": "¡Estás listo!",
+        "startButton": "Comenzar mi viaje",
+        "subtitle": "Tu viaje por la Palabra de Dios comienza hoy."
       }
     }
   },
@@ -42,6 +419,111 @@
         "share": "Partager le verset",
         "copied": "Verset copié"
       }
+    },
+    "onboarding": {
+      "stepLabel": "Étape {n} sur {t}",
+      "pickOne": "Choisis au moins une option pour continuer.",
+      "skip": "Passer",
+      "back": "Retour",
+      "continueButton": "Continuer",
+      "welcome": {
+        "eyebrow": "Bienvenue dans",
+        "play": "Joue",
+        "learn": "Apprends",
+        "grow": "Grandis"
+      },
+      "language": {
+        "heading": "Choisis ta",
+        "headingAccent": "langue",
+        "available": "15 langues disponibles",
+        "subheading": "Lis la Parole de Dieu dans ta propre langue."
+      },
+      "experience": {
+        "heading": "Choisis ton",
+        "headingAccent": "expérience",
+        "soloCampaign": {
+          "title": "Quiz solo",
+          "description": "Teste tes connaissances et grandis chaque jour."
+        },
+        "liveBattle": {
+          "title": "Duel en direct",
+          "description": "Affronte en direct des joueurs du monde entier."
+        },
+        "friendsBattle": {
+          "title": "Duel entre amis",
+          "description": "Défie tes amis et ta famille sur un seul appareil."
+        },
+        "churchMode": {
+          "title": "Mode Église",
+          "description": "Jouez et apprenez ensemble en église."
+        },
+        "subheading": "Comment veux-tu grandir dans la Parole de Dieu ?"
+      },
+      "goal": {
+        "heading": "Quel est ton objectif ?",
+        "study": "Étudier la Bible",
+        "church": "Me préparer pour l'église",
+        "compete": "Rivaliser avec des amis",
+        "devotion": "Méditation quotidienne",
+        "family": "Apprendre en famille",
+        "knowledge": "Approfondir ma connaissance biblique",
+        "subheading": "Qu'est-ce qui t'amène aujourd'hui ?"
+      },
+      "howItWorks": {
+        "heading": "Comment ça",
+        "headingAccent": "marche",
+        "subheading": "Une façon simple et amusante d'apprendre la Bible, pas à pas.",
+        "chooseMode": {
+          "title": "Choisis un mode",
+          "description": "Décide comment jouer"
+        },
+        "answer": {
+          "title": "Réponds aux questions",
+          "description": "Teste tes connaissances bibliques"
+        },
+        "earn": {
+          "title": "Gagne des points et de l'XP",
+          "description": "Progresse en jouant"
+        },
+        "compete": {
+          "title": "Rivalise et gagne",
+          "description": "Défie les autres et grimpe"
+        }
+      },
+      "features": {
+        "heading": "Fonctions",
+        "headingAccent": "clés",
+        "subheading": "Tout ce qu'il faut pour un apprentissage biblique plus riche.",
+        "languages": {
+          "title": "Langues",
+          "description": "15 langues"
+        },
+        "multiplayer": {
+          "title": "Multijoueur",
+          "description": "En direct de 2 à 12 joueurs"
+        },
+        "levels": {
+          "title": "Niveaux",
+          "description": "10 niveaux, du facile au difficile"
+        },
+        "achievements": {
+          "title": "Succès",
+          "description": "Débloque des badges en progressant"
+        },
+        "bibleLearning": {
+          "title": "Apprentissage biblique",
+          "description": "Verset du jour et défi de mémoire"
+        },
+        "leaderboard": {
+          "title": "Classement",
+          "description": "Vois ton rang"
+        }
+      },
+      "ready": {
+        "headline": "Tu es prêt !",
+        "startButton": "Commencer mon parcours",
+        "subtitle": "Ton parcours dans la Parole de Dieu commence aujourd'hui."
+      }
     }
   },
   "ar": {
@@ -50,6 +532,111 @@
         "copy": "نسخ الآية",
         "share": "مشاركة الآية",
         "copied": "تم نسخ الآية"
+      }
+    },
+    "onboarding": {
+      "stepLabel": "الخطوة {n} من {t}",
+      "pickOne": "اختر خيارًا واحدًا على الأقل للمتابعة.",
+      "skip": "تخطَّ",
+      "back": "رجوع",
+      "continueButton": "متابعة",
+      "welcome": {
+        "eyebrow": "مرحبًا بك في",
+        "play": "العب",
+        "learn": "تعلَّم",
+        "grow": "انمُ"
+      },
+      "language": {
+        "heading": "اختر",
+        "headingAccent": "لغتك",
+        "available": "15 لغة متاحة",
+        "subheading": "اقرأ كلمة الله بلغتك."
+      },
+      "experience": {
+        "heading": "اختر",
+        "headingAccent": "تجربتك",
+        "soloCampaign": {
+          "title": "اختبار فردي",
+          "description": "اختبر معرفتك وانمُ كل يوم."
+        },
+        "liveBattle": {
+          "title": "تحدٍّ مباشر",
+          "description": "تنافس مباشرةً مع لاعبين من حول العالم."
+        },
+        "friendsBattle": {
+          "title": "تحدي الأصدقاء",
+          "description": "تحدَّ أصدقاءك وعائلتك على جهاز واحد."
+        },
+        "churchMode": {
+          "title": "وضع الكنيسة",
+          "description": "العبوا وتعلَّموا معًا ككنيسة."
+        },
+        "subheading": "كيف تحب أن تنمو في كلمة الله؟"
+      },
+      "goal": {
+        "heading": "ما هدفك؟",
+        "study": "دراسة الكتاب المقدس",
+        "church": "الاستعداد للكنيسة",
+        "compete": "التنافس مع الأصدقاء",
+        "devotion": "التأمل اليومي",
+        "family": "التعلُّم العائلي",
+        "knowledge": "تعميق المعرفة بالكتاب",
+        "subheading": "لماذا أنت هنا اليوم؟"
+      },
+      "howItWorks": {
+        "heading": "كيف",
+        "headingAccent": "تعمل",
+        "subheading": "طريقة بسيطة وممتعة لتعلُّم الكتاب المقدس خطوة بخطوة.",
+        "chooseMode": {
+          "title": "اختر وضعًا",
+          "description": "اختر طريقة اللعب"
+        },
+        "answer": {
+          "title": "أجب عن الأسئلة",
+          "description": "اختبر معرفتك بالكتاب المقدس"
+        },
+        "earn": {
+          "title": "اكسب النقاط والخبرة",
+          "description": "ابنِ تقدّمك أثناء اللعب"
+        },
+        "compete": {
+          "title": "تنافس واربح",
+          "description": "تحدَّ الآخرين وارتقِ أعلى"
+        }
+      },
+      "features": {
+        "heading": "أبرز",
+        "headingAccent": "الميزات",
+        "subheading": "كل ما تحتاجه لتجربة أغنى في تعلُّم الكتاب المقدس.",
+        "languages": {
+          "title": "اللغات",
+          "description": "15 لغة"
+        },
+        "multiplayer": {
+          "title": "متعدد اللاعبين",
+          "description": "مباشرة مع 2 إلى 12 لاعبًا"
+        },
+        "levels": {
+          "title": "المستويات",
+          "description": "10 مستويات من السهل إلى الصعب"
+        },
+        "achievements": {
+          "title": "الإنجازات",
+          "description": "افتح الشارات مع تقدّمك"
+        },
+        "bibleLearning": {
+          "title": "تعلّم الكتاب المقدس",
+          "description": "آية اليوم وتحدي الحفظ"
+        },
+        "leaderboard": {
+          "title": "لوحة الصدارة",
+          "description": "اعرف ترتيبك"
+        }
+      },
+      "ready": {
+        "headline": "أنت جاهز!",
+        "startButton": "ابدأ رحلتي",
+        "subtitle": "رحلتك في كلمة الله تبدأ اليوم."
       }
     }
   },
@@ -60,6 +647,111 @@
         "share": "Compartilhar versículo",
         "copied": "Versículo copiado"
       }
+    },
+    "onboarding": {
+      "stepLabel": "Passo {n} de {t}",
+      "pickOne": "Escolha pelo menos uma opção para continuar.",
+      "skip": "Pular",
+      "back": "Voltar",
+      "continueButton": "Continuar",
+      "welcome": {
+        "eyebrow": "Bem-vindo ao",
+        "play": "Jogue",
+        "learn": "Aprenda",
+        "grow": "Cresça"
+      },
+      "language": {
+        "heading": "Escolha seu",
+        "headingAccent": "idioma",
+        "available": "15 idiomas disponíveis",
+        "subheading": "Leia a Palavra de Deus no seu próprio idioma."
+      },
+      "experience": {
+        "heading": "Escolha sua",
+        "headingAccent": "experiência",
+        "soloCampaign": {
+          "title": "Quiz individual",
+          "description": "Teste seu conhecimento e cresça todos os dias."
+        },
+        "liveBattle": {
+          "title": "Batalha ao vivo",
+          "description": "Compita em tempo real com jogadores do mundo todo."
+        },
+        "friendsBattle": {
+          "title": "Batalha entre amigos",
+          "description": "Desafie seus amigos e sua família em um só aparelho."
+        },
+        "churchMode": {
+          "title": "Modo igreja",
+          "description": "Joguem e aprendam juntos como igreja."
+        },
+        "subheading": "Como você gostaria de crescer na Palavra de Deus?"
+      },
+      "goal": {
+        "heading": "Qual é o seu objetivo?",
+        "study": "Estudar a Bíblia",
+        "church": "Preparar-me para a igreja",
+        "compete": "Competir com amigos",
+        "devotion": "Devocional diário",
+        "family": "Aprender em família",
+        "knowledge": "Aprofundar o conhecimento bíblico",
+        "subheading": "Por que você está aqui hoje?"
+      },
+      "howItWorks": {
+        "heading": "Como",
+        "headingAccent": "funciona",
+        "subheading": "Uma forma simples e divertida de aprender a Bíblia, passo a passo.",
+        "chooseMode": {
+          "title": "Escolha um modo",
+          "description": "Decida como quer jogar"
+        },
+        "answer": {
+          "title": "Responda perguntas",
+          "description": "Teste seu conhecimento bíblico"
+        },
+        "earn": {
+          "title": "Ganhe pontos e XP",
+          "description": "Construa seu progresso jogando"
+        },
+        "compete": {
+          "title": "Compita e vença",
+          "description": "Desafie outros e suba mais"
+        }
+      },
+      "features": {
+        "heading": "Recursos",
+        "headingAccent": "principais",
+        "subheading": "Tudo o que você precisa para aprender mais da Bíblia.",
+        "languages": {
+          "title": "Idiomas",
+          "description": "15 idiomas"
+        },
+        "multiplayer": {
+          "title": "Multijogador",
+          "description": "Ao vivo com 2–12 jogadores"
+        },
+        "levels": {
+          "title": "Níveis",
+          "description": "10 níveis, do fácil ao difícil"
+        },
+        "achievements": {
+          "title": "Conquistas",
+          "description": "Desbloqueie emblemas ao avançar"
+        },
+        "bibleLearning": {
+          "title": "Aprendizado bíblico",
+          "description": "Versículo diário e desafio de memória"
+        },
+        "leaderboard": {
+          "title": "Classificação",
+          "description": "Veja sua posição"
+        }
+      },
+      "ready": {
+        "headline": "Você está pronto!",
+        "startButton": "Começar minha jornada",
+        "subtitle": "Sua jornada pela Palavra de Deus começa hoje."
+      }
     }
   },
   "sw": {
@@ -68,6 +760,111 @@
         "copy": "Nakili mstari",
         "share": "Shiriki mstari",
         "copied": "Mstari umenakiliwa"
+      }
+    },
+    "onboarding": {
+      "stepLabel": "Hatua {n} kati ya {t}",
+      "pickOne": "Chagua angalau kimoja ili kuendelea.",
+      "skip": "Ruka",
+      "back": "Rudi",
+      "continueButton": "Endelea",
+      "welcome": {
+        "eyebrow": "Karibu",
+        "play": "Cheza",
+        "learn": "Jifunze",
+        "grow": "Kua"
+      },
+      "language": {
+        "heading": "Chagua",
+        "headingAccent": "lugha yako",
+        "available": "Lugha 15 zinapatikana",
+        "subheading": "Soma Neno la Mungu kwa lugha yako mwenyewe."
+      },
+      "experience": {
+        "heading": "Chagua",
+        "headingAccent": "uzoefu wako",
+        "soloCampaign": {
+          "title": "Maswali ya peke yako",
+          "description": "Pima ujuzi wako na ukue kila siku."
+        },
+        "liveBattle": {
+          "title": "Mashindano ya moja kwa moja",
+          "description": "Shindana moja kwa moja na wachezaji kote duniani."
+        },
+        "friendsBattle": {
+          "title": "Mashindano ya marafiki",
+          "description": "Shindana na marafiki na familia kwenye kifaa kimoja."
+        },
+        "churchMode": {
+          "title": "Hali ya kanisa",
+          "description": "Chezeni na mjifunze pamoja kama kanisa."
+        },
+        "subheading": "Ungependa kukua vipi katika Neno la Mungu?"
+      },
+      "goal": {
+        "heading": "Lengo lako ni lipi?",
+        "study": "Kujifunza Biblia",
+        "church": "Kujiandaa kwa ibada",
+        "compete": "Kushindana na marafiki",
+        "devotion": "Ibada ya kila siku",
+        "family": "Kujifunza kama familia",
+        "knowledge": "Kuongeza maarifa ya Biblia",
+        "subheading": "Kwa nini uko hapa leo?"
+      },
+      "howItWorks": {
+        "heading": "Jinsi",
+        "headingAccent": "inavyofanya kazi",
+        "subheading": "Njia rahisi na ya kufurahisha ya kujifunza Biblia, hatua kwa hatua.",
+        "chooseMode": {
+          "title": "Chagua hali",
+          "description": "Amua jinsi unavyotaka kucheza"
+        },
+        "answer": {
+          "title": "Jibu maswali",
+          "description": "Pima ujuzi wako wa Biblia"
+        },
+        "earn": {
+          "title": "Pata pointi na XP",
+          "description": "Jenga maendeleo yako unapocheza"
+        },
+        "compete": {
+          "title": "Shindana na ushinde",
+          "description": "Shindana na wengine na upande juu"
+        }
+      },
+      "features": {
+        "heading": "Vipengele",
+        "headingAccent": "muhimu",
+        "subheading": "Kila kitu unachohitaji kujifunza Biblia kwa kina zaidi.",
+        "languages": {
+          "title": "Lugha",
+          "description": "Lugha 15"
+        },
+        "multiplayer": {
+          "title": "Wachezaji wengi",
+          "description": "Moja kwa moja na wachezaji 2–12"
+        },
+        "levels": {
+          "title": "Viwango",
+          "description": "Viwango 10, rahisi hadi ngumu"
+        },
+        "achievements": {
+          "title": "Mafanikio",
+          "description": "Fungua beji unapoendelea"
+        },
+        "bibleLearning": {
+          "title": "Kujifunza Biblia",
+          "description": "Mstari wa siku na changamoto ya kukariri"
+        },
+        "leaderboard": {
+          "title": "Ubao wa Ushindi",
+          "description": "Ona nafasi yako"
+        }
+      },
+      "ready": {
+        "headline": "Uko tayari!",
+        "startButton": "Anza safari yangu",
+        "subtitle": "Safari yako katika Neno la Mungu inaanza leo."
       }
     }
   },
@@ -78,6 +875,111 @@
         "share": "पद साझा करें",
         "copied": "पद कॉपी हो गया"
       }
+    },
+    "onboarding": {
+      "stepLabel": "चरण {n} / {t}",
+      "pickOne": "जारी रखने के लिए कम से कम एक चुनें।",
+      "skip": "छोड़ें",
+      "back": "वापस",
+      "continueButton": "जारी रखें",
+      "welcome": {
+        "eyebrow": "आपका स्वागत है",
+        "play": "खेलें",
+        "learn": "सीखें",
+        "grow": "बढ़ें"
+      },
+      "language": {
+        "heading": "अपनी भाषा",
+        "headingAccent": "चुनें",
+        "available": "15 भाषाएँ उपलब्ध",
+        "subheading": "परमेश्वर का वचन अपनी भाषा में पढ़ें।"
+      },
+      "experience": {
+        "heading": "अपना अनुभव",
+        "headingAccent": "चुनें",
+        "soloCampaign": {
+          "title": "एकल क्विज़",
+          "description": "अपना ज्ञान परखें और हर दिन बढ़ें।"
+        },
+        "liveBattle": {
+          "title": "लाइव प्रतियोगिता",
+          "description": "दुनिया भर के खिलाड़ियों से लाइव मुकाबला करें।"
+        },
+        "friendsBattle": {
+          "title": "दोस्तों की प्रतियोगिता",
+          "description": "एक ही डिवाइस पर दोस्तों और परिवार को चुनौती दें।"
+        },
+        "churchMode": {
+          "title": "चर्च मोड",
+          "description": "चर्च के रूप में साथ खेलें और सीखें।"
+        },
+        "subheading": "आप परमेश्वर के वचन में कैसे बढ़ना चाहेंगे?"
+      },
+      "goal": {
+        "heading": "आपका लक्ष्य क्या है?",
+        "study": "बाइबल का अध्ययन",
+        "church": "चर्च की तैयारी",
+        "compete": "दोस्तों से मुकाबला",
+        "devotion": "दैनिक मनन",
+        "family": "परिवार के साथ सीखना",
+        "knowledge": "बाइबल ज्ञान बढ़ाना",
+        "subheading": "आज आप यहाँ क्यों आए हैं?"
+      },
+      "howItWorks": {
+        "heading": "यह कैसे",
+        "headingAccent": "काम करता है",
+        "subheading": "कदम-दर-कदम बाइबल सीखने का सरल और मज़ेदार तरीका।",
+        "chooseMode": {
+          "title": "मोड चुनें",
+          "description": "तय करें कि कैसे खेलना है"
+        },
+        "answer": {
+          "title": "प्रश्नों के उत्तर दें",
+          "description": "अपना बाइबल ज्ञान परखें"
+        },
+        "earn": {
+          "title": "अंक और XP कमाएँ",
+          "description": "खेलते हुए अपनी प्रगति बनाएँ"
+        },
+        "compete": {
+          "title": "मुकाबला करें और जीतें",
+          "description": "दूसरों को चुनौती दें, ऊपर बढ़ें"
+        }
+      },
+      "features": {
+        "heading": "मुख्य",
+        "headingAccent": "विशेषताएँ",
+        "subheading": "बाइबल को गहराई से सीखने के लिए ज़रूरी सब कुछ।",
+        "languages": {
+          "title": "भाषाएँ",
+          "description": "15 भाषाएँ"
+        },
+        "multiplayer": {
+          "title": "मल्टीप्लेयर",
+          "description": "2–12 खिलाड़ियों के साथ लाइव"
+        },
+        "levels": {
+          "title": "स्तर",
+          "description": "10 स्तर, आसान से कठिन"
+        },
+        "achievements": {
+          "title": "उपलब्धियाँ",
+          "description": "आगे बढ़ते हुए बैज पाएँ"
+        },
+        "bibleLearning": {
+          "title": "बाइबिल अध्ययन",
+          "description": "दैनिक वचन और याद करने की चुनौती"
+        },
+        "leaderboard": {
+          "title": "लीडरबोर्ड",
+          "description": "अपनी रैंक देखें"
+        }
+      },
+      "ready": {
+        "headline": "आप तैयार हैं!",
+        "startButton": "मेरी यात्रा शुरू करें",
+        "subtitle": "परमेश्वर के वचन में आपकी यात्रा आज शुरू होती है।"
+      }
     }
   },
   "zh": {
@@ -86,6 +988,111 @@
         "copy": "复制经文",
         "share": "分享经文",
         "copied": "经文已复制"
+      }
+    },
+    "onboarding": {
+      "stepLabel": "第 {n} 步，共 {t} 步",
+      "pickOne": "请至少选择一项以继续。",
+      "skip": "跳过",
+      "back": "返回",
+      "continueButton": "继续",
+      "welcome": {
+        "eyebrow": "欢迎来到",
+        "play": "游戏",
+        "learn": "学习",
+        "grow": "成长"
+      },
+      "language": {
+        "heading": "选择你的",
+        "headingAccent": "语言",
+        "available": "支持 15 种语言",
+        "subheading": "用你自己的语言阅读上帝的话语。"
+      },
+      "experience": {
+        "heading": "选择你的",
+        "headingAccent": "体验",
+        "soloCampaign": {
+          "title": "单人问答",
+          "description": "检验你的知识，每天成长。"
+        },
+        "liveBattle": {
+          "title": "实时对战",
+          "description": "与世界各地的玩家实时比赛。"
+        },
+        "friendsBattle": {
+          "title": "好友对战",
+          "description": "在一台设备上挑战你的朋友和家人。"
+        },
+        "churchMode": {
+          "title": "教会模式",
+          "description": "作为教会一起游戏、一起学习。"
+        },
+        "subheading": "你想如何在上帝的话语中成长？"
+      },
+      "goal": {
+        "heading": "你的目标是什么？",
+        "study": "学习圣经",
+        "church": "为聚会做准备",
+        "compete": "与好友比赛",
+        "devotion": "每日灵修",
+        "family": "家庭学习",
+        "knowledge": "增进圣经知识",
+        "subheading": "你今天为什么来到这里？"
+      },
+      "howItWorks": {
+        "heading": "如何",
+        "headingAccent": "进行",
+        "subheading": "一步一步，简单有趣地学习圣经。",
+        "chooseMode": {
+          "title": "选择模式",
+          "description": "决定你想怎么玩"
+        },
+        "answer": {
+          "title": "回答问题",
+          "description": "测试你的圣经知识"
+        },
+        "earn": {
+          "title": "获得积分和 XP",
+          "description": "边玩边积累进度"
+        },
+        "compete": {
+          "title": "比赛并获胜",
+          "description": "挑战他人，不断攀升"
+        }
+      },
+      "features": {
+        "heading": "主要",
+        "headingAccent": "功能",
+        "subheading": "丰富圣经学习所需的一切。",
+        "languages": {
+          "title": "多种语言",
+          "description": "15 种语言"
+        },
+        "multiplayer": {
+          "title": "多人游戏",
+          "description": "2–12 名玩家实时对战"
+        },
+        "levels": {
+          "title": "关卡",
+          "description": "10 个关卡，由易到难"
+        },
+        "achievements": {
+          "title": "成就",
+          "description": "随进度解锁徽章"
+        },
+        "bibleLearning": {
+          "title": "圣经学习",
+          "description": "每日经文与背诵挑战"
+        },
+        "leaderboard": {
+          "title": "排行榜",
+          "description": "查看你的排名"
+        }
+      },
+      "ready": {
+        "headline": "你已经准备好了！",
+        "startButton": "开始我的旅程",
+        "subtitle": "你在上帝话语中的旅程今天开始。"
       }
     }
   },
@@ -96,6 +1103,111 @@
         "share": "구절 공유",
         "copied": "구절이 복사되었습니다"
       }
+    },
+    "onboarding": {
+      "stepLabel": "{t}단계 중 {n}단계",
+      "pickOne": "계속하려면 하나 이상 선택하세요.",
+      "skip": "건너뛰기",
+      "back": "뒤로",
+      "continueButton": "계속",
+      "welcome": {
+        "eyebrow": "환영합니다",
+        "play": "플레이",
+        "learn": "학습",
+        "grow": "성장"
+      },
+      "language": {
+        "heading": "언어를",
+        "headingAccent": "선택하세요",
+        "available": "15개 언어 지원",
+        "subheading": "하나님의 말씀을 나의 언어로 읽어 보세요."
+      },
+      "experience": {
+        "heading": "플레이 방식을",
+        "headingAccent": "선택하세요",
+        "soloCampaign": {
+          "title": "솔로 퀴즈",
+          "description": "지식을 시험하고 매일 성장하세요."
+        },
+        "liveBattle": {
+          "title": "실시간 대결",
+          "description": "전 세계 플레이어와 실시간으로 겨루세요."
+        },
+        "friendsBattle": {
+          "title": "친구 대결",
+          "description": "한 기기로 친구와 가족에게 도전하세요."
+        },
+        "churchMode": {
+          "title": "교회 모드",
+          "description": "교회가 함께 플레이하며 배워요."
+        },
+        "subheading": "하나님의 말씀 안에서 어떻게 자라고 싶나요?"
+      },
+      "goal": {
+        "heading": "나의 목표는?",
+        "study": "성경 공부",
+        "church": "예배 준비",
+        "compete": "친구와 경쟁",
+        "devotion": "매일 묵상",
+        "family": "가족 학습",
+        "knowledge": "성경 지식 키우기",
+        "subheading": "오늘 어떤 이유로 오셨나요?"
+      },
+      "howItWorks": {
+        "heading": "이용",
+        "headingAccent": "방법",
+        "subheading": "단계별로 성경을 배우는 쉽고 재미있는 방법이에요.",
+        "chooseMode": {
+          "title": "모드 선택",
+          "description": "플레이 방식을 고르세요"
+        },
+        "answer": {
+          "title": "문제 풀기",
+          "description": "성경 지식을 시험해 보세요"
+        },
+        "earn": {
+          "title": "점수와 XP 획득",
+          "description": "플레이하며 실력을 쌓으세요"
+        },
+        "compete": {
+          "title": "경쟁하고 승리하기",
+          "description": "다른 사람에게 도전하고 순위를 올리세요"
+        }
+      },
+      "features": {
+        "heading": "주요",
+        "headingAccent": "기능",
+        "subheading": "더 풍성한 성경 학습에 필요한 모든 것.",
+        "languages": {
+          "title": "언어",
+          "description": "15개 언어"
+        },
+        "multiplayer": {
+          "title": "멀티플레이",
+          "description": "2–12명 실시간"
+        },
+        "levels": {
+          "title": "레벨",
+          "description": "10개 레벨, 쉬움부터 어려움까지"
+        },
+        "achievements": {
+          "title": "업적",
+          "description": "진행하며 배지 획득"
+        },
+        "bibleLearning": {
+          "title": "성경 학습",
+          "description": "오늘의 구절과 암송 도전"
+        },
+        "leaderboard": {
+          "title": "리더보드",
+          "description": "내 순위 확인"
+        }
+      },
+      "ready": {
+        "headline": "준비 완료!",
+        "startButton": "내 여정 시작하기",
+        "subtitle": "하나님의 말씀 속 여정이 오늘 시작됩니다."
+      }
     }
   },
   "de": {
@@ -104,6 +1216,111 @@
         "copy": "Vers kopieren",
         "share": "Vers teilen",
         "copied": "Vers kopiert"
+      }
+    },
+    "onboarding": {
+      "stepLabel": "Schritt {n} von {t}",
+      "pickOne": "Wähle mindestens eine Option, um fortzufahren.",
+      "skip": "Überspringen",
+      "back": "Zurück",
+      "continueButton": "Weiter",
+      "welcome": {
+        "eyebrow": "Willkommen bei",
+        "play": "Spielen",
+        "learn": "Lernen",
+        "grow": "Wachsen"
+      },
+      "language": {
+        "heading": "Wähle deine",
+        "headingAccent": "Sprache",
+        "available": "15 Sprachen verfügbar",
+        "subheading": "Lies Gottes Wort in deiner eigenen Sprache."
+      },
+      "experience": {
+        "heading": "Wähle dein",
+        "headingAccent": "Erlebnis",
+        "soloCampaign": {
+          "title": "Solo-Quiz",
+          "description": "Teste dein Wissen und wachse jeden Tag."
+        },
+        "liveBattle": {
+          "title": "Live-Duell",
+          "description": "Tritt live gegen Spieler aus aller Welt an."
+        },
+        "friendsBattle": {
+          "title": "Freunde-Duell",
+          "description": "Fordere Freunde und Familie auf einem Gerät heraus."
+        },
+        "churchMode": {
+          "title": "Gemeindemodus",
+          "description": "Spielt und lernt gemeinsam als Gemeinde."
+        },
+        "subheading": "Wie möchtest du in Gottes Wort wachsen?"
+      },
+      "goal": {
+        "heading": "Was ist dein Ziel?",
+        "study": "Die Bibel studieren",
+        "church": "Für den Gottesdienst vorbereiten",
+        "compete": "Mit Freunden wetteifern",
+        "devotion": "Tägliche Andacht",
+        "family": "Lernen als Familie",
+        "knowledge": "Bibelwissen vertiefen",
+        "subheading": "Warum bist du heute hier?"
+      },
+      "howItWorks": {
+        "heading": "So",
+        "headingAccent": "funktioniert's",
+        "subheading": "Ein einfacher und unterhaltsamer Weg, die Bibel Schritt für Schritt zu lernen.",
+        "chooseMode": {
+          "title": "Modus wählen",
+          "description": "Entscheide, wie du spielst"
+        },
+        "answer": {
+          "title": "Fragen beantworten",
+          "description": "Teste dein Bibelwissen"
+        },
+        "earn": {
+          "title": "Punkte & XP sammeln",
+          "description": "Baue beim Spielen Fortschritt auf"
+        },
+        "compete": {
+          "title": "Wetteifern & gewinnen",
+          "description": "Fordere andere heraus und steig auf"
+        }
+      },
+      "features": {
+        "heading": "Wichtige",
+        "headingAccent": "Funktionen",
+        "subheading": "Alles, was du für ein reicheres Bibellernen brauchst.",
+        "languages": {
+          "title": "Sprachen",
+          "description": "15 Sprachen"
+        },
+        "multiplayer": {
+          "title": "Mehrspieler",
+          "description": "Live mit 2–12 Spielern"
+        },
+        "levels": {
+          "title": "Stufen",
+          "description": "10 Stufen, leicht bis schwer"
+        },
+        "achievements": {
+          "title": "Erfolge",
+          "description": "Schalte Abzeichen frei"
+        },
+        "bibleLearning": {
+          "title": "Bibel lernen",
+          "description": "Tagesvers & Merkvers-Challenge"
+        },
+        "leaderboard": {
+          "title": "Bestenliste",
+          "description": "Sieh deinen Rang"
+        }
+      },
+      "ready": {
+        "headline": "Du bist bereit!",
+        "startButton": "Meine Reise starten",
+        "subtitle": "Deine Reise durch Gottes Wort beginnt heute."
       }
     }
   },
@@ -114,6 +1331,111 @@
         "share": "Condividi versetto",
         "copied": "Versetto copiato"
       }
+    },
+    "onboarding": {
+      "stepLabel": "Passo {n} di {t}",
+      "pickOne": "Scegli almeno un'opzione per continuare.",
+      "skip": "Salta",
+      "back": "Indietro",
+      "continueButton": "Continua",
+      "welcome": {
+        "eyebrow": "Benvenuto in",
+        "play": "Gioca",
+        "learn": "Impara",
+        "grow": "Cresci"
+      },
+      "language": {
+        "heading": "Scegli la tua",
+        "headingAccent": "lingua",
+        "available": "15 lingue disponibili",
+        "subheading": "Leggi la Parola di Dio nella tua lingua."
+      },
+      "experience": {
+        "heading": "Scegli la tua",
+        "headingAccent": "esperienza",
+        "soloCampaign": {
+          "title": "Quiz in solitario",
+          "description": "Metti alla prova la tua conoscenza e cresci ogni giorno."
+        },
+        "liveBattle": {
+          "title": "Sfida dal vivo",
+          "description": "Sfida in diretta giocatori di tutto il mondo."
+        },
+        "friendsBattle": {
+          "title": "Sfida tra amici",
+          "description": "Sfida amici e familiari su un solo dispositivo."
+        },
+        "churchMode": {
+          "title": "Modalità chiesa",
+          "description": "Giocate e imparate insieme come chiesa."
+        },
+        "subheading": "Come vuoi crescere nella Parola di Dio?"
+      },
+      "goal": {
+        "heading": "Qual è il tuo obiettivo?",
+        "study": "Studiare la Bibbia",
+        "church": "Prepararmi per la chiesa",
+        "compete": "Sfidare gli amici",
+        "devotion": "Meditazione quotidiana",
+        "family": "Imparare in famiglia",
+        "knowledge": "Approfondire la Bibbia",
+        "subheading": "Perché sei qui oggi?"
+      },
+      "howItWorks": {
+        "heading": "Come",
+        "headingAccent": "funziona",
+        "subheading": "Un modo semplice e divertente per imparare la Bibbia, passo dopo passo.",
+        "chooseMode": {
+          "title": "Scegli una modalità",
+          "description": "Decidi come giocare"
+        },
+        "answer": {
+          "title": "Rispondi alle domande",
+          "description": "Metti alla prova la tua conoscenza biblica"
+        },
+        "earn": {
+          "title": "Guadagna punti e XP",
+          "description": "Costruisci i tuoi progressi giocando"
+        },
+        "compete": {
+          "title": "Sfida e vinci",
+          "description": "Sfida gli altri e sali in classifica"
+        }
+      },
+      "features": {
+        "heading": "Funzioni",
+        "headingAccent": "principali",
+        "subheading": "Tutto ciò che serve per uno studio biblico più ricco.",
+        "languages": {
+          "title": "Lingue",
+          "description": "15 lingue"
+        },
+        "multiplayer": {
+          "title": "Multigiocatore",
+          "description": "Dal vivo con 2–12 giocatori"
+        },
+        "levels": {
+          "title": "Livelli",
+          "description": "10 livelli, da facile a difficile"
+        },
+        "achievements": {
+          "title": "Traguardi",
+          "description": "Sblocca badge mentre avanzi"
+        },
+        "bibleLearning": {
+          "title": "Studio biblico",
+          "description": "Versetto del giorno e sfida a memoria"
+        },
+        "leaderboard": {
+          "title": "Classifica",
+          "description": "Guarda la tua posizione"
+        }
+      },
+      "ready": {
+        "headline": "Sei pronto!",
+        "startButton": "Inizia il mio viaggio",
+        "subtitle": "Il tuo viaggio nella Parola di Dio inizia oggi."
+      }
     }
   },
   "ja": {
@@ -122,6 +1444,111 @@
         "copy": "聖句をコピー",
         "share": "聖句を共有",
         "copied": "聖句をコピーしました"
+      }
+    },
+    "onboarding": {
+      "stepLabel": "ステップ {n} / {t}",
+      "pickOne": "続けるには1つ以上選んでください。",
+      "skip": "スキップ",
+      "back": "戻る",
+      "continueButton": "次へ",
+      "welcome": {
+        "eyebrow": "ようこそ",
+        "play": "遊ぶ",
+        "learn": "学ぶ",
+        "grow": "成長する"
+      },
+      "language": {
+        "heading": "言語を",
+        "headingAccent": "選択",
+        "available": "15言語に対応",
+        "subheading": "神のみことばを自分の言語で読みましょう。"
+      },
+      "experience": {
+        "heading": "遊び方を",
+        "headingAccent": "選択",
+        "soloCampaign": {
+          "title": "ソロクイズ",
+          "description": "知識を試して、毎日成長しよう。"
+        },
+        "liveBattle": {
+          "title": "ライブ対戦",
+          "description": "世界中のプレイヤーとリアルタイムで対戦。"
+        },
+        "friendsBattle": {
+          "title": "フレンド対戦",
+          "description": "1台の端末で友だちや家族に挑戦。"
+        },
+        "churchMode": {
+          "title": "教会モード",
+          "description": "教会のみんなで一緒に遊んで学ぼう。"
+        },
+        "subheading": "神のみことばのうちに、どのように成長したいですか？"
+      },
+      "goal": {
+        "heading": "あなたの目標は？",
+        "study": "聖書を学ぶ",
+        "church": "礼拝の準備",
+        "compete": "友だちと競う",
+        "devotion": "毎日のデボーション",
+        "family": "家族で学ぶ",
+        "knowledge": "聖書の知識を深める",
+        "subheading": "今日はどんな目的で来ましたか？"
+      },
+      "howItWorks": {
+        "heading": "遊び",
+        "headingAccent": "方",
+        "subheading": "聖書をステップごとに、楽しく学べます。",
+        "chooseMode": {
+          "title": "モードを選ぶ",
+          "description": "遊び方を決めましょう"
+        },
+        "answer": {
+          "title": "問題に答える",
+          "description": "聖書の知識を試そう"
+        },
+        "earn": {
+          "title": "ポイントとXPを獲得",
+          "description": "遊びながら成長を記録"
+        },
+        "compete": {
+          "title": "競って勝つ",
+          "description": "ほかの人に挑戦して上を目指そう"
+        }
+      },
+      "features": {
+        "heading": "主な",
+        "headingAccent": "機能",
+        "subheading": "より豊かな聖書の学びに必要なすべて。",
+        "languages": {
+          "title": "多言語",
+          "description": "15言語"
+        },
+        "multiplayer": {
+          "title": "マルチプレイ",
+          "description": "2〜12人でライブ対戦"
+        },
+        "levels": {
+          "title": "レベル",
+          "description": "やさしい〜むずかしいの10レベル"
+        },
+        "achievements": {
+          "title": "実績",
+          "description": "進むほどバッジを獲得"
+        },
+        "bibleLearning": {
+          "title": "聖書を学ぶ",
+          "description": "今日のみことばと暗唱チャレンジ"
+        },
+        "leaderboard": {
+          "title": "ランキング",
+          "description": "自分の順位をチェック"
+        }
+      },
+      "ready": {
+        "headline": "準備完了！",
+        "startButton": "旅をはじめる",
+        "subtitle": "神のみことばをめぐる旅が今日始まります。"
       }
     }
   }

@@ -120,3 +120,42 @@ export function getOnboardingProfile(): OnboardingProfile | null {
     return null;
   }
 }
+
+// Mission 37L — the premium onboarding lets players pick several goals and
+// experiences. Goals are also written to the original single-goal key (first
+// choice) so anything reading getOnboardingGoal() keeps working.
+const GOALS_KEY = "menorah-bible-quiz-onboarding-goals";
+const EXPERIENCES_KEY = "menorah-bible-quiz-onboarding-experiences";
+export type OnboardingExperience = "solo" | "live" | "friends" | "church";
+
+function writeList(key: string, values: readonly string[]) {
+  if (!isBrowser()) return;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(values));
+  } catch {
+    // ignore
+  }
+}
+function readList<T extends string>(key: string): T[] {
+  if (!isBrowser()) return [];
+  try {
+    const parsed: unknown = JSON.parse(window.localStorage.getItem(key) ?? "[]");
+    return Array.isArray(parsed) ? (parsed.filter((v) => typeof v === "string") as T[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveOnboardingGoals(goals: readonly OnboardingGoal[]): void {
+  writeList(GOALS_KEY, goals);
+  if (goals[0]) saveOnboardingGoal(goals[0]);
+}
+export function getOnboardingGoals(): OnboardingGoal[] {
+  return readList<OnboardingGoal>(GOALS_KEY);
+}
+export function saveOnboardingExperiences(experiences: readonly OnboardingExperience[]): void {
+  writeList(EXPERIENCES_KEY, experiences);
+}
+export function getOnboardingExperiences(): OnboardingExperience[] {
+  return readList<OnboardingExperience>(EXPERIENCES_KEY);
+}

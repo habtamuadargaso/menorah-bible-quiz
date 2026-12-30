@@ -610,6 +610,8 @@ export interface UIStrings {
   };
   onboarding: {
     progressLabel: string; // "{n} / 7" — {n} is replaced by the caller
+    stepLabel: string; // "Step {n} of {t}"
+    pickOne: string;
     skip: string;
     back: string;
     continueButton: string;
@@ -618,11 +620,35 @@ export interface UIStrings {
       subtitle: string;
       tagline: string;
       skipForNow: string;
+      play: string;
+      learn: string;
+      grow: string;
     };
     language: {
       heading: string;
       headingAccent: string;
       subheading: string;
+      available: string;
+    };
+    howItWorks: {
+      heading: string;
+      headingAccent: string;
+      subheading: string;
+      chooseMode: { title: string; description: string };
+      answer: { title: string; description: string };
+      earn: { title: string; description: string };
+      compete: { title: string; description: string };
+    };
+    features: {
+      heading: string;
+      headingAccent: string;
+      subheading: string;
+      languages: { title: string; description: string };
+      multiplayer: { title: string; description: string };
+      levels: { title: string; description: string };
+      achievements: { title: string; description: string };
+      bibleLearning: { title: string; description: string };
+      leaderboard: { title: string; description: string };
     };
     experience: {
       heading: string;
