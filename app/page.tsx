@@ -26,9 +26,9 @@ import ResultCard from "@/components/ResultCard";
 import ProfilePage from "@/components/profile/ProfilePage";
 import Leaderboard from "@/components/Leaderboard";
 import ChallengesStrip from "@/components/ChallengesStrip";
-import { SHOW_CHURCH_MODE, SHOW_DAILY_CHALLENGE } from "@/lib/features/version";
+import { SHOW_DAILY_CHALLENGE } from "@/lib/features/version";
+import { CHURCH_MODE_PATH, markChurchModeOpenedFromHome } from "@/lib/churchMode/navigation";
 import BibleLearningSection from "@/components/BibleLearningSection";
-import ChurchModeSection from "@/components/ChurchModeSection";
 import Footer from "@/components/Footer";
 import Confetti from "@/components/Confetti";
 import CampaignMap from "@/components/CampaignMap";
@@ -128,13 +128,12 @@ function HomeInner() {
   }, []);
   const [mobileProgress, setMobileProgress] = useState<Progress>({ totalXp: 0, coins: 0, quizzesCompleted: 0 });
   const [mobileStats, setMobileStats] = useState<ProfileStats | null>(null);
-  const [mobileFeature, setMobileFeature] = useState<"daily" | "church" | null>(null);
+  const [mobileFeature, setMobileFeature] = useState<"daily" | null>(null);
 
   const gameRef = useRef<HTMLDivElement>(null);
   const categoriesRef = useRef<HTMLDivElement>(null);
   const challengesRef = useRef<HTMLDivElement>(null);
   const bibleRef = useRef<HTMLDivElement>(null);
-  const churchRef = useRef<HTMLDivElement>(null);
   const mobileFeatureRef = useRef<HTMLDivElement>(null);
   // Mission 21 — mobile-only first-launch onboarding gate. Starts as
   // `null` ("not checked yet") so the very first client render never
@@ -329,14 +328,12 @@ function HomeInner() {
     scrollTo(bibleRef);
   }
 
+  // Church Mode is its own full-screen route on every layout. It used to be
+  // mounted inline under the Home dashboard (mobile) or at the bottom of the
+  // landing page (desktop), which left Home visible around it.
   function handleChurch() {
-    setStage("categories");
-    if (window.matchMedia("(max-width: 767px)").matches) {
-      setMobileFeature("church");
-      scrollTo(mobileFeatureRef);
-      return;
-    }
-    scrollTo(churchRef);
+    markChurchModeOpenedFromHome();
+    router.push(CHURCH_MODE_PATH);
   }
 
   const nativeGameplay = isNativeApp && stage === "quiz" && mobileGameActive;
@@ -424,11 +421,6 @@ function HomeInner() {
               <BibleLearningSection />
             </div>
 
-            {SHOW_CHURCH_MODE && (
-              <div ref={churchRef}>
-                <ChurchModeSection />
-              </div>
-            )}
           </motion.div>
         )}
 
@@ -570,9 +562,7 @@ function HomeInner() {
             />
             {mobileFeature && (
               <div ref={mobileFeatureRef} data-mobile-feature={mobileFeature}>
-                {mobileFeature === "daily"
-                  ? SHOW_DAILY_CHALLENGE && <ChallengesStrip />
-                  : SHOW_CHURCH_MODE && <ChurchModeSection />}
+                {SHOW_DAILY_CHALLENGE && <ChallengesStrip />}
               </div>
             )}
             {isNativeApp && <MobileHomeFooterLinks />}

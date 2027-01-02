@@ -1,6 +1,8 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Capacitor } from "@capacitor/core";
 import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft,
@@ -40,8 +42,19 @@ import {
   type ChurchPlayer,
 } from "@/lib/churchMode/engine";
 import type { Question } from "@/lib/questions";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
+import { consumeChurchModeOpenedFromHome } from "@/lib/churchMode/navigation";
+import Footer from "@/components/Footer";
 
 type Phase = "welcome" | "settings" | "lobby" | "handoff" | "answering" | "reveal" | "results";
+
+// Each Church Mode screen is a browser-history step above the /church entry,
+// so browser Back and the Android back button (NativeAppBootstrap calls
+// router.back()) walk Lobby → Host Settings → Welcome → Home. The match
+// (handoff/answering/reveal) and its results share one step.
+const SCREEN_DEPTH: Record<Phase, number> = { welcome: 0, settings: 1, lobby: 2, handoff: 3, answering: 3, reveal: 3, results: 3 };
+const MATCH_DEPTH = 3;
+const isMatchPhase = (phase: Phase) => phase === "handoff" || phase === "answering" || phase === "reveal";
 
 interface SessionSettings {
   churchName: string;
@@ -72,7 +85,13 @@ const secondaryButtonClass =
 
 export default function ChurchModeSection() {
   const reduceMotion = useReducedMotion();
+  const router = useRouter();
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
+  const depthRef = useRef(0);
+  const skipPopRef = useRef(false);
+  const openedFromHomeRef = useRef(false);
+  const [isNativeApp, setIsNativeApp] = useState(false);
   const nextPlayerId = useRef(1);
   const [phase, setPhase] = useState<Phase>("welcome");
   const [settings, setSettings] = useState<SessionSettings>(DEFAULT_SETTINGS);
@@ -91,6 +110,10 @@ export default function ChurchModeSection() {
   const startTurnButtonRef = useRef<HTMLButtonElement>(null);
 
   const currentQuestion = questions[questionIndex];
+  const phaseRef = useRef(phase);
+  phaseRef.current = phase;
+  const questionsRef = useRef(questions);
+  questionsRef.current = questions;
   const rankedPlayers = useMemo(() => rankChurchPlayers(players), [players]);
   const sessionLanguage = churchModeLanguages.find(({ code }) => code === settings.language)?.nativeName ?? settings.language;
   const usesEnglishFallback = questions.some((question) => question.isEnglishFallback);
@@ -149,21 +172,87 @@ export default function ChurchModeSection() {
     setTimeLeft(state.timeLeft);
   };
 
+  useEffect(() => {
+    setIsNativeApp(Capacitor.isNativePlatform());
+    if (consumeChurchModeOpenedFromHome()) openedFromHomeRef.current = true;
+  }, []);
+
+  // Every screen starts at the top (turn hand-offs and reveals included).
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+  }, [phase, currentPlayerIndex]);
+
+  /** Moves to a screen and keeps browser history in step with it: forward
+   * screens push an entry, in-app Back/Cancel pops the matching entries. */
   const goToPhase = (nextPhase: Phase) => {
+    const depth = SCREEN_DEPTH[nextPhase];
+    if (depth > depthRef.current) {
+      for (let step = depthRef.current + 1; step <= depth; step++) window.history.pushState({ churchModeDepth: step }, "");
+    } else if (depth < depthRef.current) {
+      skipPopRef.current = true;
+      window.history.go(depth - depthRef.current);
+    }
+    depthRef.current = depth;
     setPhase(nextPhase);
-    window.requestAnimationFrame(() =>
-      sectionRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }),
-    );
   };
 
-  const resetSession = () => {
+  const clearSession = () => {
     setSettings(DEFAULT_SETTINGS);
     setParticipantName("");
     applyMatchState(resetChurchMatch(DEFAULT_SETTINGS.secondsPerQuestion));
     setQuitOpen(false);
     setError(null);
+  };
+
+  const resetSession = () => {
+    clearSession();
     goToPhase("welcome");
   };
+
+  const leaveChurchMode = () => {
+    if (openedFromHomeRef.current) {
+      skipPopRef.current = true;
+      window.history.go(-(depthRef.current + 1));
+      return;
+    }
+    router.push("/");
+  };
+
+  useEffect(() => {
+    const onPopState = (event: PopStateEvent) => {
+      if (skipPopRef.current) {
+        skipPopRef.current = false;
+        return;
+      }
+      const current = phaseRef.current;
+      if (isMatchPhase(current)) {
+        // Back during a match asks before discarding the scores.
+        window.history.pushState({ churchModeDepth: MATCH_DEPTH }, "");
+        depthRef.current = MATCH_DEPTH;
+        setQuitOpen(true);
+        return;
+      }
+      const stateDepth = (event.state as { churchModeDepth?: unknown } | null)?.churchModeDepth;
+      const depth = typeof stateDepth === "number" ? stateDepth : 0;
+      if (current === "results") {
+        // The match is over: Back returns to the Church Mode start screen.
+        clearSession();
+        if (depth > 0) {
+          skipPopRef.current = true;
+          window.history.go(-depth);
+        }
+        depthRef.current = 0;
+        setPhase("welcome");
+        return;
+      }
+      const next: Phase = depth >= 2 && questionsRef.current.length ? "lobby" : depth >= 1 ? "settings" : "welcome";
+      depthRef.current = SCREEN_DEPTH[next];
+      setPhase(next);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reads live values through refs; clearSession only calls state setters.
+  }, []);
 
   const createSession = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -244,7 +333,8 @@ export default function ChurchModeSection() {
   };
 
   return (
-    <section ref={sectionRef} className="scroll-mt-24 pb-32 pt-8 sm:pb-20 sm:pt-12" aria-labelledby="church-mode-title">
+    <>
+    <section ref={sectionRef} data-church-screen={phase} className="min-h-[100dvh] pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))] sm:pb-20 sm:pt-10" aria-labelledby="church-mode-title">
       <div className="mx-auto w-full max-w-5xl px-4 sm:px-6">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 12 }}
@@ -253,6 +343,10 @@ export default function ChurchModeSection() {
           key={phase}
         >
           {phase === "welcome" && (
+            <>
+            <button type="button" onClick={leaveChurchMode} className="mb-4 inline-flex min-h-[44px] min-w-[44px] items-center gap-1.5 rounded-full px-2 text-sm font-semibold text-[#c6cbd6] outline-none transition-colors hover:text-[#FFD97A] focus-visible:ring-2 focus-visible:ring-[#FFD97A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#07152D]">
+              <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden="true" /> {t.nav.home}
+            </button>
             <div className={`${panelClass} overflow-hidden p-6 sm:p-10`}>
               <div className="mx-auto max-w-2xl text-center">
                 <div className="mx-auto mb-6 grid size-20 place-items-center rounded-3xl border border-[#FFD97A]/35 bg-[#D4AF37]/10 text-[#FFD97A] sm:size-24">
@@ -270,6 +364,7 @@ export default function ChurchModeSection() {
                 </button>
               </div>
             </div>
+            </>
           )}
 
           {phase === "settings" && (
@@ -313,7 +408,7 @@ export default function ChurchModeSection() {
 
           {phase === "lobby" && (
             <div className={`${panelClass} overflow-hidden p-5 sm:p-8`}>
-              <HeaderBlock icon={UsersRound} eyebrow={settings.churchName.toLocaleUpperCase()} title={settings.quizName} onBack={resetSession} />
+              <HeaderBlock icon={UsersRound} eyebrow={settings.churchName.toLocaleUpperCase()} title={settings.quizName} onBack={() => goToPhase("settings")} />
               <div className="mt-7 grid gap-7 lg:grid-cols-[1.08fr_.92fr] lg:items-start">
                 <div>
                   <div className="mb-5 flex items-end justify-between gap-4">
@@ -415,7 +510,7 @@ export default function ChurchModeSection() {
               <div className="mx-auto mt-8 max-w-3xl overflow-hidden rounded-3xl border border-white/10">
                 {rankedPlayers.map((player, index) => <div key={player.id} className="grid min-h-20 grid-cols-[42px_1fr_auto] items-center gap-3 border-b border-white/10 bg-white/[0.04] px-4 last:border-b-0 sm:px-6"><span className={`grid size-9 place-items-center rounded-xl font-bold ${index === 0 ? "bg-[#D4AF37] text-[#07152D]" : "bg-white/10 text-white/65"}`}>{index + 1}</span><div className="min-w-0"><p className="truncate font-bold text-white">{player.name}</p><p className="text-sm text-white/50">{player.correctCount}/{questions.length} correct · {getChurchAccuracy(player.correctCount, questions.length)}% accuracy</p></div><strong className="text-[#FFD97A]">{player.score}</strong></div>)}
               </div>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center"><button type="button" onClick={playAgain} disabled={isLoading} className={primaryButtonClass}><RotateCcw className="size-5" aria-hidden="true" /> {isLoading ? "Loading…" : "Play Again"}</button><button type="button" onClick={() => window.location.assign("/")} className={secondaryButtonClass}><ArrowLeft className="size-5" aria-hidden="true" /> Return Home</button></div>
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center"><button type="button" onClick={playAgain} disabled={isLoading} className={primaryButtonClass}><RotateCcw className="size-5" aria-hidden="true" /> {isLoading ? "Loading…" : "Play Again"}</button><button type="button" onClick={leaveChurchMode} className={secondaryButtonClass}><ArrowLeft className="size-5" aria-hidden="true" /> Return Home</button></div>
             </div>
           )}
         </motion.div>
@@ -434,6 +529,8 @@ export default function ChurchModeSection() {
         </div>
       )}
     </section>
+    {phase === "welcome" && !isNativeApp && <Footer />}
+    </>
   );
 }
 
