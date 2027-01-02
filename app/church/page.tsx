@@ -15,7 +15,7 @@ export default function ChurchModePage() {
     <main
       id="main-content"
       className="min-h-screen w-full"
-      style={{ background: "linear-gradient(165deg,#080d22 0%,#171034 45%,#080d22 100%)" }}
+      style={{ background: "radial-gradient(120% 60% at 50% 0%,#10233B 0%,#071224 60%), #071224" }}
     >
       <ChurchModeSection />
     </main>
